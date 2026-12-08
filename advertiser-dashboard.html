@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertiser Dashboard | SUNNET</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body { background:#f5f7f5; }
+.topbar { background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eee8; }
+.topbar a { color:#16834a;font-weight:bold;text-decoration:none; }
+.layout { display:grid;grid-template-columns:230px 1fr;min-height:90vh; }
+.sidebar { background:#172b20;padding:25px 16px;color:white; }
+.sidebar h3 { margin-bottom:22px; }
+.sidebar a { display:block;color:#dce9df;padding:12px;text-decoration:none;border-radius:7px;font-size:14px;margin:4px 0; }
+.sidebar a:hover,.sidebar a.active { background:#16834a; }
+main { padding:32px;min-width:0; }
+h1 { font-size:28px; }
+.subtitle { color:#69746d;margin-bottom:25px; }
+.stats { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px; }
+.card,.panel { background:white;border:1px solid #e8eee8;border-radius:12px;padding:22px; }
+.card small { color:#69746d; }
+.card h2 { margin-top:8px;font-size:26px; }
+.panel { margin-top:20px; }
+.panel h2 { font-size:19px;margin-bottom:15px; }
+.create-button { display:inline-block;background:#f47721;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold; }
+.empty { color:#69746d;padding:15px 0; }
+.campaign-form { display:grid;gap:12px; }
+.campaign-form input,.campaign-form select,.campaign-form textarea { width:100%;padding:12px;border:1px solid #dfe6df;border-radius:8px;font:inherit; }
+.campaign-form button { background:#16834a;color:white;padding:13px;border:0;border-radius:8px;font-weight:bold;cursor:pointer; }
+@media(max-width:750px) {
+.layout { grid-template-columns:1fr; }
+.sidebar { display:flex;overflow-x:auto;gap:5px;padding:10px; }
+.sidebar h3 { display:none; }
+.sidebar a { white-space:nowrap; }
+main { padding:20px 14px; }
+.stats { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a href="index.html" class="logo">SUN<span>NET</span></a>
+<a href="index.html">Visit marketplace ↗</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>ADVERTISER CENTRE</h3>
+<a href="#" class="active">Overview</a>
+<a href="#create">Create Campaign</a>
+<a href="#campaigns">My Campaigns</a>
+<a href="#analytics">Analytics</a>
+<a href="#billing">Billing</a>
+<a href="auth.html">Sign out</a>
+</aside>
+
+<main>
+<h1>Advertiser Dashboard</h1>
+<p class="subtitle">Promote your business and reach more customers with SUNNET.</p>
+
+<div class="stats">
+<div class="card"><small>Total Campaigns</small><h2>0</h2></div>
+<div class="card"><small>Total Views</small><h2>0</h2></div>
+<div class="card"><small>Total Clicks</small><h2>0</h2></div>
+</div>
+
+<section class="panel" id="create">
+<h2>Create an Advertising Campaign</h2>
+<p class="empty">Campaign submission is a preview. Publishing and payment will be connected later.</p>
+<form class="campaign-form" id="campaignForm">
+<input type="text" placeholder="Campaign title" required>
+<select required>
+<option value="">Choose advertising category</option>
+<option>Product promotion</option>
+<option>Business promotion</option>
+<option>Service promotion</option>
+<option>Event promotion</option>
+</select>
+<textarea placeholder="Describe your advertisement" rows="4" required></textarea>
+<input type="url" placeholder="Website or contact link (optional)">
+<button type="submit">Save Campaign Draft</button>
+</form>
+</section>
+
+<section class="panel" id="campaigns">
+<h2>My Campaigns</h2>
+<p class="empty" id="campaignEmpty">You haven't created any campaign drafts yet.</p>
+<ul id="campaignList"></ul>
+</section>
+
+<section class="panel" id="analytics">
+<h2>Campaign Analytics</h2>
+<p class="empty">Views, clicks and engagement reports will appear here.</p>
+</section>
+
+<section class="panel" id="billing">
+<h2>Advertising Billing</h2>
+<p class="empty">Advertising packages and secure payment options will be added later.</p>
+</section>
+</main>
+</div>
+
+<script>
+const campaignForm = document.getElementById("campaignForm");
+const campaignList = document.getElementById("campaignList");
+const campaignEmpty = document.getElementById("campaignEmpty");
+
+campaignForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const title = campaignForm.querySelector('input[type="text"]').value.trim();
+  const category = campaignForm.querySelector("select").value;
+
+  const item = document.createElement("li");
+  item.textContent = title + " — " + category + " (local demo draft)";
+  campaignList.appendChild(item);
+
+  campaignEmpty.style.display = "none";
+  campaignForm.reset();
+});
+</script>
+
+</body>
+</html>
