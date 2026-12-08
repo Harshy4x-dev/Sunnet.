@@ -105,6 +105,11 @@ button {
   font-size:14px;
 }
 
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .white-btn {
   background:white;
   color:var(--green);
@@ -112,11 +117,6 @@ button {
 
 .green-btn {
   background:var(--green);
-  color:white;
-}
-
-.orange-btn {
-  background:var(--orange);
   color:white;
 }
 
@@ -254,7 +254,7 @@ footer {
 
 <header>
   <div class="brand">
-    <img src="sunnet-logo.png" alt="SUNNET">
+    <img src="sunnet-logo.png" alt="SUNNET Logo">
     <div><span>SUN</span><b>NET</b></div>
   </div>
   <a href="index.html">Visit Marketplace</a>
@@ -270,9 +270,11 @@ footer {
   <section class="wallet">
     <small>Advertising Wallet Balance</small>
     <div class="balance">₦0.00</div>
+
     <button class="white-btn" onclick="depositNotice()">
       + Fund Advertising Wallet
     </button>
+
     <p style="font-size:12px;margin-top:14px;opacity:.9">
       Your advertising funds are separate from your customer wallet.
     </p>
@@ -355,6 +357,7 @@ footer {
   <section class="section">
     <h2>Recent Transactions</h2>
     <p class="muted">Your advertising wallet activity will appear here.</p>
+
     <div class="transaction">
       <span>No transactions yet</span>
       <span>₦0.00</span>
@@ -364,6 +367,7 @@ footer {
   <section class="section">
     <h2>My Campaigns</h2>
     <p class="muted">Your submitted advertisements and their approval status will appear here.</p>
+
     <div id="campaignList">
       <div class="transaction">
         <span>No campaigns submitted yet</span>
@@ -379,11 +383,8 @@ footer {
 </footer>
 
 <script>
-let selectedDays = 1;
-let selectedPrice = 500;
-
-function money(amount) {
-  return "₦" + amount.toLocaleString("en-NG");
+function depositNotice() {
+  alert("Flutterwave deposits will be available after merchant registration and approval.");
 }
 
 function choosePackage(element) {
@@ -393,38 +394,18 @@ function choosePackage(element) {
 
   element.classList.add("selected");
 
-  selectedDays = Number(element.dataset.days);
-  selectedPrice = Number(element.dataset.price);
+  const days = Number(element.dataset.days);
+  const price = Number(element.dataset.price);
 
   document.getElementById("selectedDuration").textContent =
-    selectedDays + (selectedDays === 1 ? " Day" : " Days");
+    days + (days === 1 ? " Day" : " Days");
 
   document.getElementById("selectedPrice").textContent =
-    money(selectedPrice);
-}
-
-function depositNotice() {
-  alert(
-    "Flutterwave payment setup is not connected yet. Wallet deposits will become available after merchant registration and approval."
-  );
-}
-
-function submitCampaign() {
-  const title = document.getElementById("adTitle").value.trim();
-  const description = document.getElementById("adDescription").value.trim();
-  const category = document.getElementById("adCategory").value;
-
-  if (!title || !description || !category) {
-    alert("Please complete all advertisement details.");
-    return;
-  }
-
-  alert(
-    "Your campaign details are ready. Payment and campaign submission will be enabled after the secure Flutterwave and backend integration is completed.\n\nPromotion: " +
-    selectedDays + " days\nFee: " + money(selectedPrice)
-  );
+    "₦" + price.toLocaleString("en-NG");
 }
 </script>
+
+<script type="module" src="advertiser.js"></script>
 
 </body>
 </html>
