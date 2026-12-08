@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | SUNNET</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:#f7f9f6}
+.product-page{max-width:1100px;margin:40px auto;padding:20px}
+.breadcrumb{color:#69746d;font-size:13px;margin-bottom:25px}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:white;padding:25px;border-radius:15px;border:1px solid #e8eee8}
+.product-photo{background:#eef4ef;border-radius:12px;min-height:350px;display:grid;place-items:center;font-size:110px}
+.product-info h1{font-size:30px;margin:15px 0}
+.price{font-size:30px;color:#f47721;font-weight:800;margin:15px 0}
+.description{color:#69746d;margin:20px 0}
+.seller-box{background:#f5f8f5;padding:18px;border-radius:10px;margin:20px 0}
+.seller-box p{font-size:13px;color:#69746d;margin-top:5px}
+.action-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.action-buttons button{padding:14px 20px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.buy{background:#f47721;color:white}
+.contact{background:#16834a;color:white}
+.details{margin-top:30px;background:white;padding:25px;border-radius:12px}
+.details p{margin-top:12px;color:#69746d}
+@media(max-width:750px){
+.product-layout{grid-template-columns:1fr}
+.product-photo{min-height:250px}
+.product-info h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<a href="index.html" class="logo">SUN<span>NET</span></a>
+<nav class="nav"><a href="index.html">Home</a><a href="dashboard.html">My Account</a></nav>
+</header>
+
+<main class="product-page">
+<div class="breadcrumb">Home / Marketplace / Product Details</div>
+
+<div class="product-layout">
+<div class="product-photo">📱</div>
+
+<div class="product-info">
+<span class="eyebrow">ELECTRONICS</span>
+<h1>Sample Smartphone</h1>
+<div class="price">₦150,000</div>
+<p>Availability: Sample listing</p>
+
+<p class="description">
+This is a demonstration product page. Real product descriptions, photos, prices and stock details will be provided by sellers after listing functionality is connected.
+</p>
+
+<div class="seller-box">
+<strong>Seller information</strong>
+<p>Seller name: Sample Seller</p>
+<p>Location: Lagos, Nigeria</p>
+<p>Seller verification: Not yet verified</p>
+</div>
+
+<div class="action-buttons">
+<button class="buy" onclick="alert('Ordering will be activated after checkout and payment integration.')">Buy Now</button>
+<button class="contact" onclick="alert('Seller messaging will be activated later.')">Contact Seller</button>
+</div>
+</div>
+</div>
+
+<section class="details">
+<h2>Product Information</h2>
+<p>Category: Electronics</p>
+<p>Condition: Not specified</p>
+<p>Location: Lagos, Nigeria</p>
+<p>Delivery: To be confirmed with seller</p>
+</section>
+</main>
+
+</body>
+</html>
