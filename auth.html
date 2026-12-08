@@ -4,82 +4,507 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login / Register | SUNNET</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#f47721">
+  <title>Join SUNNET | Buy. Sell. Advertise. Grow.</title>
+  <link rel="icon" type="image/png" href="sunnet-logo.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f8f6;
+      color: #17221b;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      padding: 16px 7%;
+      background: #fff;
+      border-bottom: 1px solid #e9eee9;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 25px;
+      font-weight: 900;
+      color: #f47721;
+    }
+
+    .brand-name span {
+      color: #168b45;
+    }
+
+    .page {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome-panel {
+      background: linear-gradient(145deg, #f47721, #e96c1c 55%, #168b45);
+      color: white;
+      padding: 70px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .welcome-panel h1 {
+      font-size: clamp(35px, 5vw, 55px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .welcome-panel p {
+      max-width: 430px;
+      line-height: 1.8;
+      color: #fff4eb;
+      font-size: 16px;
+    }
+
+    .benefits {
+      margin-top: 35px;
+      display: grid;
+      gap: 17px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .form-panel {
+      padding: 45px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      border: 1px solid #e9eee9;
+      border-radius: 18px;
+      padding: 38px;
+      box-shadow: 0 15px 45px rgba(20,50,30,.07);
+    }
+
+    .mobile-logo {
+      display: none;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .mobile-logo img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .form-heading {
+      margin-bottom: 28px;
+    }
+
+    .form-heading small {
+      color: #168b45;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+    }
+
+    .form-heading h2 {
+      font-size: 29px;
+      margin: 9px 0;
+    }
+
+    .form-heading p {
+      font-size: 13px;
+      color: #7b857e;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dfe6df;
+      border-radius: 9px;
+      background: #fbfcfb;
+      outline: none;
+      font-size: 14px;
+      color: #17221b;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #168b45;
+      box-shadow: 0 0 0 3px rgba(22,139,69,.09);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #168b45;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #f47721;
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+      margin-top: 5px;
+    }
+
+    .submit-button:hover {
+      background: #df6415;
+    }
+
+    .submit-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    #auth-message {
+      margin-top: 15px;
+      font-size: 13px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .switch-area {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 13px;
+      color: #69756d;
+    }
+
+    #switch-mode {
+      border: none;
+      background: none;
+      color: #168b45;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 5px;
+      font-size: 13px;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #7b857e;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: #f47721;
+    }
+
+    .terms {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #929b94;
+      line-height: 1.7;
+    }
+
+    @media(max-width: 800px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-panel {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 35px 18px;
+      }
+
+      .auth-card {
+        padding: 30px 23px;
+      }
+
+      .mobile-logo {
+        display: block;
+      }
+
+      .topbar {
+        padding: 10px 5%;
+      }
+    }
+
+    @media(max-width: 380px) {
+      .form-heading h2 {
+        font-size: 25px;
+      }
+
+      .auth-card {
+        padding: 25px 18px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <main class="auth-container">
-    <h1 style="color:#f47b20;">SUNNET</h1>
-    <p>Buy. Sell. Advertise. Grow.</p>
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="sunnet-logo.png" alt="SUNNET Logo">
+    <div class="brand-name">SUN<span>NET</span></div>
+  </a>
+</header>
 
-    <h2 id="form-title">Create your account</h2>
+<main class="page">
 
-    <form id="auth-form" data-mode="register">
-
-      <div id="name-field">
-        <label for="fullName">Full name</label>
-        <input id="fullName" type="text" placeholder="Your full name">
-      </div>
-
-      <label for="email">Email address</label>
-      <input id="email" type="email" placeholder="Enter your email" required>
-
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter password" minlength="6" required>
-
-      <div id="role-field">
-        <label for="accountType">Account type</label>
-        <select id="accountType" required>
-          <option value="buyer">Buyer</option>
-          <option value="seller">Seller</option>
-          <option value="advertiser">Advertiser</option>
-        </select>
-      </div>
-
-      <button type="submit" id="submit-button">Create Account</button>
-
-      <p id="auth-message" role="status"></p>
-    </form>
+  <section class="welcome-panel">
+    <h1>Your world of buying, selling and growing.</h1>
 
     <p>
-      <span id="switch-text">Already have an account?</span>
-      <button type="button" id="switch-mode">Login</button>
+      Welcome to SUNNET, a marketplace built to connect buyers,
+      sellers and businesses. Discover opportunities and grow
+      your business in one place.
     </p>
 
-    <a href="index.html">Back to Home</a>
-  </main>
+    <div class="benefits">
+      <div class="benefit">
+        <span class="check">✓</span>
+        Discover products and services
+      </div>
 
-  <script type="module" src="auth.js"></script>
+      <div class="benefit">
+        <span class="check">✓</span>
+        Create your own seller store
+      </div>
 
-  <script>
-    const form = document.getElementById("auth-form");
-    const switchButton = document.getElementById("switch-mode");
+      <div class="benefit">
+        <span class="check">✓</span>
+        Advertise and reach customers
+      </div>
 
-    switchButton.addEventListener("click", () => {
-      const isRegister = form.dataset.mode === "register";
+      <div class="benefit">
+        <span class="check">✓</span>
+        Grow with the SUNNET community
+      </div>
+    </div>
+  </section>
 
-      form.dataset.mode = isRegister ? "login" : "register";
+  <section class="form-panel">
+    <div class="auth-card">
 
-      document.getElementById("form-title").textContent =
-        isRegister ? "Welcome Back" : "Create your account";
+      <div class="mobile-logo">
+        <img src="sunnet-logo.png" alt="SUNNET Logo">
+      </div>
 
-      document.getElementById("submit-button").textContent =
-        isRegister ? "Login" : "Create Account";
+      <div class="form-heading">
+        <small>WELCOME TO SUNNET</small>
+        <h2 id="form-title">Create your account</h2>
+        <p id="form-description">
+          Join thousands of people discovering new opportunities.
+        </p>
+      </div>
 
-      document.getElementById("name-field").hidden = isRegister;
-      document.getElementById("role-field").hidden = isRegister;
+      <form id="auth-form" data-mode="register">
 
-      document.getElementById("fullName").required = !isRegister;
-      document.getElementById("accountType").required = !isRegister;
+        <div class="field" id="name-field">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+        </div>
 
-      document.getElementById("switch-text").textContent =
-        isRegister ? "Don't have an account?" : "Already have an account?";
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+        </div>
 
-      switchButton.textContent = isRegister ? "Register" : "Login";
-      document.getElementById("auth-message").textContent = "";
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="password-wrap">
+            <input
+              id="password"
+              type="password"
+              placeholder="Create a password"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="toggle-password"
+            >Show</button>
+          </div>
+        </div>
+
+        <div class="field" id="role-field">
+          <label for="accountType">Choose account type</label>
+
+          <select id="accountType" required>
+            <option value="buyer">Buyer — I want to shop</option>
+            <option value="seller">Seller — I want to sell</option>
+            <option value="advertiser">Advertiser — I want to promote</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          id="submit-button"
+          class="submit-button"
+        >Create Account</button>
+
+        <p id="auth-message" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="switch-area">
+        <span id="switch-text">Already have an account?</span>
+        <button type="button" id="switch-mode">Login</button>
+      </div>
+
+      <p class="terms">
+        By continuing, you agree to use SUNNET responsibly.
+      </p>
+
+      <a href="index.html" class="home-link">← Back to SUNNET homepage</a>
+
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="auth.js"></script>
+
+<script>
+  const form = document.getElementById("auth-form");
+  const switchButton = document.getElementById("switch-mode");
+  const password = document.getElementById("password");
+
+  switchButton.addEventListener("click", () => {
+    const isRegister = form.dataset.mode === "register";
+
+    form.dataset.mode = isRegister ? "login" : "register";
+
+    document.getElementById("form-title").textContent =
+      isRegister ? "Welcome back" : "Create your account";
+
+    document.getElementById("form-description").textContent =
+      isRegister
+        ? "Sign in to continue your SUNNET journey."
+        : "Join SUNNET and discover new opportunities.";
+
+    document.getElementById("submit-button").textContent =
+      isRegister ? "Login to SUNNET" : "Create Account";
+
+    document.getElementById("name-field").hidden = isRegister;
+    document.getElementById("role-field").hidden = isRegister;
+
+    document.getElementById("fullName").required = !isRegister;
+    document.getElementById("accountType").required = !isRegister;
+
+    password.autocomplete = isRegister
+      ? "current-password"
+      : "new-password";
+
+    document.getElementById("switch-text").textContent =
+      isRegister
+        ? "Don't have an account?"
+        : "Already have an account?";
+
+    switchButton.textContent =
+      isRegister ? "Register" : "Login";
+
+    document.getElementById("auth-message").textContent = "";
+
+    password.type = "password";
+    document.getElementById("toggle-password").textContent = "Show";
+  });
+
+  document.getElementById("toggle-password")
+    .addEventListener("click", () => {
+      const button = document.getElementById("toggle-password");
+
+      const showing = password.type === "text";
+
+      password.type = showing ? "password" : "text";
+      button.textContent = showing ? "Show" : "Hide";
     });
-  </script>
+</script>
 
 </body>
 </html>
