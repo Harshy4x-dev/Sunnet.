@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Join SUNNET</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+
+    .auth-page {
+
+      min-height: 100vh;
+
+      background: linear-gradient(135deg, #fff7ef, #eef8f1);
+
+      display: grid;
+
+      place-items: center;
+
+      padding: 30px 15px;
+
+    }
+
+    .auth-card {
+
+      width: 100%;
+
+      max-width: 460px;
+
+      background: white;
+
+      padding: 35px;
+
+      border-radius: 18px;
+
+      box-shadow: 0 15px 50px #00000010;
+
+    }
+
+    .auth-card h1 { font-size: 28px; margin: 15px 0 5px; }
+
+    .auth-card > p { color: #69746d; margin-bottom: 25px; }
+
+    .auth-card label {
+
+      display: block;
+
+      font-weight: 700;
+
+      font-size: 13px;
+
+      margin: 15px 0 7px;
+
+    }
+
+    .auth-card input, .auth-card select {
+
+      width: 100%;
+
+      padding: 13px;
+
+      border: 1px solid #dfe6df;
+
+      border-radius: 8px;
+
+      font-size: 15px;
+
+      background: white;
+
+    }
+
+    .auth-card button {
+
+      width: 100%;
+
+      padding: 14px;
+
+      background: #f47721;
+
+      color: white;
+
+      border: 0;
+
+      border-radius: 8px;
+
+      font-weight: 700;
+
+      font-size: 15px;
+
+      margin-top: 22px;
+
+      cursor: pointer;
+
+    }
+
+    .auth-switch {
+
+      text-align: center;
+
+      margin-top: 22px;
+
+      font-size: 14px;
+
+    }
+
+    .auth-switch a { color: #16834a; font-weight: 700; }
+
+    .auth-back { display: inline-block; margin-top: 20px; color: #16834a; }
+
+    .auth-form { display: none; }
+
+    .auth-form.active { display: block; }
+
+    .auth-tabs { display: flex; gap: 10px; margin: 20px 0; }
+
+    .auth-tabs button {
+
+      margin: 0;
+
+      background: #edf4ef;
+
+      color: #16834a;
+
+    }
+
+    .auth-tabs button.active {
+
+      background: #16834a;
+
+      color: white;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="auth-page">
+
+    <section class="auth-card">
+
+      <a href="index.html" class="logo">SUN<span>NET</span></a>
+
+      <h1>Welcome to SUNNET</h1>
+
+      <p>Join the marketplace. Discover opportunities and grow.</p>
+
+      <div class="auth-tabs">
+
+        <button type="button" id="signupTab" class="active">Create account</button>
+
+        <button type="button" id="loginTab">Login</button>
+
+      </div>
+
+      <form id="signupForm" class="auth-form active">
+
+        <label for="fullName">Full name</label>
+
+        <input id="fullName" type="text" placeholder="Enter your full name" required>
+
+        <label for="signupEmail">Email address</label>
+
+        <input id="signupEmail" type="email" placeholder="Enter your email" required>
+
+        <label for="accountType">Account type</label>
+
+        <select id="accountType" required>
+
+          <option value="">Choose account type</option>
+
+          <option value="buyer">Buyer</option>
+
+          <option value="seller">Seller</option>
+
+          <option value="advertiser">Advertiser</option>
+
+        </select>
+
+        <label for="signupPassword">Password</label>
+
+        <input id="signupPassword" type="password" placeholder="Create a password" minlength="8" required>
+
+        <button type="submit">Create my account</button>
+
+      </form>
+
+      <form id="loginForm" class="auth-form">
+
+        <label for="loginEmail">Email address</label>
+
+        <input id="loginEmail" type="email" placeholder="Enter your email" required>
+
+        <label for="loginPassword">Password</label>
+
+        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login to SUNNET</button>
+
+      </form>
+
+      <div class="auth-switch">
+
+        By continuing, you agree to SUNNET's terms and privacy policy.
+
+      </div>
+
+      <a href="index.html" class="auth-back">← Back to marketplace</a>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    const signupTab = document.getElementById("signupTab");
+
+    const loginTab = document.getElementById("loginTab");
+
+    const signupForm = document.getElementById("signupForm");
+
+    const loginForm = document.getElementById("loginForm");
+
+    signupTab.addEventListener("click", () => {
+
+      signupForm.classList.add("active");
+
+      loginForm.classList.remove("active");
+
+      signupTab.classList.add("active");
+
+      loginTab.classList.remove("active");
+
+    });
+
+    loginTab.addEventListener("click", () => {
+
+      loginForm.classList.add("active");
+
+      signupForm.classList.remove("active");
+
+      loginTab.classList.add("active");
+
+      signupTab.classList.remove("active");
+
+    });
+
+    signupForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      alert("Account registration will be activated when Firebase is connected.");
+
+    });
+
+    loginForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      alert("Login will be activated when Firebase is connected.");
+
+    });
+
+  </script>
+
+</body>
+
+</html>
