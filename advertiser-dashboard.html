@@ -4,123 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advertiser Dashboard | SUNNET</title>
-<link rel="stylesheet" href="styles.css">
+<title>SUNNET | Advertiser Dashboard</title>
+
 <style>
-body { background:#f5f7f5; }
-.topbar { background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eee8; }
-.topbar a { color:#16834a;font-weight:bold;text-decoration:none; }
-.layout { display:grid;grid-template-columns:230px 1fr;min-height:90vh; }
-.sidebar { background:#172b20;padding:25px 16px;color:white; }
-.sidebar h3 { margin-bottom:22px; }
-.sidebar a { display:block;color:#dce9df;padding:12px;text-decoration:none;border-radius:7px;font-size:14px;margin:4px 0; }
-.sidebar a:hover,.sidebar a.active { background:#16834a; }
-main { padding:32px;min-width:0; }
-h1 { font-size:28px; }
-.subtitle { color:#69746d;margin-bottom:25px; }
-.stats { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px; }
-.card,.panel { background:white;border:1px solid #e8eee8;border-radius:12px;padding:22px; }
-.card small { color:#69746d; }
-.card h2 { margin-top:8px;font-size:26px; }
-.panel { margin-top:20px; }
-.panel h2 { font-size:19px;margin-bottom:15px; }
-.create-button { display:inline-block;background:#f47721;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold; }
-.empty { color:#69746d;padding:15px 0; }
-.campaign-form { display:grid;gap:12px; }
-.campaign-form input,.campaign-form select,.campaign-form textarea { width:100%;padding:12px;border:1px solid #dfe6df;border-radius:8px;font:inherit; }
-.campaign-form button { background:#16834a;color:white;padding:13px;border:0;border-radius:8px;font-weight:bold;cursor:pointer; }
-@media(max-width:750px) {
-.layout { grid-template-columns:1fr; }
-.sidebar { display:flex;overflow-x:auto;gap:5px;padding:10px; }
-.sidebar h3 { display:none; }
-.sidebar a { white-space:nowrap; }
-main { padding:20px 14px; }
-.stats { grid-template-columns:1fr; }
+:root {
+  --orange:#f47721;
+  --green:#168b45;
+  --dark:#17231c;
+  --light:#f5f7f5;
+  --muted:#718078;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+}
+
+header {
+  background:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 12px #0000000c;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:800;
+}
+
+.brand img {
+  width:45px;
+  height:45px;
+  object-fit:contain;
+}
+
+.brand span {color:var(--orange)}
+.brand b {color:var(--green)}
+
+header a {
+  text-decoration:none;
+  color:var(--green);
+  font-weight:bold;
+}
+
+.container {
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.welcome {
+  margin-bottom:25px;
+}
+
+.welcome h1 {
+  font-size:27px;
+  margin-bottom:8px;
+}
+
+.welcome p,.muted {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.wallet {
+  background:linear-gradient(120deg,#f47721,#168b45);
+  color:white;
+  border-radius:18px;
+  padding:27px;
+  margin-bottom:25px;
+}
+
+.wallet small {opacity:.9}
+
+.balance {
+  font-size:35px;
+  font-weight:bold;
+  margin:12px 0 20px;
+}
+
+button {
+  border:none;
+  cursor:pointer;
+  padding:13px 18px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.white-btn {
+  background:white;
+  color:var(--green);
+}
+
+.green-btn {
+  background:var(--green);
+  color:white;
+}
+
+.orange-btn {
+  background:var(--orange);
+  color:white;
+}
+
+.section {
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:22px;
+  box-shadow:0 3px 15px #00000008;
+}
+
+.section h2 {
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+.packages {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+
+.package {
+  border:2px solid #e8eee9;
+  border-radius:12px;
+  padding:17px 10px;
+  text-align:center;
+  cursor:pointer;
+  background:white;
+}
+
+.package.selected {
+  border-color:var(--green);
+  background:#f0faf3;
+}
+
+.package h3 {
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.package strong {
+  color:var(--green);
+  font-size:20px;
+}
+
+.package p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:7px;
+}
+
+label {
+  display:block;
+  margin:17px 0 7px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+input,textarea,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4de;
+  border-radius:8px;
+  outline:none;
+  font-size:14px;
+  background:white;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--green);
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.total {
+  background:#f0faf3;
+  padding:17px;
+  border-radius:10px;
+  margin:18px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.total strong {
+  font-size:23px;
+  color:var(--green);
+}
+
+.notice {
+  background:#fff7e9;
+  color:#80521b;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
+  margin:15px 0;
+}
+
+.transaction {
+  padding:15px 0;
+  border-bottom:1px solid #edf0ed;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+}
+
+.status {
+  color:#b56b16;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  .welcome h1 {font-size:23px}
+  .section {padding:17px}
+  .balance {font-size:30px}
 }
 </style>
 </head>
+
 <body>
 
-<header class="topbar">
-<a href="index.html" class="logo">SUN<span>NET</span></a>
-<a href="index.html">Visit marketplace ↗</a>
+<header>
+  <div class="brand">
+    <img src="sunnet-logo.png" alt="SUNNET">
+    <div><span>SUN</span><b>NET</b></div>
+  </div>
+  <a href="index.html">Visit Marketplace</a>
 </header>
 
-<div class="layout">
-<aside class="sidebar">
-<h3>ADVERTISER CENTRE</h3>
-<a href="#" class="active">Overview</a>
-<a href="#create">Create Campaign</a>
-<a href="#campaigns">My Campaigns</a>
-<a href="#analytics">Analytics</a>
-<a href="#billing">Billing</a>
-<a href="auth.html">Sign out</a>
-</aside>
+<main class="container">
 
-<main>
-<h1>Advertiser Dashboard</h1>
-<p class="subtitle">Promote your business and reach more customers with SUNNET.</p>
+  <div class="welcome">
+    <h1>Advertiser Dashboard</h1>
+    <p>Manage your advertising campaigns and reach more customers on SUNNET.</p>
+  </div>
 
-<div class="stats">
-<div class="card"><small>Total Campaigns</small><h2>0</h2></div>
-<div class="card"><small>Total Views</small><h2>0</h2></div>
-<div class="card"><small>Total Clicks</small><h2>0</h2></div>
-</div>
+  <section class="wallet">
+    <small>Advertising Wallet Balance</small>
+    <div class="balance">₦0.00</div>
+    <button class="white-btn" onclick="depositNotice()">
+      + Fund Advertising Wallet
+    </button>
+    <p style="font-size:12px;margin-top:14px;opacity:.9">
+      Your advertising funds are separate from your customer wallet.
+    </p>
+  </section>
 
-<section class="panel" id="create">
-<h2>Create an Advertising Campaign</h2>
-<p class="empty">Campaign submission is a preview. Publishing and payment will be connected later.</p>
-<form class="campaign-form" id="campaignForm">
-<input type="text" placeholder="Campaign title" required>
-<select required>
-<option value="">Choose advertising category</option>
-<option>Product promotion</option>
-<option>Business promotion</option>
-<option>Service promotion</option>
-<option>Event promotion</option>
-</select>
-<textarea placeholder="Describe your advertisement" rows="4" required></textarea>
-<input type="url" placeholder="Website or contact link (optional)">
-<button type="submit">Save Campaign Draft</button>
-</form>
-</section>
+  <section class="section">
+    <h2>Promote Your Advertisement</h2>
+    <p class="muted">Choose how long you want your advertisement promoted.</p>
 
-<section class="panel" id="campaigns">
-<h2>My Campaigns</h2>
-<p class="empty" id="campaignEmpty">You haven't created any campaign drafts yet.</p>
-<ul id="campaignList"></ul>
-</section>
+    <div class="packages">
 
-<section class="panel" id="analytics">
-<h2>Campaign Analytics</h2>
-<p class="empty">Views, clicks and engagement reports will appear here.</p>
-</section>
+      <div class="package selected" data-days="1" data-price="500" onclick="choosePackage(this)">
+        <h3>1 Day</h3>
+        <strong>₦500</strong>
+        <p>Quick promotion</p>
+      </div>
 
-<section class="panel" id="billing">
-<h2>Advertising Billing</h2>
-<p class="empty">Advertising packages and secure payment options will be added later.</p>
-</section>
+      <div class="package" data-days="3" data-price="1200" onclick="choosePackage(this)">
+        <h3>3 Days</h3>
+        <strong>₦1,200</strong>
+        <p>Short campaign</p>
+      </div>
+
+      <div class="package" data-days="7" data-price="2500" onclick="choosePackage(this)">
+        <h3>7 Days</h3>
+        <strong>₦2,500</strong>
+        <p>Weekly promotion</p>
+      </div>
+
+      <div class="package" data-days="14" data-price="4000" onclick="choosePackage(this)">
+        <h3>14 Days</h3>
+        <strong>₦4,000</strong>
+        <p>Extended reach</p>
+      </div>
+
+      <div class="package" data-days="30" data-price="6500" onclick="choosePackage(this)">
+        <h3>30 Days</h3>
+        <strong>₦6,500</strong>
+        <p>Maximum exposure</p>
+      </div>
+
+    </div>
+
+    <div class="total">
+      <div>
+        <small>Selected promotion</small>
+        <p id="selectedDuration">1 Day</p>
+      </div>
+      <strong id="selectedPrice">₦500</strong>
+    </div>
+
+    <label for="adTitle">Advertisement Title</label>
+    <input id="adTitle" type="text" placeholder="Enter your advertisement title">
+
+    <label for="adDescription">Advertisement Description</label>
+    <textarea id="adDescription" placeholder="Describe what you are advertising"></textarea>
+
+    <label for="adCategory">Category</label>
+    <select id="adCategory">
+      <option value="">Choose category</option>
+      <option>Phones & Technology</option>
+      <option>Fashion & Beauty</option>
+      <option>Vehicles</option>
+      <option>Properties</option>
+      <option>Home & Living</option>
+      <option>Services</option>
+      <option>Jobs & Business</option>
+      <option>Other</option>
+    </select>
+
+    <div class="notice">
+      Your advertisement will be submitted for approval. Promotion begins only after approval and successful payment.
+    </div>
+
+    <button class="green-btn" style="width:100%" onclick="submitCampaign()">
+      Continue to Promotion
+    </button>
+  </section>
+
+  <section class="section">
+    <h2>Recent Transactions</h2>
+    <p class="muted">Your advertising wallet activity will appear here.</p>
+    <div class="transaction">
+      <span>No transactions yet</span>
+      <span>₦0.00</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>My Campaigns</h2>
+    <p class="muted">Your submitted advertisements and their approval status will appear here.</p>
+    <div id="campaignList">
+      <div class="transaction">
+        <span>No campaigns submitted yet</span>
+        <span class="status">—</span>
+      </div>
+    </div>
+  </section>
+
 </main>
-</div>
+
+<footer>
+  © 2026 SUNNET. Buy. Sell. Advertise. Grow.
+</footer>
 
 <script>
-const campaignForm = document.getElementById("campaignForm");
-const campaignList = document.getElementById("campaignList");
-const campaignEmpty = document.getElementById("campaignEmpty");
+let selectedDays = 1;
+let selectedPrice = 500;
 
-campaignForm.addEventListener("submit", function(event) {
-  event.preventDefault();
+function money(amount) {
+  return "₦" + amount.toLocaleString("en-NG");
+}
 
-  const title = campaignForm.querySelector('input[type="text"]').value.trim();
-  const category = campaignForm.querySelector("select").value;
+function choosePackage(element) {
+  document.querySelectorAll(".package").forEach(item => {
+    item.classList.remove("selected");
+  });
 
-  const item = document.createElement("li");
-  item.textContent = title + " — " + category + " (local demo draft)";
-  campaignList.appendChild(item);
+  element.classList.add("selected");
 
-  campaignEmpty.style.display = "none";
-  campaignForm.reset();
-});
+  selectedDays = Number(element.dataset.days);
+  selectedPrice = Number(element.dataset.price);
+
+  document.getElementById("selectedDuration").textContent =
+    selectedDays + (selectedDays === 1 ? " Day" : " Days");
+
+  document.getElementById("selectedPrice").textContent =
+    money(selectedPrice);
+}
+
+function depositNotice() {
+  alert(
+    "Flutterwave payment setup is not connected yet. Wallet deposits will become available after merchant registration and approval."
+  );
+}
+
+function submitCampaign() {
+  const title = document.getElementById("adTitle").value.trim();
+  const description = document.getElementById("adDescription").value.trim();
+  const category = document.getElementById("adCategory").value;
+
+  if (!title || !description || !category) {
+    alert("Please complete all advertisement details.");
+    return;
+  }
+
+  alert(
+    "Your campaign details are ready. Payment and campaign submission will be enabled after the secure Flutterwave and backend integration is completed.\n\nPromotion: " +
+    selectedDays + " days\nFee: " + money(selectedPrice)
+  );
+}
 </script>
 
 </body>
