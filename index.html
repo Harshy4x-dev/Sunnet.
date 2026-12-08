@@ -5,26 +5,170 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f47721">
-  <meta name="description" content="SUNNET — Buy, sell, advertise and grow. Nigeria's marketplace for products, services and opportunities.">
-  <title>SUNNET — Buy. Sell. Advertise. Grow.</title>
-  <link rel="icon" type="image/png" href="sunnet-logo.png">
-  <link rel="apple-touch-icon" href="sunnet-logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="SUNNET — Buy, sell, advertise and grow. Discover products, services and great deals across Nigeria.">
+  <title>SUNNET | Buy. Sell. Advertise. Grow.</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 5%;
+      background: white;
+      box-shadow: 0 2px 10px #00000010;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo img { width: 145px; max-height: 55px; object-fit: contain; }
+    nav { display: flex; gap: 20px; }
+    nav a { color: #333; font-weight: 600; font-size: 14px; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .header-actions a {
+      padding: 10px 15px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .login { color: #238b45; }
+    .register { background: #f47721; color: white; }
+
+    .hero {
+      padding: 75px 6%;
+      background: linear-gradient(120deg, #fff2e8, #e9f8ed);
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 55px); line-height: 1.15; }
+    .hero h1 span { color: #f47721; }
+    .hero p { max-width: 600px; margin: 18px auto; color: #555; }
+    .hero-buttons {
+      display: flex; justify-content: center;
+      gap: 12px; flex-wrap: wrap; margin-top: 25px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .btn-orange { background: #f47721; color: white; }
+    .btn-green { background: #238b45; color: white; }
+
+    section { padding: 48px 6%; }
+    .section-heading { text-align: center; margin-bottom: 25px; }
+    .section-heading h2 { font-size: 27px; }
+    .section-heading p { color: #777; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 13px;
+    }
+    .category {
+      background: #f7f8f6;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 20px 10px;
+      text-align: center;
+      color: #238b45;
+      font-weight: bold;
+    }
+    .category:hover { border-color: #f47721; }
+
+    .marketplace {
+      background: #f7f8f6;
+      text-align: center;
+    }
+    .marketplace-content {
+      max-width: 650px;
+      margin: auto;
+    }
+    .marketplace-content h2 { font-size: 30px; margin-bottom: 10px; }
+    .marketplace-content p { color: #666; margin-bottom: 22px; }
+
+    .advertise-section {
+      background: linear-gradient(120deg, #f47721, #238b45);
+      color: white;
+      text-align: center;
+    }
+    .advertise-section h2 { font-size: 30px; }
+    .advertise-section p { margin: 10px auto 20px; max-width: 600px; }
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      max-width: 850px;
+      margin: 25px auto;
+    }
+    .price-card {
+      background: white;
+      color: #222;
+      padding: 17px 10px;
+      border-radius: 10px;
+    }
+    .price-card strong { display: block; color: #238b45; font-size: 20px; }
+    .price-card small { color: #666; }
+    .advertise-button {
+      display: inline-block;
+      background: white;
+      color: #238b45;
+      padding: 14px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .seller {
+      text-align: center;
+      background: #fff8f2;
+    }
+    .seller h2 { margin-bottom: 10px; }
+
+    footer {
+      background: #202820;
+      color: white;
+      padding: 30px 6%;
+      text-align: center;
+    }
+    footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
+    footer a { color: #ffad70; }
+
+    @media(max-width: 700px) {
+      header { flex-wrap: wrap; }
+      .logo img { width: 110px; }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      nav a { font-size: 12px; }
+      .header-actions a { padding: 8px 10px; }
+      .hero { padding: 55px 5%; }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="header">
+<header>
   <a href="index.html" class="logo">
     <img src="sunnet-logo.png" alt="SUNNET Logo">
-    <span class="logo-text">SUN<span>NET</span><small>MARKETPLACE</small></span>
   </a>
 
-  <nav class="nav">
-    <a href="#home">Home</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Explore</a>
     <a href="#categories">Categories</a>
-    <a href="#listings">Explore</a>
     <a href="#advertise">Advertise</a>
-    <a href="#about">About</a>
   </nav>
 
   <div class="header-actions">
@@ -34,202 +178,103 @@
 </header>
 
 <main>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow">WELCOME TO THE FUTURE OF COMMERCE</span>
-    <h1>Buy. Sell.<br><span>Advertise.</span> Grow.</h1>
-    <p>Discover amazing products, connect with trusted sellers, advertise your business and grow with SUNNET.</p>
-
-    <div class="hero-buttons">
-      <a href="#listings" class="primary-btn">Explore Marketplace</a>
-      <a href="auth.html" class="secondary-btn">Start Selling</a>
-    </div>
-
-    <div class="trust">
-      <span>✓ Products</span>
-      <span>✓ Services</span>
-      <span>✓ Opportunities</span>
-    </div>
-  </div>
-
-  <div class="hero-card">
-    <div class="floating-label">YOUR MARKETPLACE, YOUR WORLD</div>
-    <div class="hero-circle">
-      <img src="sunnet-logo.png" alt="SUNNET" class="hero-logo">
-    </div>
-    <div class="hero-card-bottom">
-      <strong>Everything starts here.</strong>
-      <span>One platform. Endless opportunities.</span>
-    </div>
-  </div>
-</section>
-
-<section class="search-section">
-  <div>
-    <h2>What are you looking for?</h2>
-    <p>Find products, services and businesses across Nigeria.</p>
-  </div>
-
-  <form class="search-bar" id="searchForm">
-    <input type="search" id="searchInput" placeholder="Search phones, cars, fashion, services..." aria-label="Search listings">
-    <select id="location">
-      <option value="">All locations</option>
-      <option>Lagos</option>
-      <option>Abuja</option>
-      <option>Ogun</option>
-      <option>Rivers</option>
-      <option>Kano</option>
-    </select>
-    <button type="submit">Search</button>
-  </form>
-</section>
-
-<section class="categories section" id="categories">
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">EXPLORE SUNNET</span>
-      <h2>Browse categories</h2>
-      <p>Find exactly what you need.</p>
-    </div>
-    <a href="#listings">Explore all →</a>
-  </div>
-
-  <div class="category-grid">
-    <a href="#listings" class="category"><span>📱</span><strong>Phones & Tech</strong><small>Gadgets and electronics</small></a>
-    <a href="#listings" class="category"><span>👗</span><strong>Fashion</strong><small>Style and accessories</small></a>
-    <a href="#listings" class="category"><span>🚗</span><strong>Vehicles</strong><small>Cars and motorcycles</small></a>
-    <a href="#listings" class="category"><span>🏠</span><strong>Properties</strong><small>Homes and land</small></a>
-    <a href="#listings" class="category"><span>🛋️</span><strong>Home & Living</strong><small>Furniture and appliances</small></a>
-    <a href="#listings" class="category"><span>💼</span><strong>Jobs & Business</strong><small>Work and opportunities</small></a>
-    <a href="#listings" class="category"><span>🛠️</span><strong>Services</strong><small>Professional services</small></a>
-    <a href="#listings" class="category"><span>📢</span><strong>Classified Ads</strong><small>Promote anything</small></a>
-  </div>
-</section>
-
-<!-- SUNNET ADVERTISING SECTION -->
-<section class="advertise-section" id="advertise">
-  <div class="advertise-content">
-
-    <span class="advertise-tag">📢 SUNNET ADVERTISING</span>
-
-    <h2>Make Your Business Impossible to Miss!</h2>
-
+  <section class="hero">
+    <h1>Buy. Sell. <span>Advertise.</span> Grow.</h1>
     <p>
-      Reach more customers, promote your products and services,
-      and grow your business with affordable advertising on SUNNET.
+      Discover amazing products, find trusted services,
+      connect with sellers and grow your business on SUNNET.
     </p>
 
-    <div class="advertise-benefits">
-      <span>✓ Promote products</span>
-      <span>✓ Advertise services</span>
-      <span>✓ Reach more customers</span>
+    <div class="hero-buttons">
+      <a href="marketplace.html" class="btn btn-orange">
+        Explore Marketplace
+      </a>
+      <a href="auth.html" class="btn btn-green">
+        Start Selling
+      </a>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="section-heading">
+      <h2>Explore Categories</h2>
+      <p>Find what you need in one marketplace.</p>
     </div>
 
-    <h3>Choose your promotion package</h3>
+    <div class="categories">
+      <a class="category" href="marketplace.html">📱 Phones & Tech</a>
+      <a class="category" href="marketplace.html">👗 Fashion</a>
+      <a class="category" href="marketplace.html">🏠 Home & Living</a>
+      <a class="category" href="marketplace.html">🚗 Vehicles</a>
+      <a class="category" href="marketplace.html">🏢 Properties</a>
+      <a class="category" href="marketplace.html">🛠️ Services</a>
+      <a class="category" href="marketplace.html">💼 Jobs</a>
+      <a class="category" href="marketplace.html">🏪 Business</a>
+    </div>
+  </section>
 
-    <div class="advertise-prices">
-      <div>
+  <section class="marketplace">
+    <div class="marketplace-content">
+      <h2>Discover the SUNNET Marketplace</h2>
+      <p>
+        Browse products and services from sellers across Nigeria.
+        You don't need an account just to explore.
+      </p>
+      <a href="marketplace.html" class="btn btn-orange">
+        Explore All Listings →
+      </a>
+    </div>
+  </section>
+
+  <section id="advertise" class="advertise-section">
+    <h2>SUNNET Advertising</h2>
+    <p>
+      Make your business impossible to miss!
+      Promote your products and reach more potential customers.
+    </p>
+
+    <div class="prices">
+      <div class="price-card">
+        <small>1 Day</small>
         <strong>₦500</strong>
-        <span>1 Day</span>
       </div>
-
-      <div>
+      <div class="price-card">
+        <small>3 Days</small>
         <strong>₦1,200</strong>
-        <span>3 Days</span>
       </div>
-
-      <div>
+      <div class="price-card">
+        <small>7 Days</small>
         <strong>₦2,500</strong>
-        <span>7 Days</span>
       </div>
-
-      <div>
+      <div class="price-card">
+        <small>14 Days</small>
         <strong>₦4,000</strong>
-        <span>14 Days</span>
       </div>
-
-      <div>
+      <div class="price-card">
+        <small>30 Days</small>
         <strong>₦6,500</strong>
-        <span>30 Days</span>
       </div>
     </div>
 
     <a href="auth.html" class="advertise-button">
-      Start Advertising →
+      Advertise Your Business
     </a>
+  </section>
 
-    <small>Affordable advertising. Bigger opportunities.</small>
-
-  </div>
-</section>
-<!-- END SUNNET ADVERTISING SECTION -->
-
-<section class="listings section" id="listings">
-  <div class="section-heading">
-    <div>
-      <span class="eyebrow">DISCOVER SOMETHING NEW</span>
-      <h2>Explore the marketplace</h2>
-      <p>Sample listings to demonstrate the SUNNET experience.</p>
-    </div>
-    <a href="auth.html">Post an item →</a>
-  </div>
-
-  <div class="listing-grid" id="listingGrid">
-    <article class="product">
-      <div class="product-image">📱</div>
-      <span class="product-tag">Electronics</span>
-      <h3>Smartphone</h3>
-      <strong>₦150,000</strong>
-      <p>Lagos, Nigeria</p>
-    </article>
-
-    <article class="product">
-      <div class="product-image">👟</div>
-      <span class="product-tag">Fashion</span>
-      <h3>Fashion Sneakers</h3>
-      <strong>₦25,000</strong>
-      <p>Abuja, Nigeria</p>
-    </article>
-
-    <article class="product">
-      <div class="product-image">🛋️</div>
-      <span class="product-tag">Home</span>
-      <h3>Modern Sofa</h3>
-      <strong>₦280,000</strong>
-      <p>Ogun, Nigeria</p>
-    </article>
-
-    <article class="product">
-      <div class="product-image">💻</div>
-      <span class="product-tag">Technology</span>
-      <h3>Personal Laptop</h3>
-      <strong>₦320,000</strong>
-      <p>Lagos, Nigeria</p>
-    </article>
-  </div>
-</section>
-
-<section class="seller-banner" id="about">
-  <div>
-    <span class="eyebrow">GROW WITH SUNNET</span>
-    <h2>Have something to sell?</h2>
-    <p>Reach customers, promote your products and grow your business on one platform.</p>
-  </div>
-  <a href="auth.html" class="primary-btn">Become a Seller</a>
-</section>
-
+  <section class="seller">
+    <h2>Ready to Grow Your Business?</h2>
+    <p>Join SUNNET and connect with customers looking for what you offer.</p>
+    <br>
+    <a href="auth.html" class="btn btn-green">Join SUNNET Today</a>
+  </section>
 </main>
 
 <footer>
-  <a href="index.html" class="logo">
-    <img src="sunnet-logo.png" alt="SUNNET Logo">
-    <span class="logo-text">SUN<span>NET</span></span>
-  </a>
+  <h2>SUNNET</h2>
   <p>Buy. Sell. Advertise. Grow.</p>
-  <small>© 2026 SUNNET. All rights reserved.</small>
+  <p>© 2026 SUNNET. All rights reserved.</p>
+  <p><a href="marketplace.html">Explore Marketplace</a></p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
