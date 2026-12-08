@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f47721">
+  <title>Explore Marketplace | SUNNET</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f8f6;
+      color: #222;
+    }
+    header {
+      background: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px #00000010;
+    }
+    .logo { font-size: 25px; font-weight: 800; color: #f47721; text-decoration: none; }
+    .logo span { color: #238b45; }
+    header a { text-decoration: none; color: #238b45; font-weight: bold; }
+    main { max-width: 1100px; margin: auto; padding: 25px 15px; }
+    .hero {
+      background: linear-gradient(120deg, #f47721, #238b45);
+      color: white;
+      padding: 35px 22px;
+      border-radius: 14px;
+    }
+    .hero h1 { margin: 0 0 10px; }
+    .search {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      background: #238b45;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    h2 { margin-top: 30px; }
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 5px 0 15px;
+    }
+    .categories button {
+      white-space: nowrap;
+      background: white;
+      color: #238b45;
+      border: 1px solid #ddd;
+    }
+    .categories button.active { background: #238b45; color: white; }
+    #productGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 15px;
+    }
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+    .product img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #eee;
+    }
+    .product h3 { font-size: 15px; margin: 10px 0 5px; }
+    .price { color: #238b45; font-weight: bold; }
+    .empty {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+    @media(max-width: 480px) {
+      .search { flex-direction: column; }
+      .search button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">SUN<span>NET</span></a>
+  <a href="auth.html">Login / Join</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Explore SUNNET Marketplace</h1>
+    <p>Discover products, compare prices and find great deals.</p>
+    <div class="search">
+      <input id="searchInput" type="search"
+        placeholder="Search products and services...">
+      <button id="searchButton">Search</button>
+    </div>
+  </section>
+
+  <h2>Browse Categories</h2>
+  <div class="categories" id="categories">
+    <button class="active" data-category="All">All</button>
+    <button data-category="Phones & Tech">Phones & Tech</button>
+    <button data-category="Fashion">Fashion</button>
+    <button data-category="Home & Living">Home & Living</button>
+    <button data-category="Vehicles">Vehicles</button>
+    <button data-category="Properties">Properties</button>
+    <button data-category="Services">Services</button>
+    <button data-category="Jobs">Jobs</button>
+  </div>
+
+  <h2>Available Listings</h2>
+  <div id="productGrid">
+    <div class="empty">Loading marketplace listings...</div>
+  </div>
+</main>
+
+<script type="module" src="marketplace.js"></script>
+</body>
+</html>
