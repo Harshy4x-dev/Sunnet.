@@ -1,280 +1,540 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f47721">
-  <meta name="description" content="SUNNET — Buy, sell, advertise and grow. Discover products, services and great deals across Nigeria.">
-  <title>SUNNET | Buy. Sell. Advertise. Grow.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47721">
+<meta name="description" content="SUNNET — More than a marketplace. Discover, trade, earn and grow.">
+<title>SUNNET — More Than a Marketplace</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      color: #222;
-      background: #fff;
-      line-height: 1.6;
-    }
-    a { text-decoration: none; }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 14px 5%;
-      background: white;
-      box-shadow: 0 2px 10px #00000010;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .logo img { width: 145px; max-height: 55px; object-fit: contain; }
-    nav { display: flex; gap: 20px; }
-    nav a { color: #333; font-weight: 600; font-size: 14px; }
-    .header-actions { display: flex; gap: 10px; align-items: center; }
-    .header-actions a {
-      padding: 10px 15px;
-      border-radius: 7px;
-      font-weight: bold;
-      font-size: 13px;
-    }
-    .login { color: #238b45; }
-    .register { background: #f47721; color: white; }
+<script>
+try {
+  document.documentElement.dataset.theme =
+    localStorage.getItem("sunnet-theme") || "light";
+} catch(e) {}
+</script>
 
-    .hero {
-      padding: 75px 6%;
-      background: linear-gradient(120deg, #fff2e8, #e9f8ed);
-      text-align: center;
-    }
-    .hero h1 { font-size: clamp(32px, 6vw, 55px); line-height: 1.15; }
-    .hero h1 span { color: #f47721; }
-    .hero p { max-width: 600px; margin: 18px auto; color: #555; }
-    .hero-buttons {
-      display: flex; justify-content: center;
-      gap: 12px; flex-wrap: wrap; margin-top: 25px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 14px 23px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-    .btn-orange { background: #f47721; color: white; }
-    .btn-green { background: #238b45; color: white; }
+<style>
+:root {
+  --orange:#f47721;
+  --green:#238b45;
+  --bg:#f5f6f2;
+  --surface:#ffffff;
+  --text:#17251b;
+  --muted:#738078;
+  --line:#e6ebe5;
+  --dark:#14251a;
+}
+[data-theme="dark"] {
+  --bg:#101711;
+  --surface:#1b271e;
+  --text:#f3f6f1;
+  --muted:#a7b3a8;
+  --line:#303d32;
+  --dark:#0c160f;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+  transition:.25s;
+}
+a {text-decoration:none;color:inherit}
+button {font:inherit}
+.container {width:min(1180px,91%);margin:auto}
 
-    section { padding: 48px 6%; }
-    .section-heading { text-align: center; margin-bottom: 25px; }
-    .section-heading h2 { font-size: 27px; }
-    .section-heading p { color: #777; }
+/* HEADER */
+header {
+  position:sticky;top:0;z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.header {
+  min-height:76px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo img {width:135px;max-height:55px;object-fit:contain}
+nav {display:flex;gap:26px}
+nav a {font-size:13px;font-weight:bold;color:var(--muted)}
+nav a:hover {color:var(--orange)}
+.actions {display:flex;align-items:center;gap:12px}
+.theme {
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--bg);color:var(--text);
+  cursor:pointer;font-size:18px;
+}
+.login {font-size:13px;font-weight:bold;color:var(--green)}
+.join {
+  background:var(--orange);color:white;
+  padding:11px 17px;border-radius:8px;
+  font-size:13px;font-weight:bold;
+}
 
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 13px;
-    }
-    .category {
-      background: #f7f8f6;
-      border: 1px solid #eee;
-      border-radius: 10px;
-      padding: 20px 10px;
-      text-align: center;
-      color: #238b45;
-      font-weight: bold;
-    }
-    .category:hover { border-color: #f47721; }
+/* HERO */
+.hero {padding:65px 0 55px}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:30px;align-items:center;
+}
+.kicker {
+  display:inline-block;
+  color:var(--green);
+  background:#238b4516;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:11px;font-weight:bold;
+  letter-spacing:1px;
+}
+.hero h1 {
+  font-size:clamp(43px,6.8vw,78px);
+  line-height:1.03;
+  letter-spacing:-4px;
+  margin:23px 0;
+}
+.hero h1 span {color:var(--orange)}
+.hero-copy {
+  color:var(--muted);
+  max-width:520px;font-size:16px;
+}
+.hero-buttons {
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-top:27px;
+}
+.btn {
+  display:inline-block;padding:14px 20px;
+  border-radius:9px;font-size:13px;font-weight:bold;
+}
+.orange {background:var(--orange);color:white}
+.outline {border:1px solid var(--line);background:var(--surface)}
+.hero-note {
+  margin-top:25px;color:var(--muted);
+  font-size:12px;
+}
 
-    .marketplace {
-      background: #f7f8f6;
-      text-align: center;
-    }
-    .marketplace-content {
-      max-width: 650px;
-      margin: auto;
-    }
-    .marketplace-content h2 { font-size: 30px; margin-bottom: 10px; }
-    .marketplace-content p { color: #666; margin-bottom: 22px; }
+/* SIGNATURE VISUAL */
+.visual {
+  min-height:390px;
+  border-radius:25px;
+  background:linear-gradient(145deg,#f47721,#f69b42 50%,#238b45);
+  padding:25px;
+  position:relative;overflow:hidden;
+  color:white;
+}
+.visual:before {
+  content:"";position:absolute;
+  width:290px;height:290px;
+  border:1px solid #ffffff50;
+  border-radius:50%;
+  top:45px;right:-80px;
+}
+.visual:after {
+  content:"";position:absolute;
+  width:190px;height:190px;
+  border:1px solid #ffffff50;
+  border-radius:50%;
+  bottom:-70px;left:-50px;
+}
+.visual-top {
+  display:flex;justify-content:space-between;
+  font-size:11px;font-weight:bold;
+  letter-spacing:1px;position:relative;z-index:1;
+}
+.visual-title {
+  position:relative;z-index:1;
+  margin-top:65px;
+  font-size:43px;line-height:1.05;
+  font-weight:900;letter-spacing:-2px;
+}
+.visual-title span {color:#173d25}
+.visual-bottom {
+  position:absolute;bottom:24px;left:25px;right:25px;
+  display:flex;justify-content:space-between;
+  align-items:end;z-index:2;
+}
+.visual-bottom strong {font-size:14px}
+.visual-bottom small {display:block;font-size:10px;opacity:.85}
+.visual-mark {
+  width:55px;height:55px;
+  border-radius:17px;background:#ffffff25;
+  display:grid;place-items:center;font-size:28px;
+}
 
-    .advertise-section {
-      background: linear-gradient(120deg, #f47721, #238b45);
-      color: white;
-      text-align: center;
-    }
-    .advertise-section h2 { font-size: 30px; }
-    .advertise-section p { margin: 10px auto 20px; max-width: 600px; }
-    .prices {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 12px;
-      max-width: 850px;
-      margin: 25px auto;
-    }
-    .price-card {
-      background: white;
-      color: #222;
-      padding: 17px 10px;
-      border-radius: 10px;
-    }
-    .price-card strong { display: block; color: #238b45; font-size: 20px; }
-    .price-card small { color: #666; }
-    .advertise-button {
-      display: inline-block;
-      background: white;
-      color: #238b45;
-      padding: 14px 25px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
+/* DISCOVERY */
+.discovery {padding:30px 0 70px}
+.discovery-head {
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin-bottom:20px;
+}
+.discovery-head h2 {font-size:27px;letter-spacing:-1px}
+.discovery-head p {color:var(--muted);font-size:12px}
+.discovery-grid {
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;
+  gap:15px;
+}
+.discover-card {
+  min-height:195px;padding:23px;
+  border-radius:17px;background:var(--surface);
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  transition:.2s;
+}
+.discover-card:hover {transform:translateY(-4px)}
+.discover-card.featured {
+  background:var(--dark);color:white;
+  border:0;
+}
+.discover-card .symbol {font-size:28px}
+.discover-card h3 {font-size:20px;line-height:1.2}
+.discover-card p {font-size:12px;color:var(--muted);margin-top:7px}
+.discover-card.featured p {color:#c4d1c6}
+.card-link {font-size:12px;font-weight:bold;color:var(--orange);margin-top:15px}
 
-    .seller {
-      text-align: center;
-      background: #fff8f2;
-    }
-    .seller h2 { margin-bottom: 10px; }
+/* PLATFORM */
+.platform {padding:65px 0;background:var(--surface)}
+.section-intro {max-width:650px;margin-bottom:30px}
+.section-intro .label {
+  color:var(--green);font-size:11px;
+  letter-spacing:1.5px;font-weight:bold;
+}
+.section-intro h2 {
+  font-size:clamp(29px,4vw,42px);
+  line-height:1.15;margin:10px 0;
+  letter-spacing:-1.5px;
+}
+.section-intro p {color:var(--muted);font-size:14px}
+.platform-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.platform-card {
+  padding:25px;border:1px solid var(--line);
+  border-radius:15px;background:var(--bg);
+}
+.platform-card .icon {font-size:27px}
+.platform-card h3 {font-size:17px;margin:12px 0 6px}
+.platform-card p {font-size:12px;color:var(--muted)}
 
-    footer {
-      background: #202820;
-      color: white;
-      padding: 30px 6%;
-      text-align: center;
-    }
-    footer p { color: #ccc; font-size: 13px; margin-top: 8px; }
-    footer a { color: #ffad70; }
+/* REWARDS */
+.rewards {padding:70px 0}
+.reward-panel {
+  background:#173d25;color:white;
+  border-radius:23px;padding:38px;
+  display:grid;grid-template-columns:1fr .8fr;
+  align-items:center;gap:25px;
+  overflow:hidden;position:relative;
+}
+.reward-panel h2 {
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.1;letter-spacing:-1px;
+}
+.reward-panel p {color:#d1dfd3;font-size:13px;margin:15px 0 22px}
+.reward-panel .btn {background:#f47721;color:white}
+.reward-art {
+  min-height:200px;display:grid;place-items:center;
+  position:relative;
+}
+.reward-circle {
+  width:175px;height:175px;border-radius:50%;
+  background:linear-gradient(140deg,#f47721,#ffbd72);
+  display:grid;place-items:center;
+  color:#173d25;font-size:65px;
+  box-shadow:0 15px 60px #0004;
+}
+.reward-tag {
+  position:absolute;right:0;top:15px;
+  padding:10px 14px;border-radius:10px;
+  background:white;color:#173d25;
+  font-size:12px;font-weight:bold;
+}
 
-    @media(max-width: 700px) {
-      header { flex-wrap: wrap; }
-      .logo img { width: 110px; }
-      nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      nav a { font-size: 12px; }
-      .header-actions a { padding: 8px 10px; }
-      .hero { padding: 55px 5%; }
-    }
-  </style>
+/* BUSINESS */
+.business {padding:10px 0 75px}
+.business-panel {
+  border:1px solid var(--line);
+  border-radius:20px;padding:35px;
+  background:var(--surface);
+  display:flex;justify-content:space-between;
+  align-items:center;gap:25px;
+}
+.business-panel h2 {font-size:28px;line-height:1.2}
+.business-panel p {color:var(--muted);font-size:13px;margin-top:10px;max-width:580px}
+.business-panel .btn {white-space:nowrap}
+
+/* FOOTER */
+footer {background:var(--dark);color:white;padding:38px 0 20px}
+.footer-row {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+footer h2 {color:#f47721;letter-spacing:3px}
+footer p {font-size:12px;color:#bdcbbf}
+.footer-links {display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a {font-size:12px;color:#d7e1d8}
+.copyright {
+  border-top:1px solid #ffffff20;
+  margin-top:25px;padding-top:18px;
+  text-align:center;
+}
+
+@media(max-width:800px) {
+  .header {flex-wrap:wrap;padding:12px 0}
+  nav {order:3;width:100%;justify-content:space-between;gap:8px}
+  nav a {font-size:11px}
+  .hero-grid {grid-template-columns:1fr}
+  .visual {min-height:300px}
+  .visual-title {margin-top:40px}
+  .discovery-grid {grid-template-columns:1fr 1fr}
+  .discover-card:first-child {grid-column:span 2}
+  .platform-grid {grid-template-columns:1fr}
+  .reward-panel {grid-template-columns:1fr}
+  .reward-art {min-height:160px}
+  .business-panel {align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px) {
+  .logo img {width:105px}
+  .actions {gap:8px}
+  .join {padding:9px 10px;font-size:11px}
+  .login {font-size:12px}
+  .theme {width:35px;height:35px}
+  .hero {padding-top:45px}
+  .hero h1 {letter-spacing:-2px}
+  .visual {min-height:275px}
+  .discovery-grid {grid-template-columns:1fr}
+  .discover-card:first-child {grid-column:auto}
+  .discovery-head {align-items:flex-start;flex-direction:column}
+  .reward-panel {padding:27px}
+  .business-panel {padding:25px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <a href="index.html" class="logo">
-    <img src="sunnet-logo.png" alt="SUNNET Logo">
-  </a>
+  <div class="container header">
+    <a href="index.html" class="logo">
+      <img src="sunnet-logo.png" alt="SUNNET">
+    </a>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="marketplace.html">Explore</a>
-    <a href="#categories">Categories</a>
-    <a href="#advertise">Advertise</a>
-  </nav>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Discover</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#business">Business</a>
+    </nav>
 
-  <div class="header-actions">
-    <a href="auth.html" class="login">Login</a>
-    <a href="auth.html" class="register">Join SUNNET</a>
+    <div class="actions">
+      <button class="theme" id="themeToggle" aria-label="Switch theme">🌙</button>
+      <a class="login" href="auth.html">Login</a>
+      <a class="join" href="auth.html">Join SUNNET</a>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Buy. Sell. <span>Advertise.</span> Grow.</h1>
-    <p>
-      Discover amazing products, find trusted services,
-      connect with sellers and grow your business on SUNNET.
-    </p>
 
-    <div class="hero-buttons">
-      <a href="marketplace.html" class="btn btn-orange">
-        Explore Marketplace
-      </a>
-      <a href="auth.html" class="btn btn-green">
-        Start Selling
-      </a>
-    </div>
-  </section>
-
-  <section id="categories">
-    <div class="section-heading">
-      <h2>Explore Categories</h2>
-      <p>Find what you need in one marketplace.</p>
-    </div>
-
-    <div class="categories">
-      <a class="category" href="marketplace.html">📱 Phones & Tech</a>
-      <a class="category" href="marketplace.html">👗 Fashion</a>
-      <a class="category" href="marketplace.html">🏠 Home & Living</a>
-      <a class="category" href="marketplace.html">🚗 Vehicles</a>
-      <a class="category" href="marketplace.html">🏢 Properties</a>
-      <a class="category" href="marketplace.html">🛠️ Services</a>
-      <a class="category" href="marketplace.html">💼 Jobs</a>
-      <a class="category" href="marketplace.html">🏪 Business</a>
-    </div>
-  </section>
-
-  <section class="marketplace">
-    <div class="marketplace-content">
-      <h2>Discover the SUNNET Marketplace</h2>
-      <p>
-        Browse products and services from sellers across Nigeria.
-        You don't need an account just to explore.
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="kicker">THE FUTURE OF EVERYDAY COMMERCE</span>
+      <h1>Discover more.<br>Do more.<br><span>Grow further.</span></h1>
+      <p class="hero-copy">
+        A smarter digital space where people discover opportunities,
+        exchange value, build businesses and earn rewards.
+        Welcome to a different kind of marketplace.
       </p>
-      <a href="marketplace.html" class="btn btn-orange">
-        Explore All Listings →
+      <div class="hero-buttons">
+        <a href="marketplace.html" class="btn orange">Enter SUNNET →</a>
+        <a href="auth.html" class="btn outline">Create your account</a>
+      </div>
+      <p class="hero-note">For individuals. For entrepreneurs. For growing businesses.</p>
+    </div>
+
+    <div class="visual">
+      <div class="visual-top">
+        <span>SUNNET ECOSYSTEM</span>
+        <span>01 / DISCOVER</span>
+      </div>
+      <div class="visual-title">
+        MORE THAN<br>
+        A <span>MARKETPLACE.</span>
+      </div>
+      <div class="visual-bottom">
+        <div>
+          <strong>One platform. More possibilities.</strong>
+          <small>Discover your next opportunity.</small>
+        </div>
+        <div class="visual-mark">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="discovery">
+  <div class="container">
+    <div class="discovery-head">
+      <div>
+        <h2>What brings you to SUNNET?</h2>
+        <p>Choose where you want to begin.</p>
+      </div>
+    </div>
+
+    <div class="discovery-grid">
+      <a href="marketplace.html" class="discover-card featured">
+        <span class="symbol">⌕</span>
+        <div>
+          <h3>Discover something new.</h3>
+          <p>Explore products, services and opportunities from across Nigeria.</p>
+          <span class="card-link">START DISCOVERING →</span>
+        </div>
+      </a>
+
+      <a href="auth.html" class="discover-card">
+        <span class="symbol">↗</span>
+        <div>
+          <h3>Build your business.</h3>
+          <p>Find customers and create your presence on SUNNET.</p>
+          <span class="card-link">START GROWING →</span>
+        </div>
+      </a>
+
+      <a href="auth.html" class="discover-card">
+        <span class="symbol">✦</span>
+        <div>
+          <h3>Promote your ideas.</h3>
+          <p>Put your products and services in front of more people.</p>
+          <span class="card-link">POST AN AD →</span>
+        </div>
       </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="advertise" class="advertise-section">
-    <h2>SUNNET Advertising</h2>
-    <p>
-      Make your business impossible to miss!
-      Promote your products and reach more potential customers.
-    </p>
-
-    <div class="prices">
-      <div class="price-card">
-        <small>1 Day</small>
-        <strong>₦500</strong>
-      </div>
-      <div class="price-card">
-        <small>3 Days</small>
-        <strong>₦1,200</strong>
-      </div>
-      <div class="price-card">
-        <small>7 Days</small>
-        <strong>₦2,500</strong>
-      </div>
-      <div class="price-card">
-        <small>14 Days</small>
-        <strong>₦4,000</strong>
-      </div>
-      <div class="price-card">
-        <small>30 Days</small>
-        <strong>₦6,500</strong>
-      </div>
+<section class="platform">
+  <div class="container">
+    <div class="section-intro">
+      <span class="label">THE SUNNET EXPERIENCE</span>
+      <h2>One ecosystem.<br>Different ways to grow.</h2>
+      <p>
+        SUNNET brings commerce, business tools and user benefits
+        together in one connected experience.
+      </p>
     </div>
 
-    <a href="auth.html" class="advertise-button">
-      Advertise Your Business
-    </a>
-  </section>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <span class="icon">🛍️</span>
+        <h3>Explore & Connect</h3>
+        <p>Find products and services, connect with sellers and discover new opportunities.</p>
+      </div>
 
-  <section class="seller">
-    <h2>Ready to Grow Your Business?</h2>
-    <p>Join SUNNET and connect with customers looking for what you offer.</p>
-    <br>
-    <a href="auth.html" class="btn btn-green">Join SUNNET Today</a>
-  </section>
+      <div class="platform-card">
+        <span class="icon">📊</span>
+        <h3>Business Intelligence</h3>
+        <p>Give sellers useful tools to understand sales, customers and business performance.</p>
+      </div>
+
+      <div class="platform-card">
+        <span class="icon">🏆</span>
+        <h3>Trust & Reputation</h3>
+        <p>Build a stronger profile through good service, verified details and customer feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rewards" id="rewards">
+  <div class="container">
+    <div class="reward-panel">
+      <div>
+        <span class="kicker">A LITTLE MORE VALUE</span>
+        <h2>Your activity<br>should mean more.</h2>
+        <p>
+          SUNNET Rewards is designed to recognise eligible
+          activities from both buyers and sellers.
+          More ways to participate. More ways to benefit.
+        </p>
+        <a href="auth.html" class="btn">Discover SUNNET →</a>
+      </div>
+
+      <div class="reward-art">
+        <div class="reward-circle">✦</div>
+        <div class="reward-tag">REWARDS FOR EVERYONE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="business" id="business">
+  <div class="container">
+    <div class="business-panel">
+      <div>
+        <span class="kicker">SUNNET BUSINESS</span>
+        <h2>Small beginnings.<br>Bigger possibilities.</h2>
+        <p>
+          Whether you're an individual seller or an established company,
+          SUNNET welcomes you. Verified businesses can access additional
+          tools designed to support their growth.
+        </p>
+      </div>
+      <a href="auth.html" class="btn orange">Join as a business →</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <h2>SUNNET</h2>
-  <p>Buy. Sell. Advertise. Grow.</p>
-  <p>© 2026 SUNNET. All rights reserved.</p>
-  <p><a href="marketplace.html">Explore Marketplace</a></p>
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <h2>SUNNET</h2>
+        <p>More than a marketplace.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Discover</a>
+        <a href="auth.html">Join SUNNET</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 SUNNET. All rights reserved.</p>
+    </div>
+  </div>
 </footer>
+
+<script>
+const toggle = document.getElementById("themeToggle");
+const root = document.documentElement;
+
+function updateTheme() {
+  toggle.textContent = root.dataset.theme === "dark" ? "☀️" : "🌙";
+  toggle.setAttribute(
+    "aria-label",
+    root.dataset.theme === "dark"
+      ? "Switch to light mode"
+      : "Switch to dark mode"
+  );
+}
+
+toggle.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("sunnet-theme", next);
+  } catch(e) {}
+  updateTheme();
+});
+
+updateTheme();
+</script>
 
 </body>
 </html>
