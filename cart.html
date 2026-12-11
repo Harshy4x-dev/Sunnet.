@@ -4,111 +4,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shopping Cart | SUNNET</title>
-<link rel="stylesheet" href="styles.css">
+<title>My Cart | SUNNET</title>
 <style>
-body{background:#f6f8f5}
-.cart-page{max-width:1050px;margin:40px auto;padding:20px}
-.cart-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
-.panel{background:white;border:1px solid #e8eee8;border-radius:12px;padding:22px}
-.panel h2{margin-bottom:20px}
-.cart-item{display:flex;align-items:center;gap:15px;padding:16px 0;border-bottom:1px solid #eee}
-.item-image{width:75px;height:75px;background:#edf4ef;border-radius:9px;display:grid;place-items:center;font-size:35px}
-.item-info{flex:1}
-.item-info p{color:#69746d;font-size:13px}
-.item-price{color:#f47721;font-weight:bold;margin-top:5px}
-.quantity{display:flex;align-items:center;gap:10px;margin-top:8px}
-.quantity button,.remove{border:1px solid #ddd;background:white;padding:5px 10px;border-radius:5px;cursor:pointer}
-.remove{color:#c0392b;margin-top:8px}
-.summary-row{display:flex;justify-content:space-between;margin:14px 0}
-.total{font-size:21px;font-weight:bold;border-top:1px solid #eee;padding-top:18px}
-.checkout{display:block;text-align:center;background:#f47721;color:white;padding:14px;border-radius:8px;font-weight:bold;margin-top:20px}
-.empty{color:#69746d}
-@media(max-width:700px){.cart-layout{grid-template-columns:1fr}.cart-page{padding:12px}.cart-item{flex-wrap:wrap}}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#19251d;font-family:Arial,sans-serif}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 12px #00000009}
+.logo{font-size:25px;font-weight:900;color:#f47721;text-decoration:none}
+.logo span{color:#238b45}
+header nav{display:flex;gap:16px;flex-wrap:wrap}
+header nav a{font-size:13px;color:#238b45;text-decoration:none;font-weight:bold}
+main{max-width:1050px;margin:35px auto;padding:15px}
+h1{margin-bottom:8px}
+.subtitle{color:#718077;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.panel{background:white;border:1px solid #e5ebe5;border-radius:16px;padding:22px}
+.panel h2{font-size:19px;margin:0 0 17px}
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #edf0ed}
+.cart-item img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#edf1ed}
+.item-info{flex:1;min-width:0}
+.item-info h3{font-size:15px;margin:2px 0 7px}
+.item-location{font-size:12px;color:#718077}
+.item-price{color:#168b50;font-weight:bold;margin:8px 0}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls button{border:1px solid #dfe7df;background:white;border-radius:7px;padding:6px 11px;cursor:pointer}
+.remove{color:#c0392b!important}
+.summary-row{display:flex;justify-content:space-between;gap:10px;margin:16px 0;font-size:14px}
+.total{border-top:1px solid #e8eee8;padding-top:17px;font-size:19px;font-weight:bold}
+.checkout{display:block;text-align:center;background:#f47721;color:white;text-decoration:none;padding:15px;border-radius:10px;font-weight:bold;margin-top:20px}
+.continue{display:block;text-align:center;color:#168b50;text-decoration:none;font-weight:bold;margin-top:16px;font-size:14px}
+.empty{text-align:center;padding:35px 12px;color:#718077;line-height:1.6}
+.empty a{color:#168b50;font-weight:bold}
+@media(max-width:700px){main{margin:20px auto}.layout{grid-template-columns:1fr}.panel{padding:17px}.cart-item img{width:75px;height:75px}}
 </style>
 </head>
 <body>
 
-<header class="header">
+<header>
 <a href="index.html" class="logo">SUN<span>NET</span></a>
-<nav class="nav"><a href="index.html">Continue Shopping</a><a href="dashboard.html">My Account</a></nav>
+<nav>
+<a href="marketplace.html">Continue Shopping</a>
+<a href="profile.html">My Profile</a>
+</nav>
 </header>
 
-<main class="cart-page">
-<span class="eyebrow">YOUR SHOPPING</span>
-<h1>My Cart</h1>
-<p style="color:#69746d;margin-bottom:25px">Review your selected products before checkout.</p>
+<main>
+<h1>My Cart 🛒</h1>
+<p class="subtitle">Your selected SUNNET products.</p>
 
-<div class="cart-layout">
+<div class="layout">
 <section class="panel">
 <h2>Cart Items</h2>
 <div id="cartItems"></div>
-<p id="emptyMessage" class="empty">Your cart is empty. Explore the marketplace to find something you love.</p>
+<div id="emptyMessage" class="empty" hidden>
+Your cart is empty.<br>
+<a href="marketplace.html">Explore the marketplace</a> and add products you like.
+</div>
 </section>
 
 <section class="panel">
 <h2>Order Summary</h2>
-<div class="summary-row"><span>Subtotal</span><strong id="subtotal">₦0</strong></div>
-<div class="summary-row"><span>Delivery</span><strong>Calculated later</strong></div>
-<div class="summary-row total"><span>Total</span><strong id="total">₦0</strong></div>
+<div class="summary-row">
+<span>Products</span>
+<strong id="itemCount">0</strong>
+</div>
+<div class="summary-row">
+<span>Subtotal</span>
+<strong id="subtotal">₦0</strong>
+</div>
+<div class="summary-row">
+<span>Delivery</span>
+<strong>Calculated later</strong>
+</div>
+<div class="summary-row total">
+<span>Total</span>
+<strong id="total">₦0</strong>
+</div>
 <a href="checkout.html" class="checkout" id="checkoutLink">Proceed to Checkout</a>
-<p style="font-size:12px;color:#69746d;margin-top:15px">Final delivery fees and payment will be calculated during checkout.</p>
+<a href="marketplace.html" class="continue">← Continue Shopping</a>
+<p style="font-size:12px;color:#718077;line-height:1.5;margin-top:17px">
+Delivery charges and payment will be confirmed during checkout.
+</p>
 </section>
 </div>
 </main>
 
 <script>
-const demoItems = [
-  {name:"Sample Smartphone",price:150000,quantity:1,icon:"📱"},
-  {name:"Fashion Sneakers",price:25000,quantity:1,icon:"👟"}
-];
-
 const cartItems = document.getElementById("cartItems");
 const emptyMessage = document.getElementById("emptyMessage");
+const checkoutLink = document.getElementById("checkoutLink");
+
+function getCart(){
+  try {
+    const cart = JSON.parse(localStorage.getItem("sunnetCart") || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart){
+  localStorage.setItem("sunnetCart", JSON.stringify(cart));
+}
+
+function formatMoney(amount){
+  return "₦" + Number(amount || 0).toLocaleString("en-NG");
+}
 
 function renderCart(){
-  cartItems.innerHTML="";
-  let subtotal=0;
+  const cart = getCart();
+  cartItems.replaceChildren();
 
-  demoItems.forEach((item,index)=>{
-    subtotal+=item.price*item.quantity;
+  let subtotal = 0;
+  let totalQuantity = 0;
 
-    const row=document.createElement("div");
-    row.className="cart-item";
-    row.innerHTML=`
-      <div class="item-image">${item.icon}</div>
-      <div class="item-info">
-        <strong>${item.name}</strong>
-        <p class="item-price">₦${item.price.toLocaleString("en-NG")}</p>
-        <div class="quantity">
-          <button data-action="minus" data-index="${index}">−</button>
-          <span>${item.quantity}</span>
-          <button data-action="plus" data-index="${index}">+</button>
-        </div>
-        <button class="remove" data-action="remove" data-index="${index}">Remove</button>
-      </div>`;
+  if(!cart.length){
+    emptyMessage.hidden = false;
+    checkoutLink.style.pointerEvents = "none";
+    checkoutLink.style.opacity = ".5";
+  } else {
+    emptyMessage.hidden = true;
+    checkoutLink.style.pointerEvents = "auto";
+    checkoutLink.style.opacity = "1";
+  }
+
+  cart.forEach((item,index)=>{
+    const price = Number(item.price) || 0;
+    const quantity = Math.max(1,Number(item.quantity) || 1);
+
+    subtotal += price * quantity;
+    totalQuantity += quantity;
+
+    const row = document.createElement("article");
+    row.className = "cart-item";
+
+    const image = document.createElement("img");
+    image.src = item.imageUrl || "";
+    image.alt = item.title || "Product";
+    image.onerror = () => {
+      image.style.display = "none";
+    };
+
+    const info = document.createElement("div");
+    info.className = "item-info";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title || "SUNNET Product";
+
+    const location = document.createElement("p");
+    location.className = "item-location";
+    location.textContent = item.location || "Nigeria";
+
+    const priceText = document.createElement("p");
+    priceText.className = "item-price";
+    priceText.textContent = formatMoney(price);
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label","Decrease quantity");
+    minus.addEventListener("click",()=>{
+      changeQuantity(index,-1);
+    });
+
+    const quantityText = document.createElement("span");
+    quantityText.textContent = quantity;
+
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label","Increase quantity");
+    plus.addEventListener("click",()=>{
+      changeQuantity(index,1);
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove";
+    remove.className = "remove";
+    remove.addEventListener("click",()=>{
+      removeItem(index);
+    });
+
+    controls.append(minus,quantityText,plus,remove);
+    info.append(title,location,priceText,controls);
+    row.append(image,info);
     cartItems.appendChild(row);
   });
 
-  emptyMessage.style.display=demoItems.length?"none":"block";
-  document.getElementById("subtotal").textContent="₦"+subtotal.toLocaleString("en-NG");
-  document.getElementById("total").textContent="₦"+subtotal.toLocaleString("en-NG");
-  document.getElementById("checkoutLink").style.pointerEvents=demoItems.length?"auto":"none";
-  document.getElementById("checkoutLink").style.opacity=demoItems.length?"1":".5";
+  document.getElementById("itemCount").textContent = totalQuantity;
+  document.getElementById("subtotal").textContent = formatMoney(subtotal);
+  document.getElementById("total").textContent = formatMoney(subtotal);
 }
 
-cartItems.addEventListener("click",event=>{
-  const button=event.target.closest("button[data-action]");
-  if(!button)return;
+function changeQuantity(index,change){
+  const cart = getCart();
+  if(!cart[index]) return;
 
-  const index=Number(button.dataset.index);
-  const action=button.dataset.action;
+  cart[index].quantity = Math.max(
+    1,
+    (Number(cart[index].quantity) || 1) + change
+  );
 
-  if(action==="plus")demoItems[index].quantity++;
-  if(action==="minus")demoItems[index].quantity=Math.max(1,demoItems[index].quantity-1);
-  if(action==="remove")demoItems.splice(index,1);
-
+  saveCart(cart);
   renderCart();
+}
+
+function removeItem(index){
+  const cart = getCart();
+  cart.splice(index,1);
+  saveCart(cart);
+  renderCart();
+}
+
+checkoutLink.addEventListener("click",event=>{
+  if(!getCart().length){
+    event.preventDefault();
+  }
 });
 
 renderCart();
