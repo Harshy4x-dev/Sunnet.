@@ -1,5 +1,5 @@
 
-import { db } from "./firebase.js";
+import { db } from "./Firebase.js";
 
 import {
   collection,
@@ -8,11 +8,14 @@ import {
 
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
 
 let allListings = [];
 let selectedCategory = "All";
 
 function renderListings() {
+  if (!productGrid || !searchInput) return;
+
   const search = searchInput.value.trim().toLowerCase();
 
   const filtered = allListings.filter(item => {
@@ -68,12 +71,16 @@ function renderListings() {
 }
 
 async function loadListings() {
+  if (!productGrid) return;
+
   try {
     const snapshot = await getDocs(collection(db, "listings"));
 
     allListings = snapshot.docs
       .map(doc => ({ id: doc.id, ...doc.data() }))
-      .filter(item => item.status === "active" || item.status === "approved");
+      .filter(item =>
+        item.status === "active" || item.status === "approved"
+      );
 
     renderListings();
   } catch (error) {
@@ -83,15 +90,13 @@ async function loadListings() {
   }
 }
 
-document.getElementById("searchButton")
-  .addEventListener("click", renderListings);
-
-searchInput.addEventListener("input", renderListings);
+searchButton?.addEventListener("click", renderListings);
+searchInput?.addEventListener("input", renderListings);
 
 document.querySelectorAll(".categories button")
   .forEach(button => {
     button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category;
+      selectedCategory = button.dataset.category || "All";
 
       document.querySelectorAll(".categories button")
         .forEach(item => item.classList.remove("active"));
