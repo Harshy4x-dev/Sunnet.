@@ -4,113 +4,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47721">
 <title>Checkout | SUNNET</title>
-<link rel="stylesheet" href="styles.css">
 <style>
-body{background:#f6f8f5}
-.checkout-page{max-width:1000px;margin:40px auto;padding:20px}
-.checkout-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:25px}
-.panel{background:white;border:1px solid #e8eee8;padding:25px;border-radius:12px}
-.panel h2{font-size:20px;margin-bottom:18px}
-.field{margin-bottom:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#19251d;font-family:Arial,sans-serif}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #00000009}
+.logo{font-size:25px;font-weight:900;color:#f47721;text-decoration:none}
+.logo span{color:#238b45}
+header a:last-child{color:#238b45;text-decoration:none;font-weight:bold;font-size:13px}
+main{max-width:1050px;margin:35px auto;padding:15px}
+h1{margin:0 0 8px}
+.subtitle{color:#718077;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.panel{background:white;border:1px solid #e5ebe5;border-radius:16px;padding:23px}
+.panel h2{font-size:19px;margin:0 0 20px}
+.field{margin-bottom:16px}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #dfe6df;border-radius:8px;font:inherit}
-.field textarea{resize:vertical}
-.summary-row{display:flex;justify-content:space-between;margin:15px 0;font-size:14px}
-.total{border-top:1px solid #eee;padding-top:18px;font-size:20px;font-weight:bold}
-.pay-button{width:100%;background:#f47721;color:white;padding:15px;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
-.note{font-size:12px;color:#69746d;margin-top:15px}
-@media(max-width:700px){.checkout-layout{grid-template-columns:1fr}.checkout-page{padding:12px}}
+.field input,.field textarea{width:100%;padding:14px;border:1px solid #dfe7df;border-radius:10px;font:inherit;background:#fff}
+.field textarea{resize:vertical;min-height:95px}
+.field input:focus,.field textarea:focus{outline:2px solid #168b5040;border-color:#168b50}
+.summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #edf0ed}
+.summary-item img{width:58px;height:58px;object-fit:cover;border-radius:9px;background:#edf1ed}
+.summary-info{flex:1;min-width:0}
+.summary-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.summary-info small{display:block;color:#718077;margin-top:5px}
+.summary-price{font-size:13px;font-weight:bold;white-space:nowrap}
+.total-row{display:flex;justify-content:space-between;gap:10px;margin:16px 0;font-size:14px}
+.grand-total{border-top:1px solid #e5ebe5;padding-top:17px;font-size:19px;font-weight:bold}
+.notice{background:#fff6ed;color:#92501e;border-radius:10px;padding:13px;font-size:12px;line-height:1.6;margin-top:18px}
+.payment-disabled{width:100%;padding:15px;border:0;border-radius:10px;background:#aeb8b0;color:white;font-weight:bold;font-size:15px;margin-top:17px}
+.back-link{display:block;text-align:center;color:#168b50;text-decoration:none;font-weight:bold;font-size:13px;margin-top:17px}
+#message{font-size:13px;color:#b45309;line-height:1.5;margin-top:12px}
+.empty{padding:20px 0;color:#718077;line-height:1.6}
+.empty a{color:#168b50;font-weight:bold}
+@media(max-width:700px){main{margin:20px auto}.layout{grid-template-columns:1fr}.panel{padding:18px}}
 </style>
 </head>
 <body>
 
-<header class="header">
+<header>
 <a href="index.html" class="logo">SUN<span>NET</span></a>
-<nav class="nav"><a href="cart.html">Back to Cart</a></nav>
+<a href="cart.html">← Back to Cart</a>
 </header>
 
-<main class="checkout-page">
-<span class="eyebrow">COMPLETE YOUR PURCHASE</span>
+<main>
 <h1>Checkout</h1>
-<p style="color:#69746d;margin-bottom:25px">Delivery details and order review.</p>
+<p class="subtitle">Confirm your delivery details and review your order.</p>
 
-<form id="checkoutForm">
-<div class="checkout-layout">
-
+<div class="layout">
 <section class="panel">
 <h2>Delivery Information</h2>
 
+<form id="checkoutForm">
 <div class="field">
 <label for="name">Full name</label>
-<input id="name" name="name" required placeholder="Your full name">
+<input id="name" required maxlength="100" autocomplete="name" placeholder="Your full name">
 </div>
 
 <div class="field">
 <label for="email">Email address</label>
-<input id="email" name="email" type="email" required placeholder="Your email">
+<input id="email" type="email" required autocomplete="email" placeholder="Your email">
 </div>
 
 <div class="field">
 <label for="phone">Phone number</label>
-<input id="phone" name="phone" type="tel" required placeholder="Your phone number">
+<input id="phone" type="tel" required autocomplete="tel" placeholder="+234...">
 </div>
 
 <div class="field">
 <label for="address">Delivery address</label>
-<textarea id="address" name="address" rows="3" required placeholder="House number, street and area"></textarea>
+<textarea id="address" required autocomplete="street-address" placeholder="House number, street and area"></textarea>
 </div>
 
 <div class="field">
 <label for="state">State</label>
-<select id="state" name="state" required>
-<option value="">Choose state</option>
-<option>Lagos</option>
-<option>Abuja (FCT)</option>
-<option>Ogun</option>
-<option>Rivers</option>
-<option>Kano</option>
-<option>Oyo</option>
-<option>Other</option>
-</select>
+<input id="state" required autocomplete="address-level1" placeholder="e.g. Lagos">
+</div>
+
+<div class="field">
+<label for="city">City / Area</label>
+<input id="city" required autocomplete="address-level2" placeholder="e.g. Ikeja">
 </div>
 
 <div class="field">
 <label for="notes">Delivery instructions (optional)</label>
-<textarea id="notes" name="notes" rows="2" placeholder="Additional directions"></textarea>
+<textarea id="notes" placeholder="Landmarks or additional directions"></textarea>
 </div>
+
+<p id="message" role="status"></p>
+</form>
 </section>
 
 <section class="panel">
-<h2>Order Summary</h2>
-<div class="summary-row"><span>Sample products</span><strong>₦175,000</strong></div>
-<div class="summary-row"><span>Delivery</span><strong>To be calculated</strong></div>
-<div class="summary-row total"><span>Subtotal</span><strong>₦175,000</strong></div>
+<h2>Your Order</h2>
+<div id="orderItems"></div>
 
-<h2 style="margin-top:25px">Payment Method</h2>
-<div class="field">
-<label for="payment">Choose payment method</label>
-<select id="payment" required>
-<option value="">Select payment method</option>
-<option value="card">Card / Bank payment (coming soon)</option>
-<option value="wallet">SUNNET Wallet (coming soon)</option>
-</select>
+<div class="total-row">
+<span>Number of items</span>
+<strong id="itemCount">0</strong>
 </div>
 
-<button class="pay-button" type="submit">Continue to Payment</button>
+<div class="total-row">
+<span>Subtotal</span>
+<strong id="subtotal">₦0</strong>
+</div>
 
-<p class="note">This is a checkout demonstration. No payment will be collected or order submitted yet. Secure payment integration will be added later.</p>
+<div class="total-row">
+<span>Delivery</span>
+<strong>To be confirmed</strong>
+</div>
+
+<div class="total-row grand-total">
+<span>Order subtotal</span>
+<strong id="total">₦0</strong>
+</div>
+
+<div class="notice">
+Payment is not connected yet. Your order will not be submitted and no money will be collected from this page. We will connect secure payment before enabling checkout.
+</div>
+
+<button class="payment-disabled" type="button" disabled>
+Secure Payment Coming Soon
+</button>
+
+<a class="back-link" href="cart.html">← Return to your cart</a>
 </section>
-
 </div>
-</form>
 </main>
 
-<script>
-document.getElementById("checkoutForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  alert("Checkout preview only. SUNNET payment processing will be connected after backend and payment-provider setup.");
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+function getCart(){
+  try {
+    const cart = JSON.parse(localStorage.getItem("sunnetCart") || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
+}
+
+function money(value){
+  return "₦" + Number(value || 0).toLocaleString("en-NG");
+}
+
+function renderOrder(){
+  const cart = getCart();
+  const container = $("orderItems");
+  container.replaceChildren();
+
+  let subtotal = 0;
+  let quantityTotal = 0;
+
+  if(!cart.length){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Your cart is empty. Add products before checkout.";
+
+    const link = document.createElement("a");
+    link.href = "marketplace.html";
+    link.textContent = " Explore products";
+
+    empty.appendChild(link);
+    container.appendChild(empty);
+  }
+
+  cart.forEach(item => {
+    const quantity = Math.max(1, Number(item.quantity) || 1);
+    const price = Number(item.price) || 0;
+
+    subtotal += price * quantity;
+    quantityTotal += quantity;
+
+    const row = document.createElement("div");
+    row.className = "summary-item";
+
+    if(item.imageUrl){
+      const image = document.createElement("img");
+      image.src = item.imageUrl;
+      image.alt = item.title || "Product";
+      image.onerror = () => image.style.display = "none";
+      row.appendChild(image);
+    }
+
+    const info = document.createElement("div");
+    info.className = "summary-info";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title || "SUNNET Product";
+
+    const details = document.createElement("small");
+    details.textContent = "Quantity: " + quantity;
+
+    info.append(title, details);
+
+    const priceText = document.createElement("span");
+    priceText.className = "summary-price";
+    priceText.textContent = money(price * quantity);
+
+    row.append(info, priceText);
+    container.appendChild(row);
+  });
+
+  $("itemCount").textContent = quantityTotal;
+  $("subtotal").textContent = money(subtotal);
+  $("total").textContent = money(subtotal);
+}
+
+onAuthStateChanged(auth, async user => {
+  if(!user){
+    window.location.href = "auth.html";
+    return;
+  }
+
+  $("email").value = user.email || "";
+
+  try {
+    const profile = await getDoc(doc(db, "users", user.uid));
+
+    if(profile.exists()){
+      const data = profile.data();
+
+      $("name").value = data.name || user.displayName || "";
+      $("phone").value = data.phone || "";
+      $("address").value = data.deliveryAddress || "";
+      $("state").value = data.state || "";
+      $("city").value = data.city || "";
+    } else {
+      $("name").value = user.displayName || "";
+    }
+  } catch(error) {
+    console.error("SUNNET checkout profile error:", error);
+    $("message").textContent =
+      "We could not load your saved delivery details. You can enter them manually.";
+  }
 });
+
+renderOrder();
 </script>
 
 </body>
