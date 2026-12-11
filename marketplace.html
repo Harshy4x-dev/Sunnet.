@@ -3,102 +3,182 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f47721">
-  <title>Explore Marketplace | SUNNET</title>
+  <title>SUNNET Marketplace</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f7f8f6;
-      color: #222;
+      background: #f5f7f4;
+      color: #19251d;
     }
+    a { text-decoration: none; }
     header {
       background: white;
-      padding: 15px 5%;
+      padding: 14px 5%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px #00000010;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 12px #00000009;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .logo { font-size: 25px; font-weight: 800; color: #f47721; text-decoration: none; }
+    .logo {
+      color: #f47721;
+      font-size: 25px;
+      font-weight: 900;
+    }
     .logo span { color: #238b45; }
-    header a { text-decoration: none; color: #238b45; font-weight: bold; }
-    main { max-width: 1100px; margin: auto; padding: 25px 15px; }
-    .hero {
-      background: linear-gradient(120deg, #f47721, #238b45);
-      color: white;
-      padding: 35px 22px;
-      border-radius: 14px;
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      flex-wrap: wrap;
     }
-    .hero h1 { margin: 0 0 10px; }
+    nav a {
+      color: #536157;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    nav a:hover { color: #f47721; }
+    .post-link {
+      background: #f47721;
+      color: white !important;
+      padding: 11px 15px;
+      border-radius: 9px;
+    }
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 25px 16px 55px;
+    }
+    .hero {
+      background: linear-gradient(120deg,#f47721,#238b45);
+      color: white;
+      padding: 35px 23px;
+      border-radius: 19px;
+    }
+    .hero h1 {
+      font-size: clamp(27px,5vw,42px);
+      margin: 0 0 9px;
+    }
+    .hero p {
+      margin: 0;
+      opacity: .94;
+      font-size: 14px;
+    }
     .search {
       display: flex;
-      gap: 8px;
-      margin-top: 20px;
+      gap: 9px;
+      margin-top: 22px;
     }
     .search input {
       flex: 1;
       min-width: 0;
-      padding: 14px;
+      padding: 15px;
       border: 0;
-      border-radius: 8px;
-      font-size: 15px;
+      border-radius: 9px;
+      font-size: 14px;
     }
     button {
       background: #238b45;
       color: white;
       border: 0;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 12px 18px;
       font-weight: bold;
       cursor: pointer;
     }
-    h2 { margin-top: 30px; }
+    h2 { font-size: 21px; margin: 30px 0 14px; }
     .categories {
       display: flex;
-      gap: 10px;
+      gap: 9px;
       overflow-x: auto;
-      padding: 5px 0 15px;
+      padding: 4px 0 13px;
     }
     .categories button {
       white-space: nowrap;
       background: white;
       color: #238b45;
-      border: 1px solid #ddd;
+      border: 1px solid #dfe7df;
     }
-    .categories button.active { background: #238b45; color: white; }
+    .categories button.active {
+      background: #238b45;
+      color: white;
+    }
     #productGrid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill,minmax(155px,1fr));
       gap: 15px;
     }
     .product {
       background: white;
-      border-radius: 10px;
+      border: 1px solid #e8eee8;
+      border-radius: 13px;
       padding: 12px;
-      box-shadow: 0 2px 8px #0000000d;
+      box-shadow: 0 3px 12px #00000006;
     }
     .product img {
       width: 100%;
-      height: 135px;
+      height: 150px;
       object-fit: cover;
-      border-radius: 7px;
-      background: #eee;
+      border-radius: 9px;
+      background: #edf1ed;
     }
-    .product h3 { font-size: 15px; margin: 10px 0 5px; }
-    .price { color: #238b45; font-weight: bold; }
+    .product h3 {
+      font-size: 14px;
+      margin: 10px 0 5px;
+    }
+    .price {
+      color: #238b45;
+      font-weight: 800;
+      margin: 5px 0;
+    }
     .empty {
       background: white;
-      padding: 25px;
-      border-radius: 10px;
+      padding: 27px;
+      border-radius: 13px;
       text-align: center;
       grid-column: 1 / -1;
+      color: #68766c;
     }
-    @media(max-width: 480px) {
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+      margin-top: 23px;
+    }
+    .quick-card {
+      background: white;
+      border: 1px solid #e5ebe5;
+      border-radius: 13px;
+      padding: 17px;
+      color: #19251d;
+    }
+    .quick-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .quick-card small {
+      color: #718077;
+      line-height: 1.5;
+    }
+    @media(max-width:650px) {
+      header { padding: 13px 4%; }
+      nav { gap: 13px; }
+      nav a { font-size: 12px; }
+      .quick-links { grid-template-columns: 1fr; }
+    }
+    @media(max-width:450px) {
       .search { flex-direction: column; }
       .search button { width: 100%; }
+      #productGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .product img { height: 125px; }
     }
   </style>
 </head>
@@ -106,21 +186,46 @@
 
 <header>
   <a class="logo" href="index.html">SUN<span>NET</span></a>
-  <a href="auth.html">Login / Join</a>
+
+  <nav>
+    <a href="marketplace.html">Shop</a>
+    <a href="cart.html">Cart</a>
+    <a href="profile.html">My Profile</a>
+    <a class="post-link" href="post-product.html">+ Post a Product</a>
+  </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Explore SUNNET Marketplace</h1>
-    <p>Discover products, compare prices and find great deals.</p>
+    <h1>Discover. Shop. Sell.</h1>
+    <p>Explore products, find great deals and grow your business on SUNNET.</p>
+
     <div class="search">
       <input id="searchInput" type="search"
-        placeholder="Search products and services...">
+        placeholder="What are you looking for?">
       <button id="searchButton">Search</button>
     </div>
   </section>
 
-  <h2>Browse Categories</h2>
+  <section class="quick-links">
+    <a class="quick-card" href="cart.html">
+      <strong>🛒 My Cart</strong>
+      <small>Review your shopping and checkout.</small>
+    </a>
+
+    <a class="quick-card" href="profile.html">
+      <strong>👤 My Profile</strong>
+      <small>Manage your details, store and wallet area.</small>
+    </a>
+
+    <a class="quick-card" href="post-product.html">
+      <strong>＋ Sell on SUNNET</strong>
+      <small>List products and reach more customers.</small>
+    </a>
+  </section>
+
+  <h2>Explore Categories</h2>
+
   <div class="categories" id="categories">
     <button class="active" data-category="All">All</button>
     <button data-category="Phones & Tech">Phones & Tech</button>
@@ -132,7 +237,8 @@
     <button data-category="Jobs">Jobs</button>
   </div>
 
-  <h2>Available Listings</h2>
+  <h2>Discover Products</h2>
+
   <div id="productGrid">
     <div class="empty">Loading marketplace listings...</div>
   </div>
