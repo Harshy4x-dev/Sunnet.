@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Product | SUNNET</title>
+  <style>
+    :root {
+      --orange: #f47721;
+      --green: #168b50;
+      --ink: #17231d;
+      --muted: #718078;
+      --surface: #ffffff;
+      --page: #f4f7f4;
+      --line: #e4ebe5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 15px 50px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--green); }
+
+    header a.back {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 720px;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 12px 35px rgba(20, 50, 30, .06);
+    }
+
+    h1 { margin: 0 0 8px; font-size: 27px; }
+    .intro { color: var(--muted); line-height: 1.6; margin-bottom: 25px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 17px 0 8px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22,139,80,.09);
+    }
+
+    textarea { min-height: 125px; resize: vertical; }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 7px;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 16px;
+      margin-top: 23px;
+      background: linear-gradient(110deg, var(--orange), var(--green));
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: not-allowed; }
+
+    #message {
+      margin-top: 17px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--green);
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 13px;
+      background: #f1f8f3;
+      border-radius: 12px;
+      color: #37664a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 20px 16px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="marketplace.html">SUN<span>NET</span></a>
+    <a class="back" href="marketplace.html">← Marketplace</a>
+  </header>
+
+  <main>
+    <h1>Post a Product</h1>
+    <p class="intro">
+      List something for sale on SUNNET. You can still shop, add products
+      to your cart and manage your account with this same account.
+    </p>
+
+    <form id="productForm">
+      <label for="title">Product name</label>
+      <input id="title" type="text" maxlength="100"
+        placeholder="e.g. Apple iPhone 14" required>
+
+      <label for="price">Price (₦)</label>
+      <input id="price" type="number" min="1" step="1"
+        placeholder="Enter your selling price" required>
+
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="">Choose a category</option>
+        <option>Phones & Electronics</option>
+        <option>Fashion</option>
+        <option>Home & Living</option>
+        <option>Beauty & Personal Care</option>
+        <option>Vehicles</option>
+        <option>Computers</option>
+        <option>Food & Groceries</option>
+        <option>Sports & Fitness</option>
+        <option>Other</option>
+      </select>
+
+      <label for="description">Product description</label>
+      <textarea id="description" maxlength="2000"
+        placeholder="Describe the product, its condition and important details..."
+        required></textarea>
+
+      <label for="imageUrl">Product image URL</label>
+      <input id="imageUrl" type="url"
+        placeholder="Paste your ImageKit image link" required>
+      <p class="hint">
+        Use an image link hosted on your ImageKit account. Image upload
+        directly from your phone will be connected in a later step.
+      </p>
+
+      <label for="location">Product location</label>
+      <input id="location" type="text" maxlength="120"
+        placeholder="e.g. Ikeja, Lagos" required>
+
+      <button id="submitButton" type="submit">Submit Product for Review</button>
+      <p id="message" role="status"></p>
+    </form>
+
+    <div class="notice">
+      Your product will be submitted for review before it appears publicly
+      on the SUNNET marketplace.
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+
+    import {
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    import {
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const form = document.getElementById("productForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("submitButton");
+
+    let currentUser = null;
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        window.location.href = "auth.html";
+        return;
+      }
+
+      currentUser = user;
+      button.disabled = false;
+    });
+
+    button.disabled = true;
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!currentUser) {
+        message.textContent = "Please sign in before posting a product.";
+        return;
+      }
+
+      const title = document.getElementById("title").value.trim();
+      const price = Number(document.getElementById("price").value);
+      const category = document.getElementById("category").value;
+      const description = document.getElementById("description").value.trim();
+      const imageUrl = document.getElementById("imageUrl").value.trim();
+      const location = document.getElementById("location").value.trim();
+
+      if (!title || !category || !description || !imageUrl || !location ||
+          !Number.isFinite(price) || price <= 0) {
+        message.textContent = "Please complete all fields with valid details.";
+        return;
+      }
+
+      try {
+        button.disabled = true;
+        message.textContent = "Submitting your product...";
+
+        await addDoc(collection(db, "listings"), {
+          title,
+          price,
+          category,
+          description,
+          imageUrl,
+          location,
+          ownerId: currentUser.uid,
+          ownerName: currentUser.displayName || "SUNNET Member",
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        form.reset();
+        message.textContent =
+          "Product submitted successfully. It is now waiting for review.";
+
+      } catch (error) {
+        console.error("SUNNET product submission error:", error);
+        message.textContent =
+          error.code === "permission-denied"
+            ? "Permission denied. Please check that your Firestore rules are published."
+            : "We could not submit your product. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
