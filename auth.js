@@ -21,13 +21,12 @@ function showMessage(text) {
   if (message) message.textContent = text;
 }
 
-function dashboardFor(role) {
-  if (role === "seller") return "seller-dashboard.html";
+function destinationFor(role) {
   if (role === "advertiser") return "advertiser-dashboard.html";
-  return "dashboard.html";
+  return "marketplace.html";
 }
 
-form?.addEventListener("submit", async (event) => {
+form?.addEventListener("submit", async event => {
   event.preventDefault();
 
   const name = document.getElementById("fullName")?.value.trim();
@@ -67,10 +66,12 @@ form?.addEventListener("submit", async (event) => {
         name,
         email,
         role,
+        canBuy: role !== "advertiser",
+        canSell: role !== "advertiser",
         createdAt: serverTimestamp()
       });
 
-      window.location.href = dashboardFor(role);
+      window.location.href = destinationFor(role);
     } else {
       const result = await signInWithEmailAndPassword(
         auth,
@@ -85,7 +86,14 @@ form?.addEventListener("submit", async (event) => {
         return;
       }
 
-      window.location.href = dashboardFor(userDoc.data().role);
+      const account = userDoc.data();
+
+      if (account.role === "admin") {
+        window.location.href = "admin-dashboard.html";
+        return;
+      }
+
+      window.location.href = destinationFor(account.role);
     }
   } catch (error) {
     console.error("SUNNET authentication error:", error);
