@@ -24,7 +24,7 @@ function showMessage(text) {
 function dashboardFor(role) {
   if (role === "seller") return "seller-dashboard.html";
   if (role === "advertiser") return "advertiser-dashboard.html";
-  return "Dashboard.html";
+  return "dashboard.html";
 }
 
 form?.addEventListener("submit", async (event) => {
