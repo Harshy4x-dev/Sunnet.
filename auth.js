@@ -1,5 +1,5 @@
 
-import { auth, db } from "./firebase.js";
+import { auth, db } from "./Firebase.js";
 
 import {
   createUserWithEmailAndPassword,
@@ -10,7 +10,8 @@ import {
 import {
   doc,
   setDoc,
-  serverTimestamp
+  serverTimestamp,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const form = document.getElementById("auth-form");
@@ -23,6 +24,7 @@ function showMessage(text) {
 function dashboardFor(role) {
   if (role === "seller") return "seller-dashboard.html";
   if (role === "advertiser") return "advertiser-dashboard.html";
+  if (role === "restaurant") return "restaurant-dashboard.html";
   return "dashboard.html";
 }
 
@@ -80,10 +82,6 @@ form?.addEventListener("submit", async (event) => {
         password
       );
 
-      const { getDoc } = await import(
-        "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js"
-      );
-
       const userDoc = await getDoc(
         doc(db, "users", result.user.uid)
       );
@@ -99,12 +97,14 @@ form?.addEventListener("submit", async (event) => {
     }
 
   } catch (error) {
+    console.error("SUNNET authentication error:", error);
+
     showMessage(
       error.code === "auth/email-already-in-use"
         ? "This email is already registered."
         : error.code === "auth/invalid-credential"
         ? "Incorrect email or password."
-        : error.message
+        : error.message || "Something went wrong. Please try again."
     );
   }
 });
