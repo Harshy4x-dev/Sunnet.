@@ -1,5 +1,5 @@
 
-import { auth, db } from "./Firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
   createUserWithEmailAndPassword,
@@ -24,8 +24,7 @@ function showMessage(text) {
 function dashboardFor(role) {
   if (role === "seller") return "seller-dashboard.html";
   if (role === "advertiser") return "advertiser-dashboard.html";
-  if (role === "restaurant") return "restaurant-dashboard.html";
-  return "dashboard.html";
+  return "Dashboard.html";
 }
 
 form?.addEventListener("submit", async (event) => {
@@ -62,9 +61,7 @@ form?.addEventListener("submit", async (event) => {
         password
       );
 
-      await updateProfile(result.user, {
-        displayName: name
-      });
+      await updateProfile(result.user, { displayName: name });
 
       await setDoc(doc(db, "users", result.user.uid), {
         name,
@@ -74,7 +71,6 @@ form?.addEventListener("submit", async (event) => {
       });
 
       window.location.href = dashboardFor(role);
-
     } else {
       const result = await signInWithEmailAndPassword(
         auth,
@@ -82,20 +78,15 @@ form?.addEventListener("submit", async (event) => {
         password
       );
 
-      const userDoc = await getDoc(
-        doc(db, "users", result.user.uid)
-      );
+      const userDoc = await getDoc(doc(db, "users", result.user.uid));
 
       if (!userDoc.exists()) {
         showMessage("Account profile not found. Contact support.");
         return;
       }
 
-      const userData = userDoc.data();
-
-      window.location.href = dashboardFor(userData.role);
+      window.location.href = dashboardFor(userDoc.data().role);
     }
-
   } catch (error) {
     console.error("SUNNET authentication error:", error);
 
