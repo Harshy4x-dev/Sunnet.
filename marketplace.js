@@ -1,5 +1,5 @@
 
-import { db } from "./Firebase.js";
+import { db } from "./firebase.js";
 
 import {
   collection,
@@ -19,10 +19,14 @@ function renderListings() {
   const search = searchInput.value.trim().toLowerCase();
 
   const filtered = allListings.filter(item => {
+    const title = (item.title || item.name || "").toLowerCase();
+    const description = (item.description || "").toLowerCase();
+    const category = (item.category || "").toLowerCase();
+
     const matchesSearch =
-      (item.title || item.name || "").toLowerCase().includes(search) ||
-      (item.description || "").toLowerCase().includes(search) ||
-      (item.category || "").toLowerCase().includes(search);
+      title.includes(search) ||
+      description.includes(search) ||
+      category.includes(search);
 
     const matchesCategory =
       selectedCategory === "All" ||
@@ -77,7 +81,10 @@ async function loadListings() {
     const snapshot = await getDocs(collection(db, "listings"));
 
     allListings = snapshot.docs
-      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .map(document => ({
+        id: document.id,
+        ...document.data()
+      }))
       .filter(item =>
         item.status === "active" || item.status === "approved"
       );
