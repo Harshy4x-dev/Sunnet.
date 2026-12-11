@@ -3,7 +3,9 @@ import { db } from "./firebase.js";
 
 import {
   collection,
-  getDocs
+  getDocs,
+  query,
+  where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const productGrid = document.getElementById("productGrid");
@@ -12,6 +14,40 @@ const searchButton = document.getElementById("searchButton");
 
 let allListings = [];
 let selectedCategory = "All";
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem("sunnetCart") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem("sunnetCart", JSON.stringify(cart));
+}
+
+function addToCart(item) {
+  const cart = getCart();
+  const existing = cart.find(product => product.id === item.id);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: item.id,
+      title: item.title || item.name || "Product",
+      price: Number(item.price) || 0,
+      imageUrl: item.imageUrl || item.image || "",
+      location: item.location || "Nigeria",
+      sellerId: item.ownerId || "",
+      quantity: 1
+    });
+  }
+
+  saveCart(cart);
+  return cart.length;
+}
 
 function renderListings() {
   if (!productGrid || !searchInput) return;
@@ -38,8 +74,11 @@ function renderListings() {
   productGrid.replaceChildren();
 
   if (!filtered.length) {
-    productGrid.innerHTML =
-      '<div class="empty">No listings found yet. Please check back soon.</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "No approved products found. Please check back soon.";
+    productGrid.appendChild(empty);
     return;
   }
 
@@ -69,7 +108,41 @@ function renderListings() {
     const location = document.createElement("small");
     location.textContent = item.location || "Nigeria";
 
-    card.append(image, title, price, description, location);
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.textContent = "Add to Cart";
+    addButton.style.width = "100%";
+    addButton.style.marginTop = "12px";
+    addButton.style.padding = "11px";
+    addButton.style.border = "0";
+    addButton.style.borderRadius = "9px";
+    addButton.style.background = "#f47721";
+    addButton.style.color = "#fff";
+    addButton.style.fontWeight = "700";
+    addButton.style.cursor = "pointer";
+
+    addButton.addEventListener("click", () => {
+      const count = addToCart(item);
+      addButton.textContent = "Added to Cart ✓";
+      addButton.disabled = true;
+
+      setTimeout(() => {
+        addButton.textContent = "Add to Cart";
+        addButton.disabled = false;
+      }, 1200);
+
+      console.log("SUNNET cart items:", count);
+    });
+
+    card.append(
+      image,
+      title,
+      price,
+      description,
+      location,
+      addButton
+    );
+
     productGrid.appendChild(card);
   });
 }
@@ -78,39 +151,41 @@ async function loadListings() {
   if (!productGrid) return;
 
   try {
-    const snapshot = await getDocs(collection(db, "listings"));
+    const listingsQuery = query(
+      collection(db, "listings"),
+      where("status", "in", ["active", "approved"])
+    );
 
-    allListings = snapshot.docs
-      .map(document => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .filter(item =>
-        item.status === "active" || item.status === "approved"
-      );
+    const snapshot = await getDocs(listingsQuery);
+
+    allListings = snapshot.docs.map(document => ({
+      id: document.id,
+      ...document.data()
+    }));
 
     renderListings();
+
   } catch (error) {
-    console.error("Marketplace loading error:", error);
+    console.error("SUNNET marketplace loading error:", error);
+
     productGrid.innerHTML =
-      '<div class="empty">We could not load listings. Please try again later.</div>';
+      '<div class="empty">We could not load products. Please try again later.</div>';
   }
 }
 
 searchButton?.addEventListener("click", renderListings);
 searchInput?.addEventListener("input", renderListings);
 
-document.querySelectorAll(".categories button")
-  .forEach(button => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category || "All";
+document.querySelectorAll(".categories button").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category || "All";
 
-      document.querySelectorAll(".categories button")
-        .forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".categories button")
+      .forEach(item => item.classList.remove("active"));
 
-      button.classList.add("active");
-      renderListings();
-    });
+    button.classList.add("active");
+    renderListings();
   });
+});
 
 loadListings();
