@@ -1,187 +1,65 @@
-
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Seller Dashboard | SUNNET</title>
-
-<link rel="stylesheet" href="styles.css">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f47721"><title>Seller Dashboard | SUNNET</title>
 <style>
-
-body { background:#f5f7f5; }
-
-.topbar { background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eee8; }
-
-.topbar a { color:#16834a;font-weight:bold;text-decoration:none; }
-
-.layout { display:grid;grid-template-columns:230px 1fr;min-height:90vh; }
-
-.sidebar { background:#172b20;padding:25px 16px;color:white; }
-
-.sidebar h3 { margin-bottom:22px; }
-
-.sidebar a { display:block;color:#dce9df;padding:12px;text-decoration:none;border-radius:7px;font-size:14px;margin:4px 0; }
-
-.sidebar a:hover,.sidebar a.active { background:#16834a; }
-
-main { padding:32px;min-width:0; }
-
-h1 { font-size:28px; }
-
-.subtitle { color:#69746d;margin-bottom:25px; }
-
-.stats { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px; }
-
-.card,.panel { background:white;border:1px solid #e8eee8;border-radius:12px;padding:22px; }
-
-.card small { color:#69746d; }
-
-.card h2 { margin-top:8px;font-size:26px; }
-
-.panel { margin-top:20px;overflow-x:auto; }
-
-.panel h2 { font-size:19px;margin-bottom:15px; }
-
-.add-button { display:inline-block;background:#f47721;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold; }
-
-table { width:100%;border-collapse:collapse;min-width:420px; }
-
-td,th { text-align:left;padding:13px 8px;border-bottom:1px solid #edf0ed;font-size:13px; }
-
-th { color:#69746d; }
-
-.empty { color:#69746d;padding:15px 0; }
-
-@media(max-width:750px) {
-
-.layout { grid-template-columns:1fr; }
-
-.sidebar { display:flex;overflow-x:auto;gap:5px;padding:10px; }
-
-.sidebar h3 { display:none; }
-
-.sidebar a { white-space:nowrap; }
-
-main { padding:20px 14px; }
-
-.stats { grid-template-columns:1fr; }
-
-}
-
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#19251d;font-family:Arial,sans-serif}.topbar{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eee8}.topbar a{color:#16834a;font-weight:bold;text-decoration:none}.logo{font-size:24px;color:#f47721!important}.logo span{color:#16834a}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 60px)}.sidebar{background:#172b20;padding:24px 14px;color:white}.sidebar h3{font-size:13px;letter-spacing:1px;margin:0 8px 18px}.sidebar a{display:block;color:#dce9df;padding:12px;text-decoration:none;border-radius:8px;font-size:14px;margin:4px 0}.sidebar a:hover,.sidebar a.active{background:#16834a}main{padding:28px;min-width:0;max-width:1200px;width:100%;margin:auto}h1{font-size:27px;margin:0 0 7px}.subtitle{color:#69746d;margin:0 0 24px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.btn{display:inline-block;background:#f47721;color:white;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}.btn.secondary{background:#16834a}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:22px}.card,.panel{background:white;border:1px solid #e8eee8;border-radius:13px;padding:19px}.card small{color:#69746d}.card h2{margin:8px 0 0;font-size:25px}.panel{margin-top:18px;overflow:hidden}.panel h2{font-size:18px;margin:0 0 14px}.listing{display:flex;gap:13px;align-items:center;padding:13px 0;border-top:1px solid #edf0ed}.listing:first-of-type{border-top:0}.listing img{width:76px;height:76px;object-fit:cover;border-radius:9px;background:#edf1ed}.listing-info{flex:1;min-width:0}.listing-info strong{display:block;overflow-wrap:anywhere}.listing-info small{display:block;color:#69746d;margin-top:5px}.price{font-weight:bold;color:#168b50;margin-top:6px}.status{display:inline-block;font-size:11px;font-weight:bold;padding:5px 8px;border-radius:20px;background:#fff3e7;color:#a85b1d;margin-top:6px}.status.approved,.status.active{background:#eaf7ee;color:#16703d}.status.rejected{background:#fdecec;color:#a52b2b}.delete{border:1px solid #e6bcbc;background:white;color:#b42318;border-radius:8px;padding:8px 10px;font-weight:bold}.empty{padding:20px 0;color:#69746d;line-height:1.6}.hint{font-size:12px;color:#69746d;line-height:1.6}@media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;gap:4px;padding:9px}.sidebar h3{display:none}.sidebar a{white-space:nowrap;padding:10px}.sidebar a:last-child{margin-left:auto}main{padding:20px 14px}.stats{grid-template-columns:1fr 1fr}.listing img{width:62px;height:62px}}@media(max-width:390px){.stats{grid-template-columns:1fr}.listing{align-items:flex-start}.delete{font-size:11px;padding:7px}}
 </style>
-
 </head>
-
 <body>
-
-<header class="topbar">
-
-<a href="index.html" class="logo">SUN<span>NET</span></a>
-
-<a href="index.html">Visit marketplace ↗</a>
-
-</header>
-
+<header class="topbar"><a href="marketplace.html" class="logo">SUN<span>NET</span></a><a href="marketplace.html">Visit marketplace ↗</a></header>
 <div class="layout">
-
-<aside class="sidebar">
-
-<h3>SELLER CENTRE</h3>
-
-<a href="#" class="active">Overview</a>
-
-<a href="#products">My Products</a>
-
-<a href="#orders">Orders</a>
-
-<a href="#sales">Sales & Revenue</a>
-
-<a href="#promotions">Promotions</a>
-
-<a href="#store">My Store</a>
-
-<a href="auth.html">Sign out</a>
-
-</aside>
-
-<main>
-
-<h1>Seller Dashboard</h1>
-
-<p class="subtitle">Manage your business and grow with SUNNET.</p>
-
-<div class="stats">
-
-<div class="card"><small>Total Products</small><h2>0</h2></div>
-
-<div class="card"><small>Total Orders</small><h2>0</h2></div>
-
-<div class="card"><small>Total Revenue</small><h2>₦0</h2></div>
-
-</div>
-
-<section class="panel" id="products">
-
-<h2>My Products</h2>
-
-<p class="empty">You haven't added any products yet.</p>
-
-<a href="#add-product" class="add-button">+ Add a Product</a>
-
-</section>
-
-<section class="panel" id="add-product">
-
-<h2>Product Listing</h2>
-
-<p class="empty">Product upload, images, pricing and inventory management will be activated when the backend is connected.</p>
-
-</section>
-
-<section class="panel" id="orders">
-
-<h2>Recent Orders</h2>
-
-<p class="empty">Your customer orders will appear here.</p>
-
-</section>
-
-<section class="panel" id="sales">
-
-<h2>Sales & Revenue</h2>
-
-<p class="empty">Your sales analytics will appear here.</p>
-
-</section>
-
-<section class="panel" id="promotions">
-
-<h2>Promotions</h2>
-
-<p class="empty">Promote your products and reach more customers.</p>
-
-</section>
-
-<section class="panel" id="store">
-
-<h2>My Store</h2>
-
-<p class="empty">Your store profile and business information will appear here.</p>
-
-</section>
-
-</main>
-
-</div>
-
-</body>
-
-</html>
+<aside class="sidebar"><h3>SELLER CENTRE</h3><a href="#overview" class="active">Overview</a><a href="#products">My Products</a><a href="#orders">Orders</a><a href="#sales">Sales & Revenue</a><a href="#store">My Store</a><a href="profile.html">Profile</a><a href="#" id="logoutLink">Sign out</a></aside>
+<main id="overview">
+<h1>Seller Dashboard</h1><p class="subtitle" id="welcome">Manage your listings and grow your business on SUNNET.</p>
+<div class="actions"><a class="btn" href="post-product.html">＋ Post a Product</a><a class="btn secondary" href="profile.html">Edit Store Profile</a></div>
+<div class="stats"><div class="card"><small>Total Products</small><h2 id="totalProducts">—</h2></div><div class="card"><small>Approved Listings</small><h2 id="approvedProducts">—</h2></div><div class="card"><small>Awaiting Review</small><h2 id="pendingProducts">—</h2></div></div>
+<section class="panel" id="products"><h2>My Products</h2><div id="listingStatus" class="empty">Loading your products...</div><div id="listingContainer"></div></section>
+<section class="panel" id="orders"><h2>Orders</h2><p class="empty">Orders will appear here when secure checkout and order processing are activated. No orders or sales are being fabricated.</p></section>
+<section class="panel" id="sales"><h2>Sales & Revenue</h2><p class="empty">Sales totals will appear after verified payments and order records are connected.</p></section>
+<section class="panel" id="store"><h2>My Store</h2><p class="empty">Update your store name and public business location from your <a href="profile.html">profile</a>.</p></section>
+<p class="hint">Listing status is updated from SUNNET's database. Only listings approved by SUNNET appear in the public marketplace.</p>
+</main></div>
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {collection,query,where,getDocs,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const $=id=>document.getElementById(id);let activeUser=null;
+const money=value=>"₦"+Number(value||0).toLocaleString("en-NG");
+function safeText(value){return String(value??"");}
+function renderListings(items){
+ const host=$("listingContainer");host.replaceChildren();
+ if(!items.length){$("listingStatus").textContent="You have not posted any products yet. Tap “Post a Product” to create your first listing.";return;}
+ $("listingStatus").textContent="";
+ items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ items.forEach(item=>{
+  const row=document.createElement("article");row.className="listing";
+  if(item.imageUrl){const img=document.createElement("img");img.src=item.imageUrl;img.alt=item.title||"Product";img.onerror=()=>img.style.display="none";row.append(img);}
+  const info=document.createElement("div");info.className="listing-info";
+  const title=document.createElement("strong");title.textContent=item.title||"Untitled product";
+  const meta=document.createElement("small");meta.textContent=(item.category||"Uncategorised")+" · "+(item.location||"Location not set");
+  const price=document.createElement("div");price.className="price";price.textContent=money(item.price);
+  const status=document.createElement("span");status.className="status "+safeText(item.status).toLowerCase();status.textContent=safeText(item.status||"pending").replace(/_/g," ");
+  info.append(title,meta,price,status);row.append(info);
+  if(item.status==="pending"){const del=document.createElement("button");del.className="delete";del.type="button";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm("Delete this pending listing?"))return;del.disabled=true;try{await deleteDoc(doc(db,"listings",item.id));await loadListings();}catch(e){alert("Could not delete this listing. Please try again.");del.disabled=false;console.error(e);}});row.append(del);}
+  host.append(row);
+ });
+}
+async function loadListings(){
+ $("listingStatus").textContent="Loading your products...";
+ const snapshot=await getDocs(query(collection(db,"listings"),where("ownerId","==",activeUser.uid)));
+ const items=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+ $("totalProducts").textContent=items.length;
+ $("approvedProducts").textContent=items.filter(x=>["approved","active"].includes(x.status)).length;
+ $("pendingProducts").textContent=items.filter(x=>x.status==="pending").length;
+ renderListings(items);
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.href="auth.html";return;}
+ activeUser=user;$("welcome").textContent="Welcome"+(user.displayName?", "+user.displayName:"")+". Manage your listings and grow your business on SUNNET.";
+ try{await loadListings();}catch(error){console.error("Seller dashboard:",error);$("listingStatus").textContent="We could not load your listings. Check your connection and try again.";}
+});
+$("logoutLink").addEventListener("click",async event=>{event.preventDefault();await signOut(auth);location.href="auth.html";});
+</script>
+</body></html>
