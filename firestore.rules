@@ -14,7 +14,7 @@ service cloud.firestore {
         owns(uid)
         && request.resource.data.role == resource.data.role
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['name','phone','deliveryAddress','state','city','photoURL','updatedAt'])
+          .hasOnly(['name','username','phone','deliveryAddress','returnAddress','state','city','country','photoURL','about','businessName','businessLocation','profileUpdatedAt','updatedAt'])
       );
       allow delete: if isAdmin();
     }
