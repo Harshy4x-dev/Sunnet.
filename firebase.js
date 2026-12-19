@@ -1,17 +1,16 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD_A41Jn-NcWWC-YkWED_0binz3gzqgFMf0",
-  authDomain: "sunnet-1.firebaseapp.com",
-  projectId: "sunnet-1",
-  storageBucket: "sunnet-1.firebasestorage.app",
-  messagingSenderId: "123918725924",
-  appId: "1:123918725924:web:c94083d52f4b548cfdb9b1",
-  measurementId: "G-SDGMTDB9B0"
+  apiKey: "AIzaSyBDFFAdhQY4k0rM1c5pzqT_MA7qZaButIE",
+  authDomain: "sunnet-6.firebaseapp.com",
+  projectId: "sunnet-6",
+  storageBucket: "sunnet-6.firebasestorage.app",
+  messagingSenderId: "781989381342",
+  appId: "1:781989381342:web:cfde34b0129357b8f9ae4f",
+  measurementId: "G-43J4HDPTY5"
 };
 
 const app = initializeApp(firebaseConfig);
