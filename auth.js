@@ -23,6 +23,7 @@ function showMessage(text) {
 
 function destinationFor(role) {
   if (role === "advertiser") return "advertiser-dashboard.html";
+  if (role === "seller") return "seller-dashboard.html";
   return "marketplace.html";
 }
 
