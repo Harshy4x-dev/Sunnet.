@@ -88,9 +88,19 @@ form?.addEventListener("submit", async event => {
 
       const account = userDoc.data();
 
-      if (account.role === "admin") {
-        window.location.href = "admin-dashboard.html";
-        return;
+      // The server, not a browser-side role field, decides whether this UID is the administrator.
+      try {
+        const token = await result.user.getIdToken();
+        const adminCheck = await fetch("/api/admin-overview", {
+          headers: { Authorization: "Bearer " + token },
+          cache: "no-store"
+        });
+        if (adminCheck.ok) {
+          window.location.href = "admin-dashboard.html";
+          return;
+        }
+      } catch (adminError) {
+        console.warn("SUNNET admin check unavailable:", adminError);
       }
 
       window.location.href = destinationFor(account.role);
