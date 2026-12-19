@@ -1,6 +1,6 @@
 import admin from "firebase-admin";
 
-const { FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY, OPENAI_API_KEY, SUNNET_ADMIN_UID } = process.env;
+const { FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY, OPENAI_API_KEY } = process.env;
 
 function firebase() {
   if (!admin.apps.length) {
@@ -87,9 +87,6 @@ export default async function handler(req, res) {
 
     const { db, auth } = firebase();
     const decoded = await auth.verifyIdToken(header.slice(7));
-    if (SUNNET_ADMIN_UID && decoded.uid !== SUNNET_ADMIN_UID) {
-      // Sellers may request review only for their own pending listing.
-    }
     const { listingId } = req.body || {};
     if (typeof listingId !== "string" || !/^[A-Za-z0-9_-]{1,150}$/.test(listingId)) {
       return send(res, 400, { error: "Invalid listing ID." });
