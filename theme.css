@@ -153,3 +153,59 @@ footer p,footer a{color:#d6e0f2!important}
   .theme-switch{transition:background .2s,border-color .2s,transform .2s}
   .theme-switch:active{transform:scale(.96)}
 }
+
+
+/* SUNNET cross-page layout polish: marketplace, account, seller and admin */
+:root{--sn-radius:16px}
+body{min-height:100vh}
+header,.topbar,.dash-header,.admin-header{position:sticky!important;top:0!important;z-index:30!important;min-height:64px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px clamp(16px,4vw,42px)!important}
+header nav,nav{align-items:center}
+main{width:min(1180px,94%);margin-inline:auto;padding:clamp(20px,3vw,34px) 0!important}
+main h1{font-size:clamp(26px,3.5vw,38px);line-height:1.15;margin:0 0 10px}
+main h2{font-size:clamp(19px,2.3vw,26px);line-height:1.25;margin:25px 0 14px}
+main p{line-height:1.65}
+.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+.quick-card{display:flex;flex-direction:column;gap:7px;text-decoration:none;min-height:105px}
+.quick-card strong{font-size:15px}
+.quick-card small{font-size:12px;line-height:1.55}
+.categories{scrollbar-width:thin}
+.categories button{flex:0 0 auto;white-space:nowrap;padding:10px 15px!important}
+#productGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;align-items:stretch}
+.product{display:flex;flex-direction:column;gap:8px;min-width:0}
+.product img{height:180px!important;width:100%;object-fit:cover}
+.product h3{overflow-wrap:anywhere}
+.product p{margin:0;line-height:1.5}
+.product .price{font-size:17px;font-weight:800}
+.product a,.product button{margin-top:auto}
+.listing{gap:16px!important;border-color:var(--sn-line)!important}
+.listing img{flex:0 0 76px}
+.listing-info{overflow-wrap:anywhere}
+.status{border:1px solid var(--sn-line)}
+.admin-container{width:min(1180px,94%);padding:clamp(18px,3vw,34px) 0!important}
+.admin-welcome{padding:8px 0 18px}
+.admin-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.admin-card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:130px!important}
+.admin-card p{font-size:13px;line-height:1.45}
+.admin-card h2{font-size:clamp(23px,3vw,31px)!important;overflow-wrap:anywhere}
+.admin-section{margin-top:20px!important;padding:clamp(16px,2.5vw,26px)!important}
+.admin-table{width:100%;border-collapse:separate;border-spacing:0;min-width:520px}
+.admin-table th{background:var(--sn-surface-2);font-size:12px;text-transform:uppercase;letter-spacing:.045em}
+.admin-table th,.admin-table td{padding:13px 14px!important;border-bottom:1px solid var(--sn-line)!important;color:var(--sn-text)!important}
+.admin-note{background:var(--sn-accent-soft)!important;color:var(--sn-text)!important;border-color:var(--sn-accent)!important}
+.admin-header strong{font-size:clamp(13px,2vw,17px);letter-spacing:.07em}
+.admin-header button{margin-left:auto}
+footer{margin-top:40px;padding:28px clamp(16px,4vw,42px)!important;text-align:center}
+@media(max-width:760px){
+ .quick-links{grid-template-columns:1fr}
+ #productGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .product img{height:135px!important}
+ .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ header nav{gap:9px!important}
+}
+@media(max-width:440px){
+ .admin-grid{grid-template-columns:1fr!important}
+ #productGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .product{padding:10px!important}
+ .product img{height:115px!important}
+ .admin-header img{width:95px!important}
+}
