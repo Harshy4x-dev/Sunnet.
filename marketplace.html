@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f47721">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211D28">
 <title>Discover Products | SUNNET Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
@@ -19,9 +19,11 @@ main{max-width:1220px;margin:auto;padding:26px 4% 70px}
 @media(max-width:800px){.market-hero{grid-template-columns:1fr}.hero-art{display:none}#productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.head{flex-wrap:wrap;padding:12px 0}.head nav{order:3;width:100%;justify-content:space-between}.quick-links{gap:8px}}
 @media(max-width:560px){main{padding:16px 4% 50px}.market-hero{padding:25px 20px}.market-hero h1{letter-spacing:-2px}.quick-links{grid-template-columns:1fr}.quick-card{padding:13px}.head nav{gap:12px}.head nav a{font-size:11px}#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:140px}.section-head{display:block}.section-head p{margin:6px 0 0}}
 </style>
+<link rel="stylesheet" href="sunnet-brand.css">
+<style>.sunnet-wordmark{display:inline-flex;align-items:center;gap:10px;font:800 23px/1 Inter,Arial,sans-serif!important;letter-spacing:-1px;color:#211D28!important}.sunnet-wordmark img{width:38px;height:38px;object-fit:contain}.sunnet-wordmark .wordmark-dot,.sunnet-wordmark>span{color:#B96D45!important}@media(max-width:520px){.sunnet-wordmark{font-size:20px!important}.sunnet-wordmark img{width:32px;height:32px}}</style>
 </head>
 <body>
-<header><div class="head"><a class="logo" href="index.html">SUN<span>NET</span></a><nav><a href="index.html">Home</a><a href="marketplace.html">Discover</a><a href="cart.html">Cart</a><a href="profile.html">My account</a></nav><div class="head-actions"><a class="post-link" href="post-product.html">＋ Sell on SUNNET</a></div></div></header>
+<header><div class="head"><a class="logo sunnet-wordmark" href="index.html"><img src="sunnet-mark.svg" alt="">SUNNET<span>.</span></a><nav><a href="index.html">Home</a><a href="marketplace.html">Discover</a><a href="cart.html">Cart</a><a href="profile.html">My account</a></nav><div class="head-actions"><a class="post-link" href="post-product.html">＋ Sell on SUNNET</a></div></div></header>
 <main>
 <section class="market-hero"><div class="hero-copy"><div class="eyebrow">THE SUNNET MARKETPLACE</div><h1>Find your next<br>great <span style="color:#f7a36c">discovery.</span></h1><p>Explore products from sellers across Nigeria. Search what you need, compare your finds and connect with the people selling them.</p><div class="search"><input id="searchInput" type="search" placeholder="Search phones, fashion, home essentials..."><button id="searchButton">Search</button></div></div><div class="hero-art"><small>BUY · SELL · DISCOVER</small><strong>GOOD<br>FINDS.<br>GREAT VALUE.</strong><span>EXPLORE SUNNET ↗</span></div></section>
 <section class="quick-links"><a class="quick-card" href="cart.html"><span class="quick-icon">🛒</span><span><strong>Your shopping cart</strong><small>Review items and continue checkout</small></span></a><a class="quick-card" href="profile.html"><span class="quick-icon">👤</span><span><strong>Your SUNNET space</strong><small>Manage your profile and activity</small></span></a><a class="quick-card" href="post-product.html"><span class="quick-icon">＋</span><span><strong>Start selling today</strong><small>Put your products in front of buyers</small></span></a></section>
