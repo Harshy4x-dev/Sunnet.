@@ -1,83 +1,99 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Details | SUNNET</title>
-<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1B3B">
+<title>Product details | SUNNET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css"><script src="theme.js" defer></script>
 <style>
-body{background:#f7f9f6}
-.product-page{max-width:1100px;margin:40px auto;padding:20px}
-.breadcrumb{color:#69746d;font-size:13px;margin-bottom:25px}
-.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;background:white;padding:25px;border-radius:15px;border:1px solid #e8eee8}
-.product-photo{background:#eef4ef;border-radius:12px;min-height:350px;display:grid;place-items:center;font-size:110px}
-.product-info h1{font-size:30px;margin:15px 0}
-.price{font-size:30px;color:#f47721;font-weight:800;margin:15px 0}
-.description{color:#69746d;margin:20px 0}
-.seller-box{background:#f5f8f5;padding:18px;border-radius:10px;margin:20px 0}
-.seller-box p{font-size:13px;color:#69746d;margin-top:5px}
-.action-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.action-buttons button{padding:14px 20px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.buy{background:#f47721;color:white}
-.contact{background:#16834a;color:white}
-.details{margin-top:30px;background:white;padding:25px;border-radius:12px}
-.details p{margin-top:12px;color:#69746d}
-@media(max-width:750px){
-.product-layout{grid-template-columns:1fr}
-.product-photo{min-height:250px}
-.product-info h1{font-size:25px}
-}
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--line:#E8E1D6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--navy);font:900 23px Manrope;letter-spacing:-1px}
+.brand img{width:39px;height:39px;object-fit:contain}.brand span{color:var(--orange)}
+.head-links{display:flex;gap:18px;align-items:center}.head-links a{color:#59657A;text-decoration:none;font-size:12px;font-weight:800}
+main{padding:30px 0 70px}.crumb{font-size:11px;color:#778196;margin-bottom:20px}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(22px,4vw,54px);background:white;border:1px solid var(--line);padding:clamp(17px,3vw,32px);border-radius:10px}
+.photo{background:#F1EEE8;min-height:390px;border-radius:7px;display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;height:100%;max-height:580px;object-fit:contain;display:block}.photo .placeholder{font-size:64px;color:#A6ADBA}
+.info{padding:7px 0}.eyebrow{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#9A6500;text-transform:uppercase}
+h1{font:900 clamp(27px,4vw,39px)/1.15 Manrope;letter-spacing:-1.4px;margin:12px 0}
+.price{font:900 29px Manrope;color:var(--navy);margin:15px 0}
+.meta{font-size:12px;color:#778196;line-height:1.8}.description{font-size:14px;line-height:1.8;color:#536078;white-space:pre-wrap;margin:22px 0}
+.seller{background:#F7F4EF;padding:17px;border-radius:7px;margin:20px 0}.seller strong{font:800 13px Manrope}.seller p{font-size:11px;color:#657188;margin:7px 0 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.actions button{min-height:48px;border:0;border-radius:5px;font-weight:900;font-size:12px;cursor:pointer}
+.primary{background:var(--orange);color:var(--navy)}.secondary{background:var(--navy);color:white}
+#status{font-size:11px;line-height:1.6;color:#8A5A00;margin-top:12px;min-height:17px}
+.more{margin-top:20px;background:white;border:1px solid var(--line);border-radius:9px;padding:20px}.more h2{font:800 16px Manrope;margin:0 0 10px}.more p{font-size:12px;color:#667187;line-height:1.7;margin:0}
+.state{background:white;border:1px solid var(--line);padding:28px;border-radius:9px;color:#68748A;font-size:13px;line-height:1.7}
+@media(max-width:760px){.product{grid-template-columns:1fr;gap:18px}.photo{min-height:270px;max-height:390px}.actions{grid-template-columns:1fr}.head-links{gap:11px}.head-links a{font-size:11px}}
+:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] header{background:rgba(8,19,38,.96);border-color:#293B56}:root[data-theme="dark"] .brand,:root[data-theme="dark"] h1,:root[data-theme="dark"] .price,:root[data-theme="dark"] .more h2{color:#F7F4EF}:root[data-theme="dark"] .head-links a{color:#C0C9D6}:root[data-theme="dark"] .product,:root[data-theme="dark"] .more,:root[data-theme="dark"] .state{background:#101F38;border-color:#293B56}:root[data-theme="dark"] .seller{background:#172945}:root[data-theme="dark"] .description,:root[data-theme="dark"] .seller p,:root[data-theme="dark"] .more p{color:#C0C9D6}
 </style>
-
-<link rel="stylesheet" href="theme.css">
-<script src="theme.js" defer></script>
 </head>
 <body>
-
-<header class="header">
-<a href="index.html" class="logo">SUN<span>NET</span></a>
-<nav class="nav"><a href="index.html">Home</a><a href="dashboard.html">My Account</a></nav>
-</header>
-
-<main class="product-page">
-<div class="breadcrumb">Home / Marketplace / Product Details</div>
-
-<div class="product-layout">
-<div class="product-photo">📱</div>
-
-<div class="product-info">
-<span class="eyebrow">ELECTRONICS</span>
-<h1>Sample Smartphone</h1>
-<div class="price">₦150,000</div>
-<p>Availability: Sample listing</p>
-
-<p class="description">
-This is a demonstration product page. Real product descriptions, photos, prices and stock details will be provided by sellers after listing functionality is connected.
-</p>
-
-<div class="seller-box">
-<strong>Seller information</strong>
-<p>Seller name: Sample Seller</p>
-<p>Location: Lagos, Nigeria</p>
-<p>Seller verification: Not yet verified</p>
-</div>
-
-<div class="action-buttons">
-<button class="buy" onclick="alert('Ordering will be activated after checkout and payment integration.')">Buy Now</button>
-<button class="contact" onclick="alert('Seller messaging will be activated later.')">Contact Seller</button>
-</div>
-</div>
-</div>
-
-<section class="details">
-<h2>Product Information</h2>
-<p>Category: Electronics</p>
-<p>Condition: Not specified</p>
-<p>Location: Lagos, Nigeria</p>
-<p>Delivery: To be confirmed with seller</p>
-</section>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="sunnet-logo.png" alt="SUNNET logo">SUNNET<span>.</span></a><nav class="head-links"><a href="marketplace.html">Marketplace</a><a href="cart.html">My cart</a></nav></div></header>
+<main class="wrap">
+<div class="crumb"><a href="marketplace.html">Marketplace</a> / Product details</div>
+<div id="content" class="state" role="status">Loading product details...</div>
 </main>
-
-</body>
-</html>
+<script type="module">
+import {db} from "./firebase.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const host=document.getElementById("content");
+const money=value=>"₦"+Number(value||0).toLocaleString("en-NG");
+const text=value=>String(value??"");
+function addToCart(item){
+ let cart=[];try{cart=JSON.parse(localStorage.getItem("sunnetCart")||"[]");if(!Array.isArray(cart))cart=[];}catch{}
+ const found=cart.find(x=>x.id===item.id);
+ if(found)found.quantity=(Number(found.quantity)||1)+1;
+ else cart.push({id:item.id,title:item.title||"Product",price:Number(item.price)||0,imageUrl:item.imageUrl||"",location:item.location||"Nigeria",sellerId:item.ownerId||"",quantity:1});
+ localStorage.setItem("sunnetCart",JSON.stringify(cart));
+}
+function render(item){
+ host.className="product";
+ const photo=document.createElement("div");photo.className="photo";
+ if(item.imageUrl){const img=document.createElement("img");img.src=item.imageUrl;img.alt=item.title||"Product";img.onerror=()=>{photo.replaceChildren();const p=document.createElement("span");p.className="placeholder";p.textContent="SUNNET";photo.append(p)};photo.append(img);}
+ else{const p=document.createElement("span");p.className="placeholder";p.textContent="SUNNET";photo.append(p);}
+ const info=document.createElement("section");info.className="info";
+ const category=document.createElement("span");category.className="eyebrow";category.textContent=item.category||"Marketplace listing";
+ const title=document.createElement("h1");title.textContent=item.title||"Untitled product";
+ const price=document.createElement("div");price.className="price";price.textContent=money(item.price);
+ const meta=document.createElement("p");meta.className="meta";meta.textContent="Location: "+(item.location||"Not specified")+" · Listing status: Approved";
+ const description=document.createElement("p");description.className="description";description.textContent=item.description||"No description provided by the seller.";
+ const seller=document.createElement("div");seller.className="seller";
+ const sellerTitle=document.createElement("strong");sellerTitle.textContent="Seller information";
+ const sellerName=document.createElement("p");sellerName.textContent="Seller: "+(item.ownerName||"SUNNET seller");
+ const sellerNote=document.createElement("p");sellerNote.textContent="Seller contact details are not publicly displayed. Use SUNNET checkout when secure ordering becomes available.";
+ seller.append(sellerTitle,sellerName,sellerNote);
+ const actions=document.createElement("div");actions.className="actions";
+ const add=document.createElement("button");add.className="primary";add.textContent="Add to cart";
+ add.addEventListener("click",()=>{addToCart({...item,id:item.id});document.getElementById("status").textContent="Added to your cart.";add.textContent="Added ✓";});
+ const buy=document.createElement("button");buy.className="secondary";buy.textContent="Go to cart";
+ buy.addEventListener("click",()=>{addToCart({...item,id:item.id});location.href="cart.html";});
+ actions.append(add,buy);
+ const status=document.createElement("p");status.id="status";status.setAttribute("role","status");
+ info.append(category,title,price,meta,description,seller,actions,status);
+ host.replaceChildren(photo,info);
+ const more=document.createElement("section");more.className="more";
+ const h=document.createElement("h2");h.textContent="Before you buy";
+ const p=document.createElement("p");p.textContent="Confirm product condition, availability, delivery arrangements and any other details with the seller before making a purchase. SUNNET secure payment and order processing are not active yet.";
+ more.append(h,p);host.after(more);
+}
+async function load(){
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){host.textContent="This product link is incomplete. Return to the marketplace and choose a listing.";return;}
+ try{
+  const snap=await getDoc(doc(db,"listings",id));
+  if(!snap.exists()){host.textContent="This listing could not be found. It may have been removed.";return;}
+  const item={id:snap.id,...snap.data()};
+  if(!["active","approved"].includes(item.status)){host.textContent="This listing is not currently available in the public marketplace.";return;}
+  render(item);
+ }catch(error){console.error("SUNNET product details:",error);host.textContent="We could not load this product. Please check your connection and try again.";}
+}
+load();
+</script>
+</body></html>
