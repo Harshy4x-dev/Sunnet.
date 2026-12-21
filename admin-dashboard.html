@@ -5,17 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUNNET Admin Control Centre</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css">
 
   <style>
+    :root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF}body{font-family:"DM Sans",Arial,sans-serif}.admin-header{background:#0B1B3B}.admin-header img{width:48px;height:48px;object-fit:contain;background:transparent;padding:0}.admin-header strong{font:900 14px Manrope;letter-spacing:1px}.admin-header button{background:#F9A008;color:#0B1B3B;font-weight:900}.admin-card,.admin-section{border:1px solid #E8E1D6;border-radius:9px;box-shadow:none}.admin-card h2,.admin-section h2{font-family:Manrope;color:#0B1B3B}.admin-note{border-left-color:#F9A008;background:#FFF7E8}
+    :root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] .admin-card,:root[data-theme="dark"] .admin-section{background:#101F38;border-color:#293B56}:root[data-theme="dark"] .admin-card h2,:root[data-theme="dark"] .admin-section h2{color:#F7F4EF}:root[data-theme="dark"] .admin-note{background:#26344A;color:#F7F4EF}:root[data-theme="dark"] .admin-table th,:root[data-theme="dark"] .admin-table td{border-color:#293B56;color:#E5EAF1}
+  </style>
     body {
-      background: #f5f7f5;
+      background: #F7F4EF;
       margin: 0;
       font-family: Arial, sans-serif;
     }
 
     .admin-header {
-      background: #168b45;
+      background: #0B1B3B;
       color: white;
       padding: 18px;
       display: flex;
@@ -33,7 +37,7 @@
     }
 
     .admin-header button {
-      background: #f47721;
+      background: #F9A008;
       color: white;
       border: 0;
       padding: 10px 16px;
@@ -69,7 +73,7 @@
     }
 
     .admin-card h2 {
-      color: #168b45;
+      color: #0B1B3B;
       margin: 0;
       font-size: 27px;
     }
@@ -92,8 +96,8 @@
     }
 
     .admin-note {
-      background: #fff5e9;
-      border-left: 4px solid #f47721;
+      background: #FFF7E8;
+      border-left: 4px solid #F9A008;
       padding: 14px;
       border-radius: 6px;
       margin-top: 20px;
@@ -121,7 +125,6 @@
     }
   </style>
 
-<link rel="stylesheet" href="theme.css">
 <script src="theme.js" defer></script>
 </head>
 
