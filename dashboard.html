@@ -159,6 +159,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css">
 <script src="theme.js" defer></script>
+<style>
+:root{--sn-bg:#FAF7F2;--sn-card:#fff;--sn-ink:#0B1B3B;--sn-muted:#68758B;--sn-line:#E9E2D6;--sn-orange:#F9A008;--sn-cyan:#38E1FF}
+:root[data-theme="dark"]{--sn-bg:#040A18;--sn-card:#0B1530;--sn-ink:#EAF1FF;--sn-muted:#9FB0CC;--sn-line:#1B2B50}
+body{background:var(--sn-bg)!important;color:var(--sn-ink)!important;font-family:"DM Sans",sans-serif!important}
+header,.topbar,.dash-header{background:color-mix(in srgb,var(--sn-card) 90%,transparent)!important;border-color:var(--sn-line)!important;backdrop-filter:blur(14px);box-shadow:0 0 0 1px #38E1FF0d,0 12px 40px #0002}
+header a,.topbar a,.dash-header a,.brand,.logo{color:var(--sn-ink)!important}
+.sidebar{background:#07152d!important;border-right:1px solid #38E1FF22}
+.sidebar a{color:#C7D3E7!important;border-radius:10px!important}.sidebar a:hover,.sidebar a.active{background:#38E1FF18!important;color:var(--sn-cyan)!important}
+main,.dash-main,.container{color:var(--sn-ink)!important}
+h1,h2,h3,.welcome h1,.section-title{font-family:"Space Grotesk","DM Sans",sans-serif!important;color:var(--sn-ink)}
+.subtitle,.welcome,.muted,.empty,.hint,.card small,.stat small{color:var(--sn-muted)!important}
+.card,.panel,.stat,.section{background:linear-gradient(160deg,#ffffff0c,#ffffff02),var(--sn-card)!important;border:1px solid var(--sn-line)!important;border-radius:18px!important;box-shadow:0 0 0 1px #38E1FF09,0 18px 45px #0002!important;color:var(--sn-ink)!important}
+.wallet{background:radial-gradient(circle at 90% 0%,#38E1FF26,transparent 48%),linear-gradient(135deg,#102653,#050d22)!important;border:1px solid #38E1FF44!important;border-radius:22px!important;box-shadow:0 0 50px #38E1FF14!important}
+.btn,.green-btn,.save-button{background:var(--sn-orange)!important;color:#0B1B3B!important;border-radius:999px!important;box-shadow:0 0 22px #F9A00830}
+.btn.secondary{background:#0B1B3B!important;color:#fff!important;border:1px solid #38E1FF44}
+button,.delete{border-radius:999px!important}
+input,textarea,select{background:var(--sn-bg)!important;color:var(--sn-ink)!important;border:1px solid var(--sn-line)!important;border-radius:12px!important}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--sn-cyan)!important;box-shadow:0 0 0 3px #38E1FF22!important}
+.status{border-radius:999px!important}
+.listing{border-color:var(--sn-line)!important}.price,.package strong,.total strong{color:var(--sn-orange)!important}
+.package{background:var(--sn-bg)!important;border-color:var(--sn-line)!important;border-radius:15px!important;color:var(--sn-ink)!important}
+.package.selected{border-color:var(--sn-orange)!important;background:#F9A00818!important}
+.total,.notice{background:#F9A00815!important;color:var(--sn-ink)!important;border:1px solid #F9A00844!important;border-radius:14px!important}
+table th,table td{border-color:var(--sn-line)!important;color:var(--sn-muted)}
+.sn-theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--sn-line);background:var(--sn-card);color:var(--sn-ink);font-size:16px;cursor:pointer}
+:root[data-theme="dark"] .package.selected{background:#F9A0081c!important}
+@media(max-width:720px){.sn-theme-toggle{flex-shrink:0}}
+</style>
 </head>
 
 <body>
@@ -324,6 +352,7 @@ document.getElementById("signOutLink")?.addEventListener("click",async event=>{
 });
 </script>
 
+<script>(function(){var r=document.documentElement;var b=document.createElement("button");b.className="sn-theme-toggle";b.type="button";b.setAttribute("aria-label","Switch theme");var h=document.querySelector("header");if(h)h.appendChild(b);var t="dark";try{t=localStorage.getItem("sunnet-theme")||"dark"}catch(e){}r.dataset.theme=t;function paint(){b.textContent=r.dataset.theme==="dark"?"☀":"☾";b.setAttribute("aria-label",r.dataset.theme==="dark"?"Switch to light theme":"Switch to dark theme")}b.addEventListener("click",function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sunnet-theme",r.dataset.theme)}catch(e){}paint()});paint()})();</script>
 </body>
 
 </html>
