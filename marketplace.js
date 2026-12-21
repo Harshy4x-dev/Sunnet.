@@ -108,6 +108,16 @@ function renderListings() {
     const location = document.createElement("small");
     location.textContent = item.location || "Nigeria";
 
+    const detailsLink = document.createElement("a");
+    detailsLink.href = "product.html?id=" + encodeURIComponent(item.id);
+    detailsLink.textContent = "View product details";
+    detailsLink.style.display = "block";
+    detailsLink.style.marginTop = "12px";
+    detailsLink.style.color = "#0B1B3B";
+    detailsLink.style.fontWeight = "800";
+    detailsLink.style.fontSize = "13px";
+    detailsLink.style.textDecoration = "none";
+
     const addButton = document.createElement("button");
     addButton.type = "button";
     addButton.textContent = "Add to Cart";
@@ -140,6 +150,7 @@ function renderListings() {
       price,
       description,
       location,
+      detailsLink,
       addButton
     );
 
