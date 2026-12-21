@@ -1,0 +1,52 @@
+/* SUNNET Global — brand foundation
+   Editorial international commerce with a subtle African point of view. */
+:root{
+  --sn-bg:#F8F7F3;--sn-surface:#FFFFFF;--sn-surface-2:#F0EDF7;
+  --sn-text:#211D28;--sn-muted:#716B78;--sn-line:#E7E2EB;
+  --sn-accent:#BBA9E9;--sn-accent-strong:#9279CE;--sn-accent-soft:#EEE8FA;
+  --sn-ink:#211D28;--sn-lavender:#BBA9E9;--sn-terracotta:#B96D45;--sn-african-green:#55745D;
+  --sn-shadow:0 12px 34px rgba(33,29,40,.07);--sn-shadow-hover:0 20px 44px rgba(33,29,40,.12);
+  color-scheme:light
+}
+:root[data-theme="dark"]{
+  --sn-bg:#17151B;--sn-surface:#211E27;--sn-surface-2:#2B2633;
+  --sn-text:#F8F7F3;--sn-muted:#C0B9C7;--sn-line:#3C3545;
+  --sn-accent:#C7B7F0;--sn-accent-strong:#D8CCF6;--sn-accent-soft:#393047;
+  --sn-shadow:0 12px 34px rgba(0,0,0,.22);--sn-shadow-hover:0 20px 44px rgba(0,0,0,.32);
+  color-scheme:dark
+}
+html{scroll-behavior:smooth}
+body{background:var(--sn-bg)!important;color:var(--sn-text)!important;font-family:Inter,"DM Sans",Arial,sans-serif}
+a{color:inherit}
+header,.header,.topbar,.head,.dash-header,.admin-header{background:var(--sn-surface)!important;color:var(--sn-text)!important;border-color:var(--sn-line)!important;box-shadow:none!important}
+header a,nav a,.topbar a{color:var(--sn-text)!important}
+nav a:hover{color:var(--sn-terracotta)!important}
+h1,h2,h3,h4,h5,label,strong{color:var(--sn-text)}
+p,small,.muted,.subtitle{color:var(--sn-muted)}
+button,.btn,.join,.post-link,.primary-btn,.register,.search button,.checkout,.buy,.green-btn,.deposit,.withdraw,.wallet-actions button,.button-primary,.submit-button{
+ background:var(--sn-ink)!important;color:#fff!important;border:1px solid var(--sn-ink)!important;border-radius:5px!important;
+ box-shadow:none!important;font-weight:700;transition:background .18s,color .18s,transform .18s
+}
+button:hover,.btn:hover,.join:hover,.post-link:hover,.primary-btn:hover,.register:hover,.button-primary:hover,.submit-button:hover{
+ background:var(--sn-terracotta)!important;border-color:var(--sn-terracotta)!important;transform:translateY(-1px)
+}
+input,select,textarea{background:var(--sn-surface)!important;color:var(--sn-text)!important;border:1px solid var(--sn-line)!important;border-radius:5px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--sn-accent-strong)!important;box-shadow:0 0 0 3px rgba(187,169,233,.22)!important}
+.card,.panel,.stat,.stat-card,.dashboard-card,.admin-card,.admin-section,.quick-card,.product,.category,.platform-card,.business-panel,.discover-card,.empty,.form-panel,.auth-card,.section,.package,.product-layout,.details,.seller-box,.table-wrap,.entry,.eco-card,.category-tile{
+ background:var(--sn-surface)!important;color:var(--sn-text)!important;border-color:var(--sn-line)!important;box-shadow:none!important;border-radius:5px!important
+}
+.hero,.market-hero{background:var(--sn-surface-2)!important;color:var(--sn-text)!important}
+.hero h1 em,.hero h1 span,.eyebrow,.kicker,.section-intro .label,.card-link,.price{color:var(--sn-terracotta)!important}
+.hero p,.hero-copy,.section-intro p,.business-panel p{color:var(--sn-muted)!important}
+.visual,.hero-art,.reward-panel,.wallet,.featured,.discover-card.featured{
+ background:var(--sn-ink)!important;color:#fff!important;border-radius:5px!important;box-shadow:none!important
+}
+.visual h1,.visual h2,.visual h3,.hero-art strong,.reward-panel h2,.wallet h2{color:#fff!important}
+.visual-title span,.hero-art span,.reward-circle{color:var(--sn-lavender)!important}
+.sidebar{background:var(--sn-surface-2)!important;border-color:var(--sn-line)!important}
+.sidebar a.active,.sidebar a:hover,.categories button.active{background:var(--sn-ink)!important;color:#fff!important}
+footer{background:var(--sn-ink)!important;color:#fff!important}
+footer h2,footer p,footer a{color:#F8F7F3!important}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--sn-accent-strong);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
