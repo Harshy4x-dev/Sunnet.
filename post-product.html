@@ -1,56 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f47721">
-<title>Post a Product | SUNNET</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1B3B">
+<title>Sell on SUNNET | Post a Product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css"><script src="theme.js" defer></script>
 <style>
-:root{--orange:#f47721;--green:#168b50;--ink:#17231d;--muted:#718078;--line:#e4ebe5}
-*{box-sizing:border-box}body{margin:0;padding:22px 14px 50px;background:#f4f7f4;color:var(--ink);font-family:Arial,sans-serif}
-header,main{max-width:720px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.logo{font-size:25px;font-weight:900;color:var(--orange);text-decoration:none}.logo span{color:var(--green)}header a:last-child{color:var(--green);text-decoration:none;font-weight:bold}
-main{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 12px 35px #14321e0f}
-h1{margin:0 0 8px}.intro{color:var(--muted);line-height:1.6;margin:0 0 22px}
-label{display:block;font-weight:bold;font-size:14px;margin:17px 0 8px}
-input,select,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:11px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:120px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0}
-.preview{display:none;width:100%;max-height:260px;object-fit:contain;background:#f4f7f4;border-radius:12px;margin-top:12px}
-button{width:100%;padding:16px;border:0;border-radius:12px;margin-top:22px;background:linear-gradient(110deg,var(--orange),var(--green));color:white;font-size:16px;font-weight:800}
-button:disabled{opacity:.55}#message{font-size:14px;line-height:1.5;color:var(--green);margin-top:15px;white-space:pre-wrap}
-.notice{background:#f0f8f2;color:#37664a;border-radius:11px;padding:13px;font-size:13px;line-height:1.5;margin-top:18px}
-@media(max-width:480px){main{padding:19px 16px}}
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--line:#E8E1D6}
+*{box-sizing:border-box}body{margin:0;padding:0 0 50px;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif}
+.wrap{width:min(760px,calc(100% - 32px));margin:auto}
+header{position:sticky!important;top:0;z-index:30;background:rgba(247,244,239,.96)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(14px);padding:0!important}
+.head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:9px;font:900 23px Manrope;color:var(--navy)!important;letter-spacing:-1px}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:var(--orange)}
+.header-actions{display:flex;align-items:center;gap:15px}.header-actions a{font-size:11px;font-weight:800;color:#8A5A00!important}
+main{margin:35px auto 0!important;width:100%!important;max-width:760px!important;padding:0!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;overflow:hidden}
+.form-heading{padding:28px 29px 23px;background:var(--navy);color:#fff}.eyebrow{font-size:9px;font-weight:900;letter-spacing:2px;color:#F9C96E}.form-heading h1{font:900 34px/1.1 Manrope;letter-spacing:-1.5px;color:#fff;margin:10px 0 8px}.intro{font-size:12px;line-height:1.7;color:#D0D7E1;margin:0;max-width:560px}
+form{padding:26px 29px 30px}
+label{display:block;font-weight:800;font-size:11px;margin:17px 0 8px;color:var(--navy)}
+input,select,textarea{width:100%;min-height:46px;padding:12px;border:1px solid var(--line)!important;border-radius:5px!important;font:500 13px "DM Sans";background:#fff!important;color:var(--navy)!important}
+textarea{min-height:115px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)!important;box-shadow:0 0 0 3px #F9A00825!important}
+.hint{font-size:10px;color:#778195;line-height:1.6;margin:7px 0}
+.preview{display:none;width:100%;max-height:260px;object-fit:contain;background:#F1EEE8;border-radius:6px;margin-top:12px}
+#submitButton{width:100%;min-height:49px;padding:14px;border:0;border-radius:5px!important;margin-top:22px;background:var(--navy)!important;color:#fff!important;font-size:12px;font-weight:900}
+#submitButton:hover:not(:disabled){background:var(--orange)!important;color:var(--navy)!important}
+#submitButton:disabled{opacity:.55}
+#message{font-size:11px;line-height:1.6;color:#8A5A00;margin-top:13px;white-space:pre-wrap}
+.notice{background:#FFF3D9!important;color:#79510B!important;border:1px solid #F0D69E;border-radius:5px;padding:13px;font-size:11px;line-height:1.65;margin:0 29px 27px}
+:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] header{background:rgba(8,19,38,.96)!important;border-color:#293B56!important}:root[data-theme="dark"] .brand{color:#F7F4EF!important}:root[data-theme="dark"] main{background:#101F38!important;border-color:#293B56!important}:root[data-theme="dark"] form{background:#101F38}:root[data-theme="dark"] label{color:#F7F4EF}:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#081326!important;color:#F7F4EF!important;border-color:#293B56!important}:root[data-theme="dark"] .hint{color:#C0C9D6}
+@media(max-width:540px){main{margin:18px auto 0!important}.form-heading{padding:24px 19px 20px}.form-heading h1{font-size:29px}form{padding:20px 19px 23px}.notice{margin:0 19px 20px}}
 </style>
-
-<link rel="stylesheet" href="theme.css">
-<script src="theme.js" defer></script>
 </head>
 <body>
-<header><a class="logo" href="marketplace.html">SUN<span>NET</span></a><a href="marketplace.html">← Marketplace</a></header>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="sunnet-logo.png" alt="">SUNNET<span>.</span></a><div class="header-actions"><a href="marketplace.html">← Marketplace</a></div></div></header>
 <main>
-<h1>Post a Product</h1>
-<p class="intro">List your product on SUNNET. Your listing will be reviewed before it appears publicly.</p>
-<form id="productForm">
-<label for="title">Product name</label>
-<input id="title" maxlength="120" required placeholder="e.g. Apple iPhone 14">
-<label for="price">Price (₦)</label>
-<input id="price" type="number" min="1" step="1" required placeholder="Enter selling price">
-<label for="category">Category</label>
-<select id="category" required>
-<option value="">Choose a category</option><option>Phones & Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty & Personal Care</option><option>Vehicles</option><option>Computers</option><option>Food & Groceries</option><option>Sports & Fitness</option><option>Other</option>
-</select>
-<label for="description">Product description</label>
-<textarea id="description" maxlength="2000" required placeholder="Describe the product, its condition and important details..."></textarea>
-<label for="productImage">Product image</label>
-<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
-<p class="hint">Choose a clear photo from your phone. JPG, PNG or WEBP, maximum 8 MB.</p>
-<img id="imagePreview" class="preview" alt="Product image preview">
-<label for="location">Product location</label>
-<input id="location" maxlength="120" required placeholder="e.g. Ikorodu, Lagos">
-<button id="submitButton" type="submit" disabled>Submit Product for Review</button>
-<p id="message" role="status"></p>
-</form>
-<div class="notice">AI screening helps identify incomplete or potentially unsafe listings. Listings that need judgement are sent to the SUNNET admin for review.</div>
+ <div class="form-heading"><span class="eyebrow">GROW WITH SUNNET</span><h1>List your product.</h1><p class="intro">Bring your product to the marketplace. Complete the details below and submit your listing for review.</p></div>
+ <form id="productForm">
+  <label for="title">Product name</label><input id="title" maxlength="120" required placeholder="e.g. Apple iPhone 14">
+  <label for="price">Price (₦)</label><input id="price" type="number" min="1" step="1" required placeholder="Enter selling price">
+  <label for="category">Category</label><select id="category" required><option value="">Choose a category</option><option>Phones & Electronics</option><option>Fashion</option><option>Home & Living</option><option>Beauty & Personal Care</option><option>Vehicles</option><option>Computers</option><option>Food & Groceries</option><option>Sports & Fitness</option><option>Other</option></select>
+  <label for="description">Product description</label><textarea id="description" maxlength="2000" required placeholder="Describe the product, its condition and important details..."></textarea>
+  <label for="productImage">Product image</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+  <p class="hint">Choose a clear photo from your phone. JPG, PNG or WEBP, maximum 8 MB.</p>
+  <img id="imagePreview" class="preview" alt="Product image preview">
+  <label for="location">Product location</label><input id="location" maxlength="120" required placeholder="e.g. Ikorodu, Lagos">
+  <button id="submitButton" type="submit" disabled>Submit product for review ↗</button>
+  <p id="message" role="status" aria-live="polite"></p>
+ </form>
+ <div class="notice">AI screening helps identify incomplete or potentially unsafe listings. Listings that need judgement are sent to the SUNNET admin for review.</div>
 </main>
 <script type="module">
 import {auth,db} from "./firebase.js";
@@ -121,5 +119,4 @@ $("productForm").addEventListener("submit",async event=>{
   }finally{button.disabled=false;}
 });
 </script>
-</body>
-</html>
+</body></html>
