@@ -16,7 +16,7 @@
 
   <style>
 
-    .dashboard { min-height: 100vh; background: #f5f7f5; }
+    .dashboard { min-height: 100vh; background: #F7F4EF; }
 
     .dash-header {
 
@@ -28,7 +28,8 @@
 
     }
 
-    .dash-header a { color: #16834a; font-weight: 700; }
+    .dash-header a { color: #0B1B3B; font-weight: 700; }
+    .dash-header .logo{display:flex;align-items:center;gap:8px;font:900 22px Manrope;letter-spacing:-1px;text-decoration:none}.dash-header .logo img{width:36px;height:36px;object-fit:contain}.dash-header .logo span{color:#F9A008}
 
     .dash-layout {
 
@@ -40,7 +41,7 @@
 
     .sidebar {
 
-      background: #172b20; color: white; padding: 28px 18px;
+      background: #0B1B3B; color: white; padding: 28px 18px;
 
     }
 
@@ -56,7 +57,7 @@
 
     .sidebar a.active, .sidebar a:hover {
 
-      background: #16834a; color: white;
+      background: #263B60; color: white;
 
     }
 
@@ -68,7 +69,7 @@
 
     .wallet {
 
-      background: linear-gradient(120deg, #16834a, #075b36);
+      background: linear-gradient(120deg, #0B1B3B, #263B60);
 
       color: white; padding: 28px; border-radius: 15px;
 
@@ -94,7 +95,7 @@
 
     .deposit { background: white; color: #16834a; }
 
-    .withdraw { background: #f47721; color: white; }
+    .withdraw { background: #F9A008; color: #0B1B3B; }
 
     .stats {
 
@@ -155,7 +156,8 @@
   </style>
 
 
-<link rel="stylesheet" href="theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css">
 <script src="theme.js" defer></script>
 </head>
 
@@ -165,7 +167,7 @@
 
   <header class="dash-header">
 
-    <a href="index.html" class="logo">SUN<span>NET</span></a>
+    <a href="index.html" class="logo"><img src="sunnet-logo.png" alt="">SUNNET<span>.</span></a>
 
     <a href="index.html">Visit marketplace ↗</a>
 
@@ -189,7 +191,7 @@
 
       <a href="#profile">My Profile</a>
 
-      <a href="auth.html">Sign out</a>
+      <a href="#" id="signOutLink">Sign out</a>
 
     </aside>
 
@@ -295,6 +297,31 @@
 
   }
 
+</script>
+
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const welcome=document.querySelector(".welcome");
+const profile=document.querySelector("#profile .empty");
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.href="auth.html";return;}
+ welcome.textContent="Welcome"+(user.displayName?", "+user.displayName:"")+". Your SUNNET account is ready.";
+ if(profile)profile.textContent=(user.displayName||"SUNNET member")+" · "+(user.email||"");
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(snap.exists()){
+   const data=snap.data();
+   if(profile)profile.textContent=(data.name||user.displayName||"SUNNET member")+" · "+(user.email||"")+(data.phone?" · "+data.phone:"");
+  }
+ }catch(error){console.warn("Could not load customer profile:",error);}
+});
+document.getElementById("signOutLink")?.addEventListener("click",async event=>{
+ event.preventDefault();
+ try{await signOut(auth);location.href="auth.html";}catch(error){alert("Could not sign out. Please try again.");}
+});
 </script>
 
 </body>
