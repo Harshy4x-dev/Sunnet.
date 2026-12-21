@@ -181,9 +181,10 @@ document.querySelectorAll(".categories button").forEach(button => {
     selectedCategory = button.dataset.category || "All";
 
     document.querySelectorAll(".categories button")
-      .forEach(item => item.classList.remove("active"));
+      .forEach(item => { item.classList.remove("active"); item.setAttribute("aria-pressed", "false"); });
 
     button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
     renderListings();
   });
 });
