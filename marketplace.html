@@ -1,36 +1,169 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1B3B">
-<title>Discover Products | SUNNET Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
-<style>
-:root{--orange:#f47721;--green:#238b45;--ink:#17251b;--muted:#738078;--line:#e6ebe5}
-*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:20;background:#fff!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;padding:0 4.5%}
-.head{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font:900 25px Manrope;color:var(--orange)!important;letter-spacing:-1.5px}.logo span{color:var(--green)}nav{display:flex;gap:24px;align-items:center}nav a{font-size:12px;font-weight:800;color:#5f6d63!important}.head-actions{display:flex;align-items:center;gap:10px}.head-actions a{font-size:12px;font-weight:800}.post-link{background:var(--orange)!important;color:#fff!important;padding:12px 16px;border-radius:8px}
-main{max-width:1220px;margin:auto;padding:26px 4% 70px}
-.market-hero{background:#14251a;border-radius:18px;padding:clamp(25px,5vw,48px);color:white;position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}.market-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff24;border-radius:50%;right:5%;top:-140px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:1.7px;color:#f7a36c;font-weight:900}.market-hero h1{font:900 clamp(34px,5vw,58px)/1.03 Manrope;letter-spacing:-3px;margin:13px 0}.market-hero p{font-size:13px;color:#c4d0c6;line-height:1.7;max-width:440px}.search{display:flex;gap:8px;background:white;padding:6px;border-radius:10px;max-width:560px;margin-top:22px}.search input{flex:1;min-width:0;border:0!important;box-shadow:none!important;padding:12px 13px;font-size:13px;background:#fff!important;color:#17251b!important;min-height:42px}.search button{background:var(--orange)!important;color:white!important;border:0;border-radius:7px;padding:0 20px;font-weight:800}.hero-art{position:relative;z-index:1;justify-self:end;width:min(100%,300px);height:220px;border-radius:14px;background:linear-gradient(135deg,#f47721,#f6a05f);padding:20px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(2deg);box-shadow:0 20px 40px #0003}.hero-art small{font-size:9px;font-weight:900;letter-spacing:1.5px}.hero-art strong{font:900 38px/.98 Manrope;letter-spacing:-2px}.hero-art span{align-self:end;background:#fff;color:#17251b;padding:9px 12px;border-radius:7px;font-size:10px;font-weight:900;transform:rotate(-2deg)}
-.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 32px}.quick-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:12px;transition:.2s}.quick-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #17251b10}.quick-icon{width:42px;height:42px;border-radius:11px;background:#edf5ed;display:grid;place-items:center;font-size:20px;flex:0 0 42px}.quick-card strong{font-size:12px;display:block}.quick-card small{font-size:10px;color:#7a867d;display:block;margin-top:3px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:35px 0 15px}.section-head small{font-size:10px;letter-spacing:1.5px;font-weight:900;color:var(--green)}.section-head h2{font:800 25px Manrope;letter-spacing:-1px;margin:5px 0 0}.section-head p{font-size:11px;color:#78847b}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 0 18px;scrollbar-width:thin}.categories button{white-space:nowrap;background:#fff!important;color:#4f5e53!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:10px 15px!important;font-size:11px;font-weight:800;box-shadow:none!important}.categories button.active{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
-#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:#fff!important;border:1px solid var(--line)!important;border-radius:13px!important;padding:11px!important;box-shadow:none!important;overflow:hidden}.product:hover{transform:translateY(-4px);box-shadow:0 14px 30px #17251b12!important}.product img{width:100%;height:185px;object-fit:cover;border-radius:9px;background:#f0f2ed}.product h3{font-size:13px;line-height:1.4;margin:10px 0 5px}.price{color:var(--green)!important;font-size:14px;font-weight:900}.empty{background:#fff!important;border:1px dashed #d5dfd5!important;border-radius:12px;padding:35px;text-align:center;color:#718077;grid-column:1/-1}
-@media(max-width:800px){.market-hero{grid-template-columns:1fr}.hero-art{display:none}#productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.head{flex-wrap:wrap;padding:12px 0}.head nav{order:3;width:100%;justify-content:space-between}.quick-links{gap:8px}}
-@media(max-width:560px){main{padding:16px 4% 50px}.market-hero{padding:25px 20px}.market-hero h1{letter-spacing:-2px}.quick-links{grid-template-columns:1fr}.quick-card{padding:13px}.head nav{gap:12px}.head nav a{font-size:11px}#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:140px}.section-head{display:block}.section-head p{margin:6px 0 0}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1B3B">
+<meta name="description" content="Discover products and connect with sellers on SUNNET, the connected global marketplace with African roots.">
+<title>Marketplace | SUNNET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="sunnet-brand.css">
-<style>.sunnet-wordmark{display:inline-flex;align-items:center;gap:10px;font:800 23px/1 Inter,Arial,sans-serif!important;letter-spacing:-1px;color:#0B1B3B!important}.sunnet-wordmark img{width:38px;height:38px;object-fit:contain}.sunnet-wordmark .wordmark-dot,.sunnet-wordmark>span{color:#B96D45!important}@media(max-width:520px){.sunnet-wordmark{font-size:20px!important}.sunnet-wordmark img{width:32px;height:32px}}</style>
+<script src="theme.js" defer></script>
+<style>
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--line:#E8E1D6;--muted:#657084}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,calc(100% - 44px));margin:auto}
+header{position:sticky!important;top:0;z-index:40;background:rgba(247,244,239,.96)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(15px);padding:0!important}
+.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand strong{font:900 25px/1 Manrope;letter-spacing:-1.4px;color:var(--navy)}
+.brand strong span{color:var(--orange)}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:12px;font-weight:800;color:#58647a!important}
+nav a:hover{color:var(--orange)!important}
+.head-actions{display:flex;align-items:center;gap:10px}
+.theme-switch{width:40px;height:40px;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+.sell-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 16px;background:var(--navy)!important;color:#fff!important;border-radius:6px;font-size:12px;font-weight:800}
+.sell-button:hover{background:var(--orange)!important;color:var(--navy)!important}
+main{width:100%;padding:34px 0 75px!important;margin:0 auto!important}
+.market-hero{position:relative;overflow:hidden;background:var(--navy)!important;color:#fff!important;border-radius:15px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:1fr .72fr;gap:30px;align-items:center}
+.market-hero:before,.market-hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.market-hero:before{width:470px;height:470px;right:-130px;top:-250px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.market-hero:after{width:240px;height:240px;right:16%;bottom:-190px;box-shadow:0 0 0 35px #ffffff07}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#F9C96E;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.eyebrow:before{content:"";width:23px;height:2px;background:var(--orange)}
+.market-hero h1{font:900 clamp(39px,5.4vw,66px)/1.01 Manrope;letter-spacing:-3.5px;color:#fff;margin:18px 0}
+.market-hero h1 em{font-style:normal;color:var(--orange)}
+.market-hero p{max-width:490px;color:#D0D7E1;font-size:14px;line-height:1.85;margin:0}
+.search{display:flex;gap:7px;background:#fff;padding:6px;border-radius:7px;max-width:580px;margin-top:25px}
+.search input{flex:1;min-width:0;min-height:47px;border:0!important;outline:0;box-shadow:none!important;padding:0 12px;background:#fff!important;color:var(--navy)!important;font:500 13px "DM Sans"}
+.search button{border:0!important;border-radius:5px!important;background:var(--orange)!important;color:var(--navy)!important;padding:0 21px;font-size:12px;font-weight:900}
+.search button:hover{background:#ffc04b!important}
+.hero-aside{position:relative;z-index:1;justify-self:end;width:min(100%,290px);min-height:235px;border:1px solid #ffffff2a;border-radius:12px;padding:22px;background:#ffffff0b;display:flex;flex-direction:column;justify-content:space-between}
+.hero-aside img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 10px 16px #0004)}
+.hero-aside small{color:#F9C96E;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.hero-aside strong{font:800 26px/1.08 Manrope;color:white;letter-spacing:-1px}
+.hero-aside span{font-size:10px;color:#CFD7E2}
+.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 48px}
+.quick-card{display:flex;align-items:center;gap:14px;background:#fff!important;border:1px solid var(--line)!important;border-radius:9px;padding:17px!important;min-height:88px;transition:transform .2s,border-color .2s}
+.quick-card:hover{transform:translateY(-3px);border-color:#E8BD65!important}
+.quick-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:8px;background:#FFF1D2;color:#815400;font-size:20px}
+.quick-card strong{display:block;color:var(--navy);font-size:12px}
+.quick-card small{display:block;color:#778195;font-size:10px;line-height:1.5;margin-top:4px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:32px 0 16px}
+.section-head small{color:#9A6500;font-size:9px;letter-spacing:1.8px;font-weight:900}
+.section-head h2{font:800 clamp(24px,3vw,32px)/1.15 Manrope;letter-spacing:-1.1px;color:var(--navy);margin:7px 0 0}
+.section-head p{color:#778195;font-size:11px;margin:0}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:4px 0 17px;scrollbar-width:thin}
+.categories button{flex:0 0 auto;white-space:nowrap;background:#fff!important;color:#58647a!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:10px 15px!important;font-size:10px;font-weight:800;box-shadow:none!important}
+.categories button.active{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.categories button:hover{border-color:var(--orange)!important}
+.listing-heading{margin-top:15px}
+#productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.product{min-width:0;background:#fff!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:11px!important;display:flex;flex-direction:column;gap:7px;overflow:hidden;box-shadow:none!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.product:hover{transform:translateY(-4px);border-color:#E6C17C!important;box-shadow:0 15px 32px #0b1b3b0c!important}
+.product img{width:100%;height:190px;object-fit:cover;border-radius:7px;background:#F1EEE8}
+.product h3{font:700 13px/1.45 "DM Sans";color:var(--navy);margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product .price{font:900 15px Manrope;color:#9A6500!important;margin:0}
+.product p:not(.price){font-size:11px;color:#748095;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product small{font-size:10px;color:#788397;margin-top:auto}
+.product button{margin-top:7px!important;min-height:40px;border-radius:5px!important;background:var(--navy)!important;color:#fff!important;font-size:11px;font-weight:800}
+.product button:hover{background:var(--orange)!important;color:var(--navy)!important}
+.empty{grid-column:1/-1;background:#fff!important;border:1px dashed #D9D2C7!important;border-radius:10px;padding:42px 20px;text-align:center;color:#778195;font-size:13px}
+.market-note{margin-top:35px;padding:19px 21px;border:1px solid var(--line);border-radius:8px;background:#F1EDE5;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.market-note strong{font:800 14px Manrope;color:var(--navy)}
+.market-note span{font-size:11px;color:#69758A;line-height:1.6}
+footer{background:#07152D!important;color:#fff!important;padding:30px 0!important;margin:0!important}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:9px;font:900 19px Manrope;color:#fff!important}
+.footer-brand img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:5px}
+.footer-brand span{color:var(--orange)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#D0D7E1!important;font-weight:700}
+.footer-links a:hover{color:var(--orange)!important}
+.footer-copy{font-size:10px;color:#AAB5C6;margin-top:17px;padding-top:15px;border-top:1px solid #ffffff20}
+@media(max-width:900px){#productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-aside{width:245px}.market-hero{grid-template-columns:1fr .65fr}}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}.head{min-height:68px;gap:10px}.brand img{width:36px;height:36px}.brand strong{font-size:22px}
+ .head nav{display:none}.head-actions{margin-left:auto}.sell-button{min-height:39px;padding:0 12px;font-size:10px}
+ main{padding:18px 0 50px!important}.market-hero{grid-template-columns:1fr;padding:28px 21px;gap:22px;border-radius:10px}
+ .market-hero h1{font-size:clamp(42px,11vw,58px);letter-spacing:-2.7px}.market-hero p{font-size:13px}
+ .hero-aside{width:100%;min-height:120px;display:grid;grid-template-columns:60px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:15px}
+ .hero-aside img{grid-row:1/3;width:56px;height:56px}.hero-aside strong{font-size:19px}.hero-aside small{align-self:end}.hero-aside span{align-self:start}
+ .quick-links{grid-template-columns:1fr;gap:8px;margin:13px 0 35px}.quick-card{min-height:72px;padding:12px!important}
+ .section-head{display:block;margin:27px 0 13px}.section-head p{margin-top:7px}
+ #productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px!important}.product img{height:140px}.product h3{font-size:12px}.product .price{font-size:14px}
+ .market-note{display:block;padding:16px}.market-note span{display:block;margin-top:6px}
+ .footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}
+}
+@media(max-width:370px){.brand strong{font-size:20px}.head-actions{gap:6px}.sell-button{padding:0 9px}.product img{height:118px}.search button{padding:0 13px}}
+:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}
+:root[data-theme="dark"] header{background:rgba(8,19,38,.96)!important;border-color:#293B56!important}
+:root[data-theme="dark"] .brand strong,:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .quick-card strong,:root[data-theme="dark"] .product h3,:root[data-theme="dark"] .market-note strong{color:#F7F4EF}
+:root[data-theme="dark"] nav a{color:#C0C9D6!important}
+:root[data-theme="dark"] .quick-card,:root[data-theme="dark"] .product,:root[data-theme="dark"] .empty{background:#101F38!important;border-color:#293B56!important}
+:root[data-theme="dark"] .quick-card small,:root[data-theme="dark"] .product p:not(.price),:root[data-theme="dark"] .product small,:root[data-theme="dark"] .section-head p{color:#C0C9D6}
+:root[data-theme="dark"] .categories button{background:#101F38!important;color:#E2E7EF!important;border-color:#293B56!important}
+:root[data-theme="dark"] .categories button.active{background:var(--orange)!important;color:#081326!important;border-color:var(--orange)!important}
+:root[data-theme="dark"] .quick-icon{background:#3B2C13;color:#F9C96E}
+:root[data-theme="dark"] .market-note{background:#101F38;border-color:#293B56}
+:root[data-theme="dark"] .hero-aside{background:#ffffff0b}
+:root[data-theme="dark"] .product img{background:#172945}
+:root[data-theme="dark"] .market-hero{background:#0B1B3B!important}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header><div class="head"><a class="logo sunnet-wordmark" href="index.html"><img src="sunnet-wordmark.svg" alt="">SUNNET<span>.</span></a><nav><a href="index.html">Home</a><a href="marketplace.html">Discover</a><a href="cart.html">Cart</a><a href="profile.html">My account</a></nav><div class="head-actions"><a class="post-link" href="post-product.html">＋ Sell on SUNNET</a></div></div></header>
-<main>
-<section class="market-hero"><div class="hero-copy"><div class="eyebrow">THE SUNNET MARKETPLACE</div><h1>Find your next<br>great <span style="color:#f7a36c">discovery.</span></h1><p>Explore products from sellers across Nigeria. Search what you need, compare your finds and connect with the people selling them.</p><div class="search"><input id="searchInput" type="search" placeholder="Search phones, fashion, home essentials..."><button id="searchButton">Search</button></div></div><div class="hero-art"><small>BUY · SELL · DISCOVER</small><strong>GOOD<br>FINDS.<br>GREAT VALUE.</strong><span>EXPLORE SUNNET ↗</span></div></section>
-<section class="quick-links"><a class="quick-card" href="cart.html"><span class="quick-icon">🛒</span><span><strong>Your shopping cart</strong><small>Review items and continue checkout</small></span></a><a class="quick-card" href="profile.html"><span class="quick-icon">👤</span><span><strong>Your SUNNET space</strong><small>Manage your profile and activity</small></span></a><a class="quick-card" href="post-product.html"><span class="quick-icon">＋</span><span><strong>Start selling today</strong><small>Put your products in front of buyers</small></span></a></section>
-<div class="section-head"><div><small>SHOP BY INTEREST</small><h2>Explore categories</h2></div><p>Find what you're looking for.</p></div>
-<div class="categories" id="categories"><button class="active" data-category="All">All items</button><button data-category="Phones & Electronics">Electronics</button><button data-category="Fashion">Fashion</button><button data-category="Home & Living">Home & Living</button><button data-category="Beauty & Personal Care">Beauty & Care</button><button data-category="Vehicles">Vehicles</button><button data-category="Computers">Computers</button><button data-category="Food & Groceries">Food & Groceries</button><button data-category="Sports & Fitness">Sports & Fitness</button><button data-category="Other">Other</button></div>
-<div class="section-head"><div><small>FRESH FINDS</small><h2>Discover products</h2></div></div>
-<div id="productGrid"><div class="empty">Loading marketplace listings...</div></div>
-</main>
+<header><div class="wrap head">
+ <a class="brand" href="index.html" aria-label="SUNNET home"><img src="sunnet-logo.png" alt="SUNNET geometric network mark"><strong>SUNNET<span>.</span></strong></a>
+ <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="marketplace.html" aria-current="page">Discover</a><a href="cart.html">Cart</a><a href="profile.html">My account</a></nav>
+ <div class="head-actions"><a class="sell-button" href="post-product.html">＋ Sell on SUNNET</a></div>
+</div></header>
+<main><div class="wrap">
+ <section class="market-hero">
+  <div class="hero-copy"><span class="eyebrow">THE SUNNET MARKETPLACE</span><h1>Find something<br><em>worth finding.</em></h1><p>Explore products, discover independent sellers and find great value. Start close to home, with a marketplace built to reach further.</p>
+   <form class="search" id="marketSearch" role="search"><input id="searchInput" type="search" placeholder="What are you looking for today?" aria-label="Search products"><button id="searchButton" type="submit">Search ↗</button></form>
+  </div>
+  <div class="hero-aside"><img src="sunnet-logo.png" alt=""><small>BUY · SELL · DISCOVER</small><strong>One marketplace.<br>More possibilities.</strong><span>GLOBAL BY DESIGN · AFRICAN ROOTS</span></div>
+ </section>
+ <section class="quick-links" aria-label="Marketplace shortcuts">
+  <a class="quick-card" href="cart.html"><span class="quick-icon">⌑</span><span><strong>Your shopping cart</strong><small>Review your selected items and continue checkout.</small></span></a>
+  <a class="quick-card" href="profile.html"><span class="quick-icon">◎</span><span><strong>Your SUNNET space</strong><small>Manage your account and marketplace activity.</small></span></a>
+  <a class="quick-card" href="post-product.html"><span class="quick-icon">＋</span><span><strong>Start selling today</strong><small>Bring your products to the marketplace.</small></span></a>
+ </section>
+ <section aria-labelledby="categoryTitle">
+  <div class="section-head"><div><small>SHOP BY INTEREST</small><h2 id="categoryTitle">Explore categories</h2></div><p>Something for every search.</p></div>
+  <div class="categories" id="categories" aria-label="Filter by category">
+   <button class="active" type="button" data-category="All" aria-pressed="true">All items</button>
+   <button type="button" data-category="Phones & Electronics" aria-pressed="false">Electronics</button>
+   <button type="button" data-category="Fashion" aria-pressed="false">Fashion</button>
+   <button type="button" data-category="Home & Living" aria-pressed="false">Home & Living</button>
+   <button type="button" data-category="Beauty & Personal Care" aria-pressed="false">Beauty & Care</button>
+   <button type="button" data-category="Vehicles" aria-pressed="false">Vehicles</button>
+   <button type="button" data-category="Computers" aria-pressed="false">Computers</button>
+   <button type="button" data-category="Food & Groceries" aria-pressed="false">Food & Groceries</button>
+   <button type="button" data-category="Sports & Fitness" aria-pressed="false">Sports & Fitness</button>
+   <button type="button" data-category="Other" aria-pressed="false">Other</button>
+  </div>
+ </section>
+ <section aria-labelledby="productTitle">
+  <div class="section-head listing-heading"><div><small>FRESH FINDS</small><h2 id="productTitle">Discover products</h2></div><p>New opportunities, one find at a time.</p></div>
+  <div id="productGrid" aria-live="polite"><div class="empty">Loading marketplace listings…</div></div>
+ </section>
+ <aside class="market-note"><strong>Made for buyers and sellers.</strong><span>Discover local businesses and independent sellers today. SUNNET is growing into a marketplace with room for every kind of ambition.</span></aside>
+</div></main>
+<footer><div class="wrap"><div class="footer-inner">
+ <a class="footer-brand" href="index.html"><img src="sunnet-logo.png" alt="">SUNNET<span>.</span></a>
+ <nav class="footer-links" aria-label="Footer links"><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="post-product.html">Sell on SUNNET</a><a href="cart.html">Shopping cart</a></nav>
+</div><div class="footer-copy">© 2026 SUNNET. BUY. SELL. ADVERTISE. GROW.</div></div></footer>
+<script>
+document.getElementById("marketSearch").addEventListener("submit",function(event){event.preventDefault();document.getElementById("searchButton").click()});
+</script>
 <script type="module" src="marketplace.js"></script>
 </body></html>
