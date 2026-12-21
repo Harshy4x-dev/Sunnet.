@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1B3B">
+<title>SUNNET Auctions — Bid. Win. Grow.</title>
+<meta name="description" content="Explore SUNNET standard and VIP auctions. An auction marketplace built with global reach and African roots.">
+<link rel="icon" type="image/png" href="sunnet-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css"><script src="theme.js" defer></script>
+<style>
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--line:#E8E1D6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.head{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font:900 24px Manrope;letter-spacing:-1px}.brand img{width:40px;height:40px;object-fit:contain}.brand span{color:var(--orange)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:12px;font-weight:800;color:#59657A}nav a:hover{color:var(--orange)}
+main{padding:36px 0 72px}.hero{background:var(--navy);color:white;border-radius:14px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-130px;top:-240px;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05}
+.eyebrow{color:#F9C96E;font-size:10px;font-weight:900;letter-spacing:2px}.hero h1{font:900 clamp(42px,6vw,68px)/1.02 Manrope;letter-spacing:-3.4px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--orange)}.hero p{max-width:580px;color:#D0D7E1;line-height:1.8;font-size:14px;margin:0}.pill{display:inline-block;margin-top:24px;padding:10px 13px;border:1px solid #ffffff2e;border-radius:5px;color:#F9C96E;font-size:10px;font-weight:900;letter-spacing:1px}
+.section-title{margin:40px 0 18px}.section-title small{color:#956200;font-size:9px;font-weight:900;letter-spacing:2px}.section-title h2{font:800 clamp(25px,3vw,34px) Manrope;letter-spacing:-1.2px;margin:8px 0}.section-title p{font-size:12px;color:#6B778B;line-height:1.75;margin:0;max-width:650px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(22px,4vw,32px);display:flex;flex-direction:column;min-height:290px}.card.vip{background:#101F38;border-color:#101F38;color:white}.card-label{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#8A5A00}.vip .card-label{color:var(--orange)}.card h3{font:800 27px Manrope;letter-spacing:-1px;margin:14px 0 9px}.card p{font-size:12px;line-height:1.8;color:#68758A;margin:0}.vip p{color:#C0C9D6}.features{padding-left:17px;margin:18px 0 0;font-size:11px;line-height:2;color:#59657A}.vip .features{color:#D2D9E4}.status{margin-top:auto;padding-top:24px;font-size:10px;font-weight:900;letter-spacing:1px;color:#9A6500}.vip .status{color:var(--orange)}
+.note{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:17px;font-size:11px;line-height:1.7;color:#68758A}.note strong{color:var(--navy)}
+footer{background:#07152D;color:#9DA9BB;padding:22px 0;font-size:10px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a{color:var(--orange);font-weight:800}
+:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] header{background:rgba(8,19,38,.96);border-color:#293B56}:root[data-theme="dark"] nav a{color:#C0C9D6}:root[data-theme="dark"] .card{background:#101F38;border-color:#293B56}:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .note strong{color:#F7F4EF}:root[data-theme="dark"] .card p,:root[data-theme="dark"] .features,:root[data-theme="dark"] .section-title p{color:#C0C9D6}:root[data-theme="dark"] .note{background:#101F38;border-color:#293B56;color:#C0C9D6}
+@media(max-width:650px){.head{padding:10px 0;align-items:flex-start;flex-direction:column}.head nav{gap:14px}.hero h1{letter-spacing:-2.5px}.cards{grid-template-columns:1fr}.card{min-height:260px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="sunnet-logo.png" alt="SUNNET original geometric network logo">SUNNET<span>.</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="cart.html">Cart</a><a href="profile.html">My account</a></nav></div></header>
+<main><div class="wrap">
+<section class="hero"><span class="eyebrow">SUNNET AUCTIONS</span><h1>Bid with purpose.<br><em>Win with confidence.</em></h1><p>A new way to discover sought-after finds, connect with sellers and compete for products through a marketplace designed to grow from local opportunity to global reach.</p><span class="pill">AUCTIONS ARE IN PREPARATION</span></section>
+<div class="section-title"><small>CHOOSE YOUR EXPERIENCE</small><h2>Two ways to take part</h2><p>We’re preparing the auction experience. Live bidding, verified payment, auction close rules and subscription controls will be enabled only after the secure systems are ready.</p></div>
+<section class="cards" aria-label="Auction types">
+<article class="card"><span class="card-label">OPEN ACCESS</span><h3>Standard Auction</h3><p>Participate in eligible public auctions as they become available.</p><ul class="features"><li>Browse public auction listings</li><li>Transparent starting prices and bid history</li><li>Secure payment and winner confirmation</li></ul><span class="status">COMING SOON · BIDDING NOT ACTIVE</span></article>
+<article class="card vip"><span class="card-label">MEMBERSHIP EXPERIENCE</span><h3>VIP Auction</h3><p>A premium auction tier for exclusive opportunities, planned as a paid membership.</p><ul class="features"><li>Access to designated VIP auction events</li><li>Premium auction discovery</li><li>Membership and payment verification</li></ul><span class="status">COMING SOON · SUBSCRIPTION NOT ACTIVE</span></article>
+</section>
+<div class="note"><strong>Payment account:</strong> SUNNET is planned to use PAXORA’s Flutterwave merchant account. No auction bids, subscriptions or payments are being collected on this page yet.</div>
+</div></main>
+<footer><div class="wrap foot"><span>© 2026 SUNNET. BUY. SELL. ADVERTISE. GROW.</span><span>Created by <a href="https://paxora.icu" target="_blank" rel="noopener noreferrer">Paxora</a>.</span></div></footer>
+</body></html>
