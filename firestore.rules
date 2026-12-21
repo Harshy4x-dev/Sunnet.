@@ -4,6 +4,13 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isAdmin() { return signedIn() && request.auth.token.admin == true; }
     function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    function approvedSeller(uid) {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/sellerApplications/$(uid))
+        && get(/databases/$(database)/documents/sellerApplications/$(uid)).data.status == 'approved'
+        && get(/databases/$(database)/documents/sellerApplications/$(uid)).data.termsAccepted == true;
+    }
 
     match /users/{uid} {
       allow create: if owns(uid)
@@ -19,11 +26,38 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /sellerApplications/{uid} {
+      allow create: if owns(uid)
+        && request.auth.token.email_verified == true
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.termsAccepted == true
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 1
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.storeName is string
+        && request.resource.data.storeName.size() > 1
+        && request.resource.data.country is string
+        && request.resource.data.state is string
+        && request.resource.data.city is string
+        && request.resource.data.storeDescription is string;
+      allow read: if owns(uid) || isAdmin();
+      allow update: if isAdmin() || (
+        owns(uid)
+        && resource.data.status == 'rejected'
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.termsAccepted == true
+      );
+      allow delete: if isAdmin();
+    }
+
     match /listings/{listingId} {
       allow read: if isAdmin()
         || (signedIn() && resource.data.ownerId == request.auth.uid)
         || resource.data.status in ['active','approved'];
-      allow create: if signedIn()
+      allow create: if approvedSeller(request.auth.uid)
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.title is string
@@ -37,7 +71,7 @@ service cloud.firestore {
         && request.resource.data.imageUrl is string
         && request.resource.data.location is string;
       allow update: if isAdmin() || (
-        signedIn()
+        approvedSeller(request.auth.uid)
         && resource.data.ownerId == request.auth.uid
         && request.resource.data.ownerId == resource.data.ownerId
         && request.resource.data.status == resource.data.status
@@ -48,6 +82,37 @@ service cloud.firestore {
         signedIn() && resource.data.ownerId == request.auth.uid
         && resource.data.status == 'pending'
       );
+    }
+
+    match /chats/{chatId} {
+      allow create: if signedIn()
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.sellerId is string
+        && request.resource.data.sellerId != request.auth.uid
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.resource.data.participants.hasAll([request.auth.uid, request.resource.data.sellerId])
+        && request.resource.data.listingId is string
+        && exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId))
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.ownerId == request.resource.data.sellerId
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.status in ['active','approved'];
+      allow read: if signedIn() && resource.data.participants.hasAny([request.auth.uid]);
+      allow update: if signedIn()
+        && resource.data.participants.hasAny([request.auth.uid])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage','lastSenderId','updatedAt'])
+        && request.resource.data.lastSenderId == request.auth.uid;
+      allow delete: if isAdmin();
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && get(/databases/$(database)/documents/chats/$(chatId)).data.participants.hasAny([request.auth.uid]);
+        allow create: if signedIn()
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && get(/databases/$(database)/documents/chats/$(chatId)).data.participants.hasAny([request.auth.uid]);
+        allow update, delete: if false;
+      }
     }
 
     match /campaigns/{campaignId} {
