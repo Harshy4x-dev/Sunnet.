@@ -1,239 +1,330 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B1B3B">
+<meta name="theme-color" content="#040A18">
 <meta name="description" content="SUNNET is a connected marketplace to discover products, sell with confidence and grow your business. Buy. Sell. Advertise. Grow.">
 <title>SUNNET — Buy. Sell. Advertise. Grow.</title>
 <link rel="icon" type="image/png" href="sunnet-logo.png">
 <link rel="apple-touch-icon" href="sunnet-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="sunnet-brand.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--muted:#657084;--line:#E8E1D6}
+:root{--navy:#0B1B3B;--orange:#F9A008;--clay:#C8553D;--green:#1F7A5A;--bg:#FAF7F2;--card:#fff;--ink:#0B1B3B;--muted:#5F6B80;--line:#E9E2D6;--soft:#F1ECE2}
+:root{--cyan:#38E1FF;--grid:#0b1b3b0b}
+:root[data-theme="dark"]{--bg:#040A18;--card:#0B1530;--ink:#EAF1FF;--muted:#9FB0CC;--line:#1B2B50;--soft:#101D3D;--grid:#ffffff0a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--navy);font-family:"DM Sans",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button,a{-webkit-tap-highlight-color:transparent}
-.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-.site-header{position:sticky;top:0;z-index:30;background:rgba(247,244,239,.94)!important;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
-.header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand img{width:43px;height:43px;object-fit:contain}
-.brand-name{font:900 25px/1 Manrope,sans-serif;letter-spacing:-1.4px;color:var(--navy)}
-.brand-name span{color:var(--orange)}
-.main-nav{display:flex;align-items:center;gap:30px}
-.main-nav a{font-size:13px;font-weight:700;color:#58647a;transition:color .2s}
-.main-nav a:hover{color:var(--orange)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.theme-toggle{width:39px;height:39px;border:1px solid var(--line)!important;border-radius:50%!important;background:#fff!important;color:var(--navy)!important;box-shadow:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:7px;font-size:13px;font-weight:800;transition:transform .2s,background .2s,border-color .2s}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.03em;line-height:1.05}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.kente{height:10px;background:repeating-linear-gradient(90deg,var(--orange) 0 18px,var(--navy) 18px 26px,var(--green) 26px 44px,var(--clay) 44px 52px,#fff 52px 56px)}
+:root[data-theme="dark"] .kente{background:repeating-linear-gradient(90deg,var(--orange) 0 18px,#26385A 18px 26px,var(--green) 26px 44px,var(--clay) 44px 52px,#F7F4EF 52px 56px)}
+/* header */
+.site-header{position:sticky;top:0;z-index:40;padding:12px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{width:36px;height:36px;object-fit:contain;border-radius:10px}
+.brand b{font:800 21px "Space Grotesk";letter-spacing:-.05em}.brand b i{color:var(--orange);font-style:normal}
+.nav{display:flex;gap:26px}
+.nav a{font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}.nav a:hover{color:var(--orange)}
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--navy)!important;color:white!important;border:1px solid var(--navy)!important}
-.btn-primary:hover{background:var(--orange)!important;border-color:var(--orange)!important;color:var(--navy)!important}
-.btn-outline{border:1px solid #cbd1d9;background:transparent;color:var(--navy)}
-.btn-outline:hover{border-color:var(--orange);background:#fff8e8}
-.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line)!important;border-radius:7px!important;background:#fff!important;color:var(--navy)!important;font-size:20px}
-.hero{padding:76px 0 68px;overflow:hidden;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#8A5A00;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}
-.hero h1{font:900 clamp(48px,6.2vw,78px)/.99 Manrope,sans-serif;letter-spacing:-5px;margin:22px 0 20px;max-width:650px;color:var(--navy)}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero-copy{max-width:490px;color:#647087;font-size:16px;line-height:1.85;margin:0}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
-.hero-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:#6a7485;font-size:11px;font-weight:700}
-.note-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px #F9A00822}
-.hero-visual{min-height:450px;position:relative;border-radius:16px;background:var(--navy);padding:27px;overflow:hidden;color:white;isolation:isolate}
-.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;z-index:-1}
-.hero-visual:before{width:430px;height:430px;right:-135px;top:-120px;box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff05}
-.hero-visual:after{width:230px;height:230px;left:-95px;bottom:-115px;box-shadow:0 0 0 35px #ffffff07}
-.visual-top{display:flex;justify-content:space-between;gap:15px;color:#c6cfdd;font-size:9px;font-weight:800;letter-spacing:1.7px}
-.visual-logo{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:148px;height:148px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 22px 65px #0005}
-.visual-logo img{width:108px;height:108px;object-fit:contain}
-.visual-caption{position:absolute;left:28px;bottom:28px}
-.visual-caption small{display:block;color:#f7c56c;font-size:9px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
-.visual-caption strong{font:800 29px/1.08 Manrope;letter-spacing:-1px;color:#fff}
-.visual-index{position:absolute;right:28px;bottom:31px;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:var(--navy);font-size:20px;font-weight:900}
-.intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
-.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}
-.strip-item{padding:0 22px;border-right:1px solid var(--line)}
-.strip-item:first-child{padding-left:0}.strip-item:last-child{border:0}
-.strip-item b{display:block;font:800 15px Manrope;color:var(--navy)}
-.strip-item span{font-size:11px;color:#7a8494}
-.section{padding:82px 0}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
-.section-heading h2{font:800 clamp(30px,4vw,45px)/1.08 Manrope;letter-spacing:-2px;margin:11px 0 0;color:var(--navy)}
-.section-heading p{max-width:390px;color:#68758a;font-size:13px;line-height:1.8;margin:0}
-.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.path-card{min-height:250px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s,box-shadow .2s}
-.path-card:hover{transform:translateY(-5px);border-color:#e6bd6b;box-shadow:0 18px 40px #0b1b3b0d}
-.path-card.featured{background:var(--navy);border-color:var(--navy);color:white}
-.path-icon{width:48px;height:48px;border-radius:10px;background:#fff2d6;color:#8A5A00;display:grid;place-items:center;font-size:23px}
-.path-card h3{font:800 23px/1.2 Manrope;letter-spacing:-.7px;margin:20px 0 8px;color:var(--navy)}
-.path-card.featured h3{color:white}
-.path-card p{font-size:12px;line-height:1.75;color:#738096;margin:0;max-width:310px}
-.path-card.featured p{color:#c3ccda}
-.path-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:#9a6500;font-size:11px;font-weight:900;letter-spacing:.5px}
-.path-card.featured .path-link{color:var(--orange)}
-.market-section{background:#fff}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{min-height:105px;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;align-items:center;gap:14px;background:var(--cream);transition:background .2s,border-color .2s,transform .2s}
-.category:hover{background:#fff8e8;border-color:#efc46d;transform:translateY(-3px)}
-.category-icon{width:43px;height:43px;flex:0 0 43px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:21px}
-.category b{font-size:13px;color:var(--navy)}
-.category small{display:block;color:#7a8494;font-size:10px;margin-top:4px}
-.story-panel{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:#f0ece4;border-radius:15px;padding:clamp(28px,5vw,55px)}
-.story-panel h2{font:800 clamp(30px,4vw,43px)/1.1 Manrope;letter-spacing:-1.8px;margin:13px 0;color:var(--navy)}
-.story-panel p{color:#68758a;font-size:13px;line-height:1.85;max-width:470px}
-.story-mark{min-height:260px;border-radius:12px;background:var(--navy);display:grid;place-items:center;position:relative;overflow:hidden}
-.story-mark:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff05}
-.story-mark img{position:relative;width:125px;height:125px;object-fit:contain;filter:drop-shadow(0 12px 20px #0005)}
-.story-mark span{position:absolute;bottom:20px;right:22px;color:#f7c56c;font-size:9px;font-weight:900;letter-spacing:2px}
-.business-band{background:var(--navy);color:white;padding:58px 0}
-.business-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
-.business-inner h2{font:800 clamp(28px,4vw,42px)/1.1 Manrope;letter-spacing:-1.5px;margin:10px 0;color:white}
-.business-inner p{max-width:520px;color:#c1cada;font-size:13px;line-height:1.8;margin:0}
-.business-inner .btn{flex-shrink:0;background:var(--orange)!important;border-color:var(--orange)!important;color:var(--navy)!important}
-.footer{background:#07152d;color:white;padding:45px 0 22px}
-.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.footer-brand{display:flex;align-items:center;gap:12px}
-.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
-.footer-brand b{font:900 23px Manrope;letter-spacing:-1px;color:#fff}
-.footer-brand b span{color:var(--orange)}
-.footer-tagline{color:#c2cad7;font-size:11px;letter-spacing:1.6px;margin:15px 0 0;font-weight:800}
-.footer-links{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
-.footer-links a{color:#c5cedc;font-size:12px;font-weight:700}
-.footer-links a:hover{color:var(--orange)}
-.footer-bottom{border-top:1px solid #ffffff20;margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9da9bb;font-size:10px}
-@media(max-width:850px){.header-inner{gap:15px}.main-nav{gap:17px}.main-nav a{font-size:12px}.hero-grid{gap:28px}.hero-visual{min-height:390px}.category-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){
- .wrap{width:min(100% - 34px,560px)}
- .header-inner{min-height:70px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);padding:17px 22px 20px;flex-direction:column;align-items:stretch;gap:0}
- .main-nav.open{display:flex}.main-nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.main-nav a:last-child{border:0}
- .header-actions .login-link{display:none}.header-actions .btn{min-height:41px;padding:0 13px;font-size:11px}
- .brand img{width:37px;height:37px}.brand-name{font-size:22px}
- .hero{padding:48px 0 45px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(45px,12vw,63px);letter-spacing:-3.7px;margin-top:17px}.hero-copy{font-size:14px}.hero-visual{min-height:320px;padding:20px}.visual-logo{width:120px;height:120px}.visual-logo img{width:88px;height:88px}.visual-caption{left:20px;bottom:21px}.visual-caption strong{font-size:24px}.visual-index{right:20px;bottom:20px}
- .strip-grid{grid-template-columns:repeat(2,1fr);gap:18px;padding:20px 0}.strip-item{padding:0 8px;border:0}.strip-item:first-child{padding-left:8px}
- .section{padding:57px 0}.section-heading{display:block;margin-bottom:22px}.section-heading p{margin-top:12px}
- .path-grid{grid-template-columns:1fr}.path-card{min-height:220px}.category-grid{gap:9px}.category{padding:13px;min-height:88px;gap:10px}.category-icon{width:38px;height:38px;flex-basis:38px;font-size:18px}.category b{font-size:11px}
- .story-panel{grid-template-columns:1fr;gap:22px;padding:24px}.story-mark{min-height:220px}.business-inner{display:block}.business-inner .btn{margin-top:22px}
- .footer-links{gap:17px}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:var(--orange);color:var(--navy)}
+:root[data-theme="dark"] .btn-dark{background:var(--orange);color:var(--navy)}
+.btn-line{border-color:var(--line);background:var(--card)}.btn-line:hover{border-color:var(--orange)}
+.menu{display:none}
+/* hero */
+.hero{padding:52px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;font-weight:700;color:var(--muted)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #1F7A5A33}
+h1{font-size:clamp(46px,6.4vw,84px);margin:22px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--clay));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;color:var(--muted);font-size:17px;margin:0 0 28px}
+.search{display:flex;gap:6px;max-width:560px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 14px 40px #0b1b3b14}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 15px "DM Sans";padding:0 16px;outline:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips a{font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--muted);transition:.2s}.chips a:hover{background:var(--orange);color:var(--navy)}
+/* bento hero */
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 130px;gap:12px}
+.tile{border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.pat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 4l14 14-14 14L4 18z' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E")}
+.t-logo{grid-row:span 2;background-color:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.orb{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:auto;box-shadow:0 0 0 14px #ffffff12,0 0 0 30px #ffffff08}
+.orb img{width:92px;height:92px;object-fit:contain}
+.t-logo small,.t-route small{font-size:10px;font-weight:800;letter-spacing:.16em;opacity:.8}
+.t-route{background-color:var(--orange);color:var(--navy)}
+.t-route h3{font-size:24px;margin-top:10px}
+.t-route p{margin:6px 0 0;font-size:12px;font-weight:600}
+.t-list{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.t-list b{font:800 19px "Space Grotesk";letter-spacing:-.03em}.t-list b:nth-child(odd){color:var(--clay)}
+.t-green{grid-column:span 2;background-color:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.t-green h3{font-size:22px}.t-green span{font-size:26px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:16px 0}
+.track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font:700 15px "Space Grotesk";color:var(--muted)}
+.track span:nth-child(3n+1){color:var(--orange)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+/* sections */
+.section{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.head h2{font-size:clamp(32px,4.4vw,52px);margin-top:12px}
+.head p{max-width:380px;color:var(--muted);margin:0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:transform .25s,box-shadow .25s}
+.step:hover{transform:translateY(-6px);box-shadow:0 22px 50px #0b1b3b14}
+.step .n{font:800 64px/1 "Space Grotesk";letter-spacing:-.06em;background:linear-gradient(135deg,var(--orange),var(--clay));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:24px;margin:18px 0 8px}.step p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.step a{font-size:13px;font-weight:800;color:var(--clay)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.cat:hover{background:var(--navy);color:#fff;transform:translateY(-4px)}
+.cat:hover small{color:#C8D1E0}
+.cat i{font-style:normal;color:var(--ink);width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;transition:.25s}
+.cat:hover i{background:#ffffff1f}
+.cat.big i{background:#ffffff59}
+.cat div{line-height:1.25}.cat i svg{width:24px;height:24px}.cat:hover i{color:var(--orange)}.cat.big i{color:var(--navy)}.cat b{display:block;font:800 16px "Space Grotesk";margin-bottom:3px}.cat small{display:block;color:var(--muted);font-size:12px}
+.cat.big{grid-column:span 2;background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.cat.big small{color:#4a3500}
+/* global */
+.global{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.global:before{content:"";position:absolute;inset:0;opacity:.7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6l18 18-18 18L6 24z' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E")}
+.global>*{position:relative}
+.global h2{font-size:clamp(32px,4.4vw,54px);margin:14px 0}
+.global p{color:#C3CCDB;max-width:480px;margin:0 0 24px}
+.feats{display:grid;gap:10px}
+.feat{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid #ffffff22;border-radius:18px;background:#ffffff0a}
+.feat i{font-style:normal;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--orange);color:var(--navy);font-size:20px;flex-shrink:0}
+.feat b{display:block;font:800 15px "Space Grotesk"}.feat span{font-size:13px;color:#C3CCDB}
+/* cta */
+.cta{text-align:center;padding:84px 0}
+.cta h2{font-size:clamp(34px,5.5vw,68px);max-width:760px;margin:14px auto 24px}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* footer */
+.footer{background:#07152d;color:#fff;padding:44px 0 22px}
+.f-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.f-brand{display:flex;align-items:center;gap:10px}.f-brand img{width:40px;height:40px;border-radius:11px;object-fit:contain}.f-brand b{font:800 22px "Space Grotesk"}.f-brand b i{color:var(--orange);font-style:normal}
+.f-tag{font-size:11px;letter-spacing:.16em;font-weight:800;color:#C2CAD7;margin:12px 0 0}
+.f-links{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}.f-links a{font-size:14px;font-weight:600;color:#C5CEDC}.f-links a:hover{color:var(--orange)}
+.f-bot{border-top:1px solid #ffffff20;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#9DA9BB}
+/* responsive */
+@media(max-width:940px){.hero-grid,.global{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .nav{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 20px}
+ .nav.open{display:flex}.nav a{padding:13px 0;border-bottom:1px solid var(--line)}.nav a:last-child{border:0}
+ .site-header .wrap{position:relative}
+ .menu{display:inline-block}.login{display:none}
+ .btn.start{padding:0 16px;min-height:40px}
+ .hero{padding-top:30px}.search .btn{padding:0 16px}
+ .bento{grid-template-rows:180px 130px 120px}.section{padding:60px 0}
+ .cat.big{grid-column:span 2}.f-bot{display:block}
 }
-@media(max-width:370px){.header-actions{gap:6px}.header-actions .btn{padding:0 10px}.theme-toggle{width:35px;height:35px}.category{display:block}.category-icon{margin-bottom:8px}}
 
-:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}
-:root[data-theme="dark"] .site-header{background:rgba(8,19,38,.95)!important;border-color:#293B56}
-:root[data-theme="dark"] .brand-name,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .path-card h3,:root[data-theme="dark"] .category b,:root[data-theme="dark"] .story-panel h2{color:#F7F4EF}
-:root[data-theme="dark"] .main-nav a,:root[data-theme="dark"] .login-link{color:#C0C9D6!important}
-:root[data-theme="dark"] .main-nav{background:#081326;border-color:#293B56}
-:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .menu-toggle{background:#101F38!important;color:#F7F4EF!important;border-color:#293B56!important}
-:root[data-theme="dark"] .hero-copy,:root[data-theme="dark"] .section-heading p,:root[data-theme="dark"] .path-card p,:root[data-theme="dark"] .category small,:root[data-theme="dark"] .story-panel p{color:#C0C9D6}
-:root[data-theme="dark"] .intro-strip,:root[data-theme="dark"] .market-section{background:#101F38}
-:root[data-theme="dark"] .strip-item{border-color:#293B56}
-:root[data-theme="dark"] .strip-item b{color:#F7F4EF}
-:root[data-theme="dark"] .strip-item span{color:#C0C9D6}
-:root[data-theme="dark"] .path-card,:root[data-theme="dark"] .category{background:#101F38;border-color:#293B56}
-:root[data-theme="dark"] .path-card.featured{background:#172945;border-color:#172945}
-:root[data-theme="dark"] .category-icon{background:#172945;color:#F7F4EF}
-:root[data-theme="dark"] .story-panel{background:#101F38}
-:root[data-theme="dark"] .btn-outline{color:#F7F4EF;border-color:#52627a}
-:root[data-theme="dark"] .btn-outline:hover{background:#172945}
-:root[data-theme="dark"] .hero-note{color:#C0C9D6}
+/* ===== FUTURISTIC LAYER ===== */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 85% 0%,#F9A00822,transparent 60%),radial-gradient(45% 45% at 0% 35%,#38E1FF18,transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/46px 46px}
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bar{box-shadow:0 0 0 1px #38E1FF14,0 12px 40px #0005}
+.tag,.eyebrow,.hud,.t-logo small,.t-route small{font-family:"JetBrains Mono",monospace}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-color:#38E1FF33}
+.eyebrow{font-size:11px;letter-spacing:.12em}.eyebrow:before{content:"// "}
+:root[data-theme="dark"] .eyebrow{color:var(--cyan)}
+h1 em{background:linear-gradient(90deg,var(--orange),#ff7a59,var(--cyan),var(--orange));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 8s linear infinite;filter:drop-shadow(0 0 22px #F9A00844)}
+@keyframes flow{to{background-position:300% 0}}
+.hud{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.hud span{display:inline-flex;align-items:center;gap:8px}
+.hud span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #38E1FF33,0 0 40px #38E1FF33}
+:root[data-theme="dark"] .btn-dark{box-shadow:0 0 26px #F9A00855}
+.btn-dark:hover{box-shadow:0 0 34px #F9A008aa}
+.tile{border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff1f}
+.tile:after{content:"";position:absolute;right:12px;top:12px;width:14px;height:14px;border-top:2px solid #ffffff90;border-right:2px solid #ffffff90;border-radius:0 5px 0 0;opacity:.6}
+.t-logo{box-shadow:0 0 70px #38E1FF22,inset 0 1px 0 #ffffff1f;background-image:radial-gradient(circle at 50% 45%,#1b3a7a66,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 4l14 14-14 14L4 18z' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.5'/%3E%3C/svg%3E")}
+.t-logo:before{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;background:linear-gradient(transparent,#38E1FF33,transparent);animation:scan 4.5s linear infinite}
+@keyframes scan{to{top:100%}}
+.orb{animation:pulse 4s ease-in-out infinite;overflow:hidden}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 14px #ffffff12,0 0 0 30px #ffffff08,0 0 50px #F9A00855}50%{box-shadow:0 0 0 20px #ffffff0d,0 0 0 40px #ffffff05,0 0 90px #F9A00899}}
+.orb img{border-radius:22px}
+.t-route{box-shadow:0 0 50px #F9A00833}
+.t-list{background:linear-gradient(160deg,#ffffff0d,#ffffff03),var(--card);border-color:#38E1FF33;box-shadow:0 0 40px #38E1FF14}
+.t-list b:nth-child(even){color:var(--cyan)}.t-list b:nth-child(odd){color:var(--orange)}
+.t-green{box-shadow:0 0 50px #1F7A5A55}
+.marquee{background:transparent;border-color:#38E1FF22}
+.track{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.track span:nth-child(3n+2){color:var(--cyan)}
+.step,.cat{background:linear-gradient(160deg,#ffffff0e,#ffffff02),var(--card);backdrop-filter:blur(10px)}
+.step:hover,.cat:hover{border-color:#38E1FF66;box-shadow:0 0 0 1px #38E1FF44,0 24px 60px #38E1FF1c}
+:root[data-theme="dark"] .cat:hover{background:#12265a}
+.step .n{filter:drop-shadow(0 0 16px #F9A00855)}
+.step a{color:var(--orange)}
+:root[data-theme="dark"] .cat i{background:#38E1FF14;color:var(--cyan);box-shadow:inset 0 0 0 1px #38E1FF2e}
+.cat.big{box-shadow:0 0 50px #F9A00833}
+.global{background:radial-gradient(circle at 92% 0%,#38E1FF26,transparent 50%),linear-gradient(160deg,#0f2250,#060e26);border:1px solid #38E1FF33;box-shadow:0 0 80px #38E1FF14}
+.feat{backdrop-filter:blur(8px);border-color:#38E1FF2e}
+.feat i{box-shadow:0 0 22px #F9A00877}
+.kente{box-shadow:0 0 28px #F9A00866}
+.footer{background:#030816;border-top:1px solid #38E1FF22}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== VISUAL CATEGORY TILES ===== */
+.cat{position:relative;overflow:hidden;isolation:isolate;min-height:200px;justify-content:flex-end;padding:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,transparent),transparent 62%),var(--card)}
+.cat.big{grid-column:span 2;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,transparent),transparent 62%),var(--card);border-color:var(--line);color:var(--ink);box-shadow:none}
+.cat.big small,.cat small,.cat:hover small{color:var(--muted)}
+.cat b{font-size:18px}
+.cat:hover,:root[data-theme="dark"] .cat:hover{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 36%,transparent),transparent 72%),var(--card);color:var(--ink);border-color:var(--a);box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 50%,transparent),0 24px 60px color-mix(in srgb,var(--a) 22%,transparent)}
+.cat .art{position:absolute;right:16px;top:14px;width:112px;height:112px;z-index:-1;fill:none;stroke:var(--a);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--a) 55%,transparent));transition:transform .5s}
+.cat.big .art{width:150px;height:150px}
+.cat:hover .art{transform:scale(1.12) rotate(-4deg)}
+.art .f{fill:color-mix(in srgb,var(--a) 20%,transparent)}
+.art .s{stroke:var(--ink);stroke-opacity:.75}
+.cat .ph{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;opacity:0;transition:opacity .5s,transform .8s}
+.cat.has-photo{color:#fff;border-color:#ffffff22}
+.cat.has-photo .ph{opacity:1}
+.cat.has-photo:hover .ph{transform:scale(1.07)}
+.cat.has-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#040a1822 20%,#040a18ee)}
+.cat.has-photo .art{display:none}
+.cat.has-photo b,.cat.has-photo:hover b{color:#fff}
+.cat.has-photo small,.cat.has-photo:hover small{color:#d6deec}
+.cat:after{content:"";position:absolute;left:22px;bottom:0;width:36px;height:3px;border-radius:3px;background:var(--a);box-shadow:0 0 14px var(--a);transition:width .3s}
+.cat:hover:after{width:calc(100% - 44px)}
+.reveal.in{transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+@media(max-width:700px){.cat{min-height:170px;padding:16px}.cat .art{width:88px;height:88px;right:10px;top:10px}.cat.big .art{width:110px;height:110px}.cat b{font-size:15px}.cat:after{left:16px}}
 </style>
 </head>
 <body>
-<header class="site-header">
- <div class="wrap header-inner">
-  <a class="brand" href="index.html" aria-label="SUNNET home"><img src="sunnet-logo.png" alt="SUNNET geometric network logo"><span class="brand-name">SUNNET<span>.</span></span></a>
-  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-   <a href="#explore">Explore</a><a href="auctions.html">Auctions</a><a href="#how-it-works">How it works</a><a href="#our-story">Our story</a><a href="#business">For business</a>
-  </nav>
-  <div class="header-actions">
-   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">☾</button>
-   <a class="login-link" href="auth.html" style="font-size:12px;font-weight:800">Log in</a>
-   <a class="btn btn-primary" href="auth.html">Get started <span aria-hidden="true">↗</span></a>
-   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+<header class="site-header"><div class="wrap">
+ <div class="bar">
+  <a class="brand" href="index.html" aria-label="SUNNET home"><img src="sunnet-logo.png" alt=""><b>SUNNET<i>.</i></b></a>
+  <nav class="nav" id="nav" aria-label="Main navigation"><a href="#explore">Explore</a><a href="auctions.html">Auctions</a><a href="#how-it-works">How it works</a><a href="#our-story">Our story</a><a href="#business">For business</a></nav>
+  <div class="actions">
+   <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">☾</button>
+   <a class="login" href="auth.html" style="font-size:14px;font-weight:700;padding:0 8px">Log in</a>
+   <a class="btn btn-dark start" href="auth.html">Get started ↗</a>
+   <button class="icon-btn menu" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div>
  </div>
-</header>
+</div></header>
 <main>
- <section class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <span class="eyebrow">A marketplace without borders</span>
-    <h1>Find more.<br>Sell more.<br><em>Go further.</em></h1>
-    <p class="hero-copy">A connected marketplace for discovering great products, reaching new customers and growing ideas into opportunity. Start close to home. Grow without limits.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="marketplace.html">Explore marketplace <span>↗</span></a><a class="btn btn-outline" href="auth.html">Start selling</a></div>
-    <div class="hero-note"><span class="note-dot"></span> BUY. SELL. ADVERTISE. GROW.</div>
-   </div>
-   <div class="hero-visual" aria-label="SUNNET brand artwork">
-    <div class="visual-top"><span>CONNECTED BY OPPORTUNITY</span><span>01 / 04</span></div>
-    <div class="visual-logo"><img src="sunnet-logo.png" alt=""></div>
-    <div class="visual-caption"><small>WELCOME TO SUNNET</small><strong>One place.<br>More possibilities.</strong></div>
-    <div class="visual-index">↗</div>
-   </div>
+ <section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hero-grid">
+  <div>
+   <span class="tag">SYSTEM ONLINE · A marketplace without borders</span>
+   <h1>Find more.<br>Sell more.<br><em>Go further.</em></h1>
+   <p class="lead">A connected marketplace to discover great products, reach customers across borders and grow your ideas into opportunity.</p>
+   <form class="search" action="marketplace.html" role="search"><input type="search" name="q" placeholder="Search phones, fashion, home…" aria-label="Search the marketplace"><button class="btn btn-dark" type="submit">Search</button></form>
+   <div class="chips"><a href="marketplace.html">Phones</a><a href="marketplace.html">Fashion</a><a href="marketplace.html">Vehicles</a><a href="auctions.html">Live auctions</a></div>
+   <div class="hud"><span>ALWAYS ON</span><span>CROSS-BORDER</span><span>BUILT TO SCALE</span></div>
   </div>
- </section>
- <section class="intro-strip"><div class="wrap strip-grid">
-  <div class="strip-item"><b>Discover</b><span>Find products and new ideas</span></div>
-  <div class="strip-item"><b>Connect</b><span>Meet buyers and sellers</span></div>
-  <div class="strip-item"><b>Promote</b><span>Put your business in view</span></div>
-  <div class="strip-item"><b>Grow</b><span>Take your next step forward</span></div>
+  <div class="bento" aria-label="SUNNET highlights">
+   <div class="tile t-logo pat"><small>CONNECTED BY OPPORTUNITY</small><div class="orb"><img src="sunnet-logo.png" alt="SUNNET logo"></div><small>ONE PLACE. MORE POSSIBILITIES.</small></div>
+   <div class="tile t-route pat"><small>CROSS-BORDER</small><h3>Lagos → London</h3><p>Local ambition, global reach.</p></div>
+   <div class="tile t-list"><b>Buy.</b><b>Sell.</b><b>Advertise.</b><b>Grow.</b></div>
+   <a class="tile t-green pat" href="auth.html"><h3>Start selling<br>in minutes</h3><span>↗</span></a>
+  </div>
  </div></section>
+ <div class="marquee" aria-hidden="true"><div class="track">
+  <span>Lagos</span><span>Nairobi</span><span>Accra</span><span>London</span><span>Cape Town</span><span>Dubai</span><span>Kigali</span><span>Toronto</span><span>Dakar</span><span>New York</span><span>Cairo</span><span>Paris</span>
+  <span>Lagos</span><span>Nairobi</span><span>Accra</span><span>London</span><span>Cape Town</span><span>Dubai</span><span>Kigali</span><span>Toronto</span><span>Dakar</span><span>New York</span><span>Cairo</span><span>Paris</span>
+ </div></div>
  <section class="section" id="how-it-works"><div class="wrap">
-  <div class="section-heading"><div><span class="eyebrow">Make your move</span><h2>There’s a place<br>for your next move.</h2></div><p>Whether you’re looking for something special, ready to sell or growing a business, SUNNET brings the marketplace experience together.</p></div>
-  <div class="path-grid">
-   <article class="path-card featured"><div><div class="path-icon">⌕</div><h3>Discover what<br>you’re looking for.</h3><p>Explore products across categories and connect with sellers offering what you need.</p></div><a class="path-link" href="marketplace.html">EXPLORE MARKETPLACE ↗</a></article>
-   <article class="path-card"><div><div class="path-icon">↗</div><h3>Bring your products<br>to more people.</h3><p>Create your seller presence, publish listings and manage your marketplace activity.</p></div><a class="path-link" href="auth.html">START SELLING ↗</a></article>
-   <article class="path-card"><div><div class="path-icon">✳</div><h3>Give your business<br>more visibility.</h3><p>Promote your listings and help more potential customers discover your offer.</p></div><a class="path-link" href="auth.html">EXPLORE ADVERTISING ↗</a></article>
+  <div class="head"><div><span class="eyebrow">Make your move</span><h2>There’s a place for<br>your next move.</h2></div><p>Whether you’re searching, selling or scaling, SUNNET brings it all together.</p></div>
+  <div class="steps">
+   <article class="step"><div class="n">01</div><h3>Discover</h3><p>Explore products across categories and connect with sellers who have what you need.</p><a href="marketplace.html">Explore marketplace ↗</a></article>
+   <article class="step"><div class="n">02</div><h3>Sell</h3><p>Create your seller presence, publish listings and manage your activity in one place.</p><a href="auth.html">Start selling ↗</a></article>
+   <article class="step"><div class="n">03</div><h3>Advertise</h3><p>Promote your listings so more potential customers find your offer.</p><a href="auth.html">Explore advertising ↗</a></article>
   </div>
  </div></section>
- <section class="section market-section" id="explore"><div class="wrap">
-  <div class="section-heading"><div><span class="eyebrow">Explore the marketplace</span><h2>Good finds live here.</h2></div><p>From everyday essentials to the things you’ve been searching for, start exploring a marketplace made for many kinds of needs.</p></div>
-  <div class="category-grid">
-   <a class="category" href="marketplace.html"><span class="category-icon">⌁</span><span><b>Phones & electronics</b><small>Devices and accessories</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">✳</span><span><b>Fashion</b><small>Style for every day</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">⌂</span><span><b>Home & living</b><small>Make a space yours</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">↗</span><span><b>Vehicles</b><small>Find your next ride</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">▤</span><span><b>Computers</b><small>Work, create and play</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">✿</span><span><b>Beauty & care</b><small>Everyday essentials</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">◈</span><span><b>Food & groceries</b><small>Things for your table</small></span></a>
-   <a class="category" href="marketplace.html"><span class="category-icon">＋</span><span><b>And much more</b><small>Explore all categories</small></span></a>
+ <section class="section" id="explore" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Explore the marketplace</span><h2>Good finds live here.</h2></div><p>From everyday essentials to the things you’ve been searching for.</p></div>
+  <div class="cats">
+   <a class="cat big" href="marketplace.html" data-photo="img/phones.jpg" style="--a:#38E1FF"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><rect class="f" x="29" y="8" width="38" height="80" rx="9"/><rect x="35" y="16" width="26" height="58" rx="3"/><path d="M42 82h12"/><path class="s" d="M40 34h16M40 44h10"/><path d="M12 28c-4 14-4 26 0 40M84 28c4 14 4 26 0 40" opacity=".5"/></svg><div><b>Phones &amp; electronics</b><small>Devices and accessories</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/fashion.jpg" style="--a:#FF6BA8"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 26a6 6 0 1 0-6-6"/><path d="M48 26v6"/><path class="f" d="M48 32 12 58a5 5 0 0 0 3 9h66a5 5 0 0 0 3-9z"/><path class="s" d="M24 60h48" opacity=".6"/></svg><div><b>Fashion</b><small>Style for every day</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/home.jpg" style="--a:#F9A008"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><rect class="f" x="18" y="34" width="60" height="26" rx="9"/><rect class="f" x="8" y="48" width="80" height="22" rx="8"/><path d="M20 70v8M76 70v8"/><path class="s" d="M34 36v22M62 36v22" opacity=".5"/></svg><div><b>Home &amp; living</b><small>Make a space yours</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/vehicles.jpg" style="--a:#FF7A59"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><path class="f" d="M8 62V50l9-4 13-15h34l16 15 8 4v12z"/><path class="s" d="M33 35h13v12H21zM51 35h12l11 12H51z"/><circle class="f" cx="28" cy="64" r="9"/><circle class="f" cx="68" cy="64" r="9"/></svg><div><b>Vehicles</b><small>Find your next ride</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/computers.jpg" style="--a:#7C9CFF"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><rect class="f" x="16" y="18" width="64" height="44" rx="5"/><rect x="22" y="24" width="52" height="32" rx="2"/><path class="f" d="M6 70h84l-6 8H12z"/><path class="s" d="M30 34l8 6-8 6M44 46h14"/></svg><div><b>Computers</b><small>Work, create, play</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/beauty.jpg" style="--a:#E56BFF"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><rect class="f" x="30" y="52" width="24" height="30" rx="3"/><rect class="f" x="33" y="38" width="18" height="14" rx="2"/><path class="f" d="M34 38V26l16-10v22z"/><path d="M72 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M70 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></svg><div><b>Beauty &amp; care</b><small>Everyday essentials</small></div></a>
+   <a class="cat" href="marketplace.html" data-photo="img/food.jpg" style="--a:#3DDC97"><span class="ph"></span><svg class="art" viewBox="0 0 96 96" aria-hidden="true"><path class="f" d="M12 38h72l-7 42H19z"/><path d="M28 38l12-20M68 38L56 18"/><path class="s" d="M36 48v22M48 48v22M60 48v22" opacity=".6"/></svg><div><b>Food &amp; groceries</b><small>Things for your table</small></div></a>
   </div>
  </div></section>
- <section class="section" id="our-story"><div class="wrap"><div class="story-panel">
-  <div><span class="eyebrow">Our roots. Our horizon.</span><h2>Rooted in connection.<br>Made for everywhere.</h2><p>SUNNET brings a global outlook to a simple idea: opportunity grows when people can find each other. With African roots and an open-world mindset, we’re building a marketplace where local ambition can reach further.</p><a class="btn btn-outline" href="marketplace.html">Discover SUNNET ↗</a></div>
-  <div class="story-mark"><img src="sunnet-logo.png" alt="SUNNET geometric network mark"><span>GLOBAL BY DESIGN · AFRICAN BY ROOTS</span></div>
+ <section class="section" id="our-story" style="padding-top:0"><div class="wrap"><div class="global">
+  <div>
+   <span class="eyebrow" style="color:#F7C56C">Our vision</span>
+   <h2>Rooted in connection.<br>Made for everywhere.</h2>
+   <p>SUNNET brings a global outlook to a simple idea: opportunity grows when people can find each other. We’re building a marketplace where local ambition can reach further.</p>
+   <a class="btn" style="background:var(--orange);color:var(--navy)" href="marketplace.html">Discover SUNNET ↗</a>
+  </div>
+  <div class="feats">
+   <div class="feat"><i>◎</i><div><b>Global by design</b><span>Buy and sell beyond your own city.</span></div></div>
+   <div class="feat"><i>★</i><div><b>Local first</b><span>Start close to home. Grow without limits.</span></div></div>
+   <div class="feat"><i>⚑</i><div><b>Open to everyone</b><span>Shoppers, sellers and growing businesses.</span></div></div>
+  </div>
  </div></div></section>
- <section class="business-band" id="business"><div class="wrap business-inner">
-  <div><span class="eyebrow" style="color:#f7c56c">For sellers and businesses</span><h2>Your next customer<br>could be one click away.</h2><p>Set up your SUNNET account, bring your products to the marketplace and give your business room to grow.</p></div>
-  <a class="btn" href="auth.html">Create your account ↗</a>
+ <section class="cta" id="business"><div class="wrap">
+  <span class="eyebrow">For sellers and businesses</span>
+  <h2>Your next customer could be one click away.</h2>
+  <div class="row"><a class="btn btn-dark" href="auth.html">Create your account ↗</a><a class="btn btn-line" href="marketplace.html">Browse first</a></div>
  </div></section>
 </main>
+<div class="kente"></div>
 <footer class="footer"><div class="wrap">
- <div class="footer-top">
-  <div><a class="footer-brand" href="index.html"><img src="sunnet-logo.png" alt=""><b>SUNNET<span>.</span></b></a><p class="footer-tagline">BUY. SELL. ADVERTISE. GROW.</p></div>
-  <nav class="footer-links" aria-label="Footer navigation"><a href="marketplace.html">Marketplace</a><a href="auth.html">Create account</a><a href="#our-story">Our story</a><a href="#business">For business</a></nav>
+ <div class="f-top">
+  <div><a class="f-brand" href="index.html"><img src="sunnet-logo.png" alt=""><b>SUNNET<i>.</i></b></a><p class="f-tag">BUY. SELL. ADVERTISE. GROW.</p></div>
+  <nav class="f-links" aria-label="Footer navigation"><a href="marketplace.html">Marketplace</a><a href="auth.html">Create account</a><a href="#our-story">Our story</a><a href="#business">For business</a></nav>
  </div>
- <div class="footer-bottom"><span>© 2026 SUNNET. All rights reserved.</span><span>One name. Endless possibilities.</span><span>Created by <a href="https://paxora.icu" target="_blank" rel="noopener noreferrer" style="color:var(--orange);font-weight:800">Paxora</a>.</span></div>
+ <div class="f-bot"><span>© 2026 SUNNET. All rights reserved.</span><span>One name. Endless possibilities.</span><span>Created by <a href="https://paxora.icu" target="_blank" rel="noopener noreferrer" style="color:var(--orange);font-weight:700">Paxora</a>.</span></div>
 </div></footer>
 <script>
 (function(){
- const root=document.documentElement,themeButton=document.getElementById("themeToggle");
- let theme="light";try{theme=localStorage.getItem("sunnet-theme")||"light"}catch(e){}
- root.dataset.theme=theme;
- function paint(){themeButton.textContent=root.dataset.theme==="dark"?"☀":"☾";themeButton.setAttribute("aria-label",root.dataset.theme==="dark"?"Switch to light theme":"Switch to dark theme")}
- themeButton.addEventListener("click",function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sunnet-theme",root.dataset.theme)}catch(e){}paint()});paint();
- const menu=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
- menu.addEventListener("click",function(){const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");menu.textContent=open?"×":"☰"});
- nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",function(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");menu.textContent="☰"}));
+ var root=document.documentElement,tb=document.getElementById("themeToggle");
+ var t="dark";try{t=localStorage.getItem("sunnet-theme")||"dark"}catch(e){}
+ root.dataset.theme=t;
+ function paint(){var d=root.dataset.theme==="dark";tb.textContent=d?"☀":"☾";tb.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme")}
+ tb.addEventListener("click",function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("sunnet-theme",root.dataset.theme)}catch(e){}paint()});paint();
+ var m=document.getElementById("menuToggle"),n=document.getElementById("nav");
+ function close(){n.classList.remove("open");m.setAttribute("aria-expanded","false");m.textContent="☰"}
+ m.addEventListener("click",function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",String(o));m.textContent=o?"×":"☰"});
+ n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});
 })();
+
+ (function(){
+  var els=document.querySelectorAll(".head,.step,.cat,.feat,.global,.cta .wrap");
+  els.forEach(function(e){e.classList.add("reveal")});
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+ })();
+ (function(){
+  var c=document.getElementById("net");if(!c||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var x=c.getContext("2d"),w,h,pts=[],mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){var r=c.parentNode.getBoundingClientRect();w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+   var n=Math.round(Math.min(60,w*h/22000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,o:Math.random()<.2})}
+  size();addEventListener("resize",size);
+  c.parentNode.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  c.parentNode.addEventListener("pointerleave",function(){mx=my=-999});
+  function tick(){
+   var dark=document.documentElement.dataset.theme==="dark",base=dark?"56,225,255":"11,27,59";
+   x.clearRect(0,0,w,h);
+   for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+     if(d<130){x.strokeStyle="rgba("+base+","+(.22*(1-d/130))+")";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+    var mdx=p.x-mx,mdy=p.y-my,md=Math.sqrt(mdx*mdx+mdy*mdy);
+    if(md<150){x.strokeStyle="rgba(249,160,8,"+(.5*(1-md/150))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
+    x.fillStyle=p.o?"rgba(249,160,8,.9)":"rgba("+base+",.7)";x.beginPath();x.arc(p.x,p.y,p.o?2.4:1.6,0,6.283);x.fill()}
+   requestAnimationFrame(tick)}
+  tick();
+ })();
+
+ document.querySelectorAll(".cat[data-photo]").forEach(function(c){var im=new Image();im.onload=function(){c.querySelector(".ph").style.backgroundImage="url("+im.src+")";c.classList.add("has-photo")};im.src=c.dataset.photo});
 </script>
 </body>
 </html>
