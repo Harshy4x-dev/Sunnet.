@@ -1,5 +1,6 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";\nimport { collection, query, where, getDocs, doc, updateDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { collection, query, where, getDocs, doc, updateDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 const money = value => "₦" + Number(value || 0).toLocaleString("en-NG");
@@ -78,7 +79,8 @@ async function decideSeller(uid, status, approve, reject) {
     approve.disabled = false; reject.disabled = false;
   }
 }
-\nasync function loadAdminDashboard(user) {
+
+async function loadAdminDashboard(user) {
   show("adminStatus", "Loading secure administrator data...");
   try {
     const token = await user.getIdToken(true);
@@ -127,7 +129,8 @@ async function decideSeller(uid, status, approve, reject) {
       { key: "amount", label: "Amount" },
       { key: "status", label: "Status" }
     ]);
-    await loadSellerApplications();\n    show("adminStatus", "Secure administrator access confirmed.");
+    await loadSellerApplications();
+    show("adminStatus", "Secure administrator access confirmed.");
   } catch (error) {
     console.error("SUNNET admin dashboard:", error);
     show("adminStatus", error.message || "Could not load administrator data.");
