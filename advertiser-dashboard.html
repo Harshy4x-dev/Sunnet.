@@ -8,10 +8,10 @@
 
 <style>
 :root {
-  --orange:#f47721;
-  --green:#168b45;
-  --dark:#17231c;
-  --light:#f5f7f5;
+  --orange:#F9A008;
+  --green:#0B1B3B;
+  --dark:#0B1B3B;
+  --light:#F7F4EF;
   --muted:#718078;
 }
 
@@ -22,7 +22,7 @@
 }
 
 body {
-  font-family:Arial,sans-serif;
+  font-family:"DM Sans",Arial,sans-serif;
   background:var(--light);
   color:var(--dark);
 }
@@ -55,7 +55,7 @@ header {
 
 header a {
   text-decoration:none;
-  color:var(--green);
+  color:var(--navy,var(--green));
   font-weight:bold;
 }
 
@@ -81,7 +81,7 @@ header a {
 }
 
 .wallet {
-  background:linear-gradient(120deg,#f47721,#168b45);
+  background:linear-gradient(120deg,#0B1B3B,#263B60);
   color:white;
   border-radius:18px;
   padding:27px;
@@ -112,11 +112,11 @@ button:disabled {
 
 .white-btn {
   background:white;
-  color:var(--green);
+  color:#0B1B3B;
 }
 
 .green-btn {
-  background:var(--green);
+  background:#0B1B3B;
   color:white;
 }
 
@@ -150,8 +150,8 @@ button:disabled {
 }
 
 .package.selected {
-  border-color:var(--green);
-  background:#f0faf3;
+  border-color:var(--orange);
+  background:#FFF7E8;
 }
 
 .package h3 {
@@ -188,7 +188,7 @@ input,textarea,select {
 }
 
 input:focus,textarea:focus,select:focus {
-  border-color:var(--green);
+  border-color:var(--orange);
 }
 
 textarea {
@@ -197,7 +197,7 @@ textarea {
 }
 
 .total {
-  background:#f0faf3;
+  background:#FFF7E8;
   padding:17px;
   border-radius:10px;
   margin:18px 0;
@@ -249,7 +249,8 @@ footer {
 }
 </style>
 
-<link rel="stylesheet" href="theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css">
 <script src="theme.js" defer></script>
 </head>
 
@@ -258,28 +259,27 @@ footer {
 <header>
   <div class="brand">
     <img src="sunnet-logo.png" alt="SUNNET Logo">
-    <div><span>SUN</span><b>NET</b></div>
+    <div class="brand-name">SUNNET<span>.</span></div>
   </div>
-  <a href="index.html">Visit Marketplace</a>
+  <nav class="header-links"><a href="marketplace.html">Marketplace</a><a href="dashboard.html">My account</a><a href="#" id="signOutLink">Sign out</a></nav>
 </header>
 
 <main class="container">
 
   <div class="welcome">
+    <p id="accountStatus" class="muted">Checking advertiser account...</p>
     <h1>Advertiser Dashboard</h1>
     <p>Manage your advertising campaigns and reach more customers on SUNNET.</p>
   </div>
 
   <section class="wallet">
     <small>Advertising Wallet Balance</small>
-    <div class="balance">₦0.00</div>
+    <div class="balance">Not active</div>
 
-    <button class="white-btn" onclick="depositNotice()">
-      + Fund Advertising Wallet
-    </button>
+    <button class="white-btn" type="button" disabled>Advertising wallet unavailable</button>
 
     <p style="font-size:12px;margin-top:14px;opacity:.9">
-      Your advertising funds are separate from your customer wallet.
+      Wallet funding will be enabled after secure payment processing is connected.
     </p>
   </section>
 
@@ -349,27 +349,24 @@ footer {
     </select>
 
     <div class="notice">
-      Your advertisement will be submitted for approval. Promotion begins only after approval and successful payment.
+      Your campaign details will be saved as unpaid and pending review. Submitting this form does not charge you or start an advertisement.
     </div>
 
     <button class="green-btn" style="width:100%" onclick="submitCampaign()">
-      Continue to Promotion
+      Submit campaign for review
     </button>
   </section>
 
   <section class="section">
     <h2>Recent Transactions</h2>
-    <p class="muted">Your advertising wallet activity will appear here.</p>
+    <p class="muted">Wallet transactions are not available until secure wallet funding is enabled.</p>
 
-    <div class="transaction">
-      <span>No transactions yet</span>
-      <span>₦0.00</span>
-    </div>
+    <div class="transaction"><span>No wallet transactions available</span><span>—</span></div>
   </section>
 
   <section class="section">
     <h2>My Campaigns</h2>
-    <p class="muted">Your submitted advertisements and their approval status will appear here.</p>
+    <p class="muted">Your submitted campaigns and their current review/payment status will appear here.</p>
 
     <div id="campaignList">
       <div class="transaction">
@@ -381,6 +378,11 @@ footer {
 
 </main>
 
+<style>
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF}header{background:#fff;border-bottom:1px solid #E8E1D6;box-shadow:none}.brand{font:900 22px Manrope;color:#0B1B3B}.brand img{width:40px;height:40px}.brand-name{letter-spacing:-1px}.brand-name span{color:#F9A008}.brand b{color:#0B1B3B}.header-links{display:flex;gap:17px;flex-wrap:wrap}.header-links a{color:#0B1B3B;font-size:12px}.welcome h1{font:900 27px Manrope;letter-spacing:-1px}.section{border:1px solid #E8E1D6;border-radius:9px;box-shadow:none}.section h2{font:800 18px Manrope;color:#0B1B3B}.package{border:1px solid #E8E1D6;border-radius:8px}.package.selected{border:2px solid #F9A008;background:#FFF7E8}.package strong,.total strong{color:#9A6500}.green-btn{background:#0B1B3B}.white-btn{color:#0B1B3B}.white-btn:disabled{opacity:.65}.total{background:#FFF7E8}.notice{background:#FFF7E8;color:#79510B}input:focus,textarea:focus,select:focus{border-color:#F9A008;box-shadow:0 0 0 3px #F9A00822}#accountStatus{margin-bottom:8px}#campaignList .transaction{align-items:center}.status{white-space:nowrap}
+:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] header,:root[data-theme="dark"] .section{background:#101F38;border-color:#293B56}:root[data-theme="dark"] .brand,:root[data-theme="dark"] .section h2,:root[data-theme="dark"] .welcome h1{color:#F7F4EF}:root[data-theme="dark"] .header-links a{color:#F7F4EF}:root[data-theme="dark"] .package,:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#081326;color:#F7F4EF;border-color:#293B56}:root[data-theme="dark"] .package.selected,:root[data-theme="dark"] .total,:root[data-theme="dark"] .notice{background:#26344A}
+@media(max-width:600px){header{padding:12px 16px}.header-links{gap:10px}.header-links a{font-size:11px}.brand{font-size:18px}.brand img{width:34px;height:34px}}
+</style>
 <footer>
   © 2026 SUNNET. Buy. Sell. Advertise. Grow.
 </footer>
