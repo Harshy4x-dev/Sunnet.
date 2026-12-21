@@ -111,25 +111,12 @@ function renderListings() {
     const detailsLink = document.createElement("a");
     detailsLink.href = "product.html?id=" + encodeURIComponent(item.id);
     detailsLink.textContent = "View product details";
-    detailsLink.style.display = "block";
-    detailsLink.style.marginTop = "12px";
-    detailsLink.style.color = "#0B1B3B";
-    detailsLink.style.fontWeight = "800";
-    detailsLink.style.fontSize = "13px";
-    detailsLink.style.textDecoration = "none";
+    detailsLink.className = "details-link";
 
     const addButton = document.createElement("button");
     addButton.type = "button";
     addButton.textContent = "Add to Cart";
-    addButton.style.width = "100%";
-    addButton.style.marginTop = "12px";
-    addButton.style.padding = "11px";
-    addButton.style.border = "0";
-    addButton.style.borderRadius = "9px";
-    addButton.style.background = "#f47721";
-    addButton.style.color = "#fff";
-    addButton.style.fontWeight = "700";
-    addButton.style.cursor = "pointer";
+    addButton.className = "add-cart-button";
 
     addButton.addEventListener("click", () => {
       const count = addToCart(item);
