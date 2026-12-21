@@ -1,317 +1,62 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f47721">
-  <title>My Profile | SUNNET</title>
-  <link rel="icon" href="sunnet-logo.png">\n  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--line:#E8E1D6}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--navy);min-height:100vh}
-header{position:sticky;top:0;z-index:30;background:rgba(247,244,239,.96)!important;backdrop-filter:blur(14px);padding:0 clamp(16px,5vw,60px);min-height:70px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:9px;color:var(--navy)!important;font:900 23px Manrope;text-decoration:none;letter-spacing:-1px}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:var(--orange)}
-.header-actions{display:flex;align-items:center;gap:14px}.header-actions a{color:#8A5A00!important;text-decoration:none;font-weight:800;font-size:11px}
-main{width:min(850px,calc(100% - 32px));margin:32px auto}
-.intro{margin-bottom:22px}.intro h1{font:900 34px Manrope;letter-spacing:-1.5px;margin-bottom:7px;color:var(--navy)}.intro p{color:#69758A;font-size:13px;line-height:1.7}
-.card{background:#fff!important;border:1px solid var(--line)!important;border-radius:9px!important;padding:23px!important;margin-bottom:15px;box-shadow:none!important}
-.identity{display:flex;align-items:center;gap:16px;margin-bottom:24px}.avatar{width:72px;height:72px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:25px;font-weight:900;overflow:hidden;flex-shrink:0}.avatar img{width:100%;height:100%;object-fit:cover}
-.identity h2{font:800 18px Manrope;margin-bottom:5px;color:var(--navy)}.identity p{color:#788397;font-size:11px}
-.section-title{font:800 15px Manrope;margin-bottom:16px;color:var(--navy)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}
-label{display:block;font-size:11px;font-weight:800;margin-bottom:7px;color:var(--navy)}
-input,textarea{width:100%;padding:13px;border:1px solid var(--line)!important;border-radius:5px!important;background:#fff!important;color:var(--navy)!important;font:500 12px "DM Sans";outline:0}
-input:focus,textarea:focus{border-color:var(--orange)!important;box-shadow:0 0 0 3px #F9A00825!important}
-input[readonly]{background:#F1EEE8!important;color:#7A8494!important}textarea{min-height:85px;resize:vertical}
-.note{padding:12px;border-radius:5px;font-size:10px;line-height:1.65;margin-bottom:15px}.private{background:#FFF3D9;color:#79510B}.public{background:#EEF2F8;color:#344765}
-.save-button{width:100%;border:0;border-radius:5px!important;padding:15px;background:var(--navy)!important;color:white!important;font-size:12px;font-weight:900;cursor:pointer}.save-button:hover{background:var(--orange)!important;color:var(--navy)!important}.save-button:disabled{opacity:.6}
-#status{text-align:center;font-size:11px;margin-top:13px;overflow-wrap:anywhere}
-:root[data-theme="dark"] body{background:#081326;color:#F7F4EF}:root[data-theme="dark"] header{background:rgba(8,19,38,.96)!important;border-color:#293B56}:root[data-theme="dark"] .brand,:root[data-theme="dark"] .intro h1,:root[data-theme="dark"] .section-title,:root[data-theme="dark"] .identity h2,:root[data-theme="dark"] label{color:#F7F4EF}:root[data-theme="dark"] .header-actions a{color:#F9C96E!important}:root[data-theme="dark"] .card{background:#101F38!important;border-color:#293B56!important}:root[data-theme="dark"] input,:root[data-theme="dark"] textarea{background:#081326!important;color:#F7F4EF!important;border-color:#293B56!important}:root[data-theme="dark"] input[readonly]{background:#172945!important}:root[data-theme="dark"] .intro p,:root[data-theme="dark"] .identity p{color:#C0C9D6}
-@media(max-width:600px){main{margin:24px auto}.card{padding:18px!important}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.intro h1{font-size:29px}.avatar{width:64px;height:64px}}
-</style>
-
-<link rel="stylesheet" href="theme.css">\n<link rel="stylesheet" href="sunnet-brand.css">
-<script src="theme.js" defer></script>
-</head>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1B3B">
+<title>My Profile | SUNNET</title><link rel="icon" href="sunnet-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="sunnet-brand.css"><script src="theme.js" defer></script>
+<style>
+:root{--navy:#0B1B3B;--orange:#F9A008;--cream:#F7F4EF;--cyan:#38E1FF}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"DM Sans",sans-serif;color:#EDF4FF;background:radial-gradient(ellipse at 12% 0%,#1a3b68 0,transparent 38%),radial-gradient(ellipse at 90% 30%,#16495a55 0,transparent 35%),#061126}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1040px)/2));background:#08172bd9;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid #b9eaff22}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:900 22px Manrope}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:var(--orange)}
+nav{display:flex;gap:10px;align-items:center}nav a,.glass-btn{color:#eaf5ff;text-decoration:none;font-size:12px;font-weight:800;padding:11px 15px;border:1px solid #bdeaff35;border-radius:999px;background:#ffffff0c;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+main{width:min(960px,calc(100% - 28px));margin:34px auto 70px}.intro{margin:0 0 22px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--cyan)}h1{font:900 clamp(30px,5vw,44px)/1.05 Manrope;letter-spacing:-1.8px;margin:9px 0}.intro p{color:#aabbd2;font-size:13px;line-height:1.7}
+.glass{background:linear-gradient(135deg,#ffffff18,#ffffff06);border:1px solid #bdeaff30;border-radius:24px;padding:clamp(18px,3vw,28px);margin:15px 0;box-shadow:0 18px 55px #0004,inset 0 1px #ffffff1b;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+.identity{display:flex;align-items:center;gap:18px;margin-bottom:23px}.avatar{width:92px;height:92px;border-radius:27px;overflow:hidden;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(145deg,#193e68,#07152a);border:1px solid #38e1ff77;box-shadow:0 0 28px #38e1ff22;font:900 30px Manrope}.avatar img{width:100%;height:100%;object-fit:cover}.identity h2{font:800 20px Manrope;margin:0 0 5px}.identity p{color:#aabbd2;font-size:12px;margin:0 0 10px}
+.upload{display:inline-flex;align-items:center;gap:8px;border:1px solid #38e1ff66;background:#38e1ff16;color:#b9f5ff;padding:9px 13px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer}#photoFile{display:none}
+h3{font:800 15px Manrope;margin:0 0 17px;color:#fff}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:800;color:#dceaff;margin-bottom:7px}
+input,textarea{width:100%;border:1px solid #bdeaff2e;border-radius:13px;padding:13px 14px;background:#06142bbd;color:#fff;font:500 13px "DM Sans";outline:none}textarea{min-height:86px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38e1ff1c}input[readonly]{opacity:.65}
+.note{font-size:11px;line-height:1.7;padding:12px 14px;border-radius:13px;margin:0 0 15px;background:#f9a00814;border:1px solid #f9a00835;color:#ffe0a1}.save{width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(110deg,#f9a008,#ffd06a);color:#09172c;font-weight:900;cursor:pointer;box-shadow:0 10px 30px #f9a0082b}.save:disabled{opacity:.6}#status{font-size:12px;text-align:center;min-height:18px;margin-top:14px;color:#9df2c2}
+@media(max-width:620px){header{padding:10px 14px}nav a{padding:9px 11px;font-size:10px}main{margin-top:24px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.avatar{width:76px;height:76px;border-radius:22px}}
+</style></head>
 <body>
-<header>
-  <a class="brand" href="index.html">SUN<span>NET</span></a>
-  <a href="marketplace.html">Marketplace ↗</a>
-</header>
-
+<header><a class="brand" href="index.html"><img src="sunnet-logo.png" alt="">SUNNET<span>.</span></a><nav><a href="marketplace.html">Marketplace</a><a href="chat.html">Messages</a></nav></header>
 <main>
-  <div class="intro">
-    <h1>My Profile</h1>
-    <p>Your personal details, shopping information and selling information in one place.</p>
-  </div>
-
-  <form id="profile-form">
-
-    <section class="card">
-      <div class="identity">
-        <div class="avatar" id="avatar">S</div>
-        <div>
-          <h2 id="display-name">Your profile</h2>
-          <p>SUNNET member</p>
-        </div>
-      </div>
-
-      <h3 class="section-title">Personal information</h3>
-
-      <div class="fields">
-        <div class="field">
-          <label for="name">Full name</label>
-          <input id="name" required maxlength="80">
-        </div>
-
-        <div class="field">
-          <label for="username">Username</label>
-          <input id="username" placeholder="@yourusername" maxlength="30">
-        </div>
-
-        <div class="field">
-          <label for="email">Email address</label>
-          <input id="email" type="email" readonly>
-        </div>
-
-        <div class="field">
-          <label for="phone">Phone number</label>
-          <input id="phone" type="tel" placeholder="+234...">
-        </div>
-
-        <div class="field full">
-          <label for="photoURL">Profile picture URL</label>
-          <input id="photoURL" type="url" placeholder="Paste your ImageKit image URL">
-        </div>
-
-        <div class="field full">
-          <label for="about">About me</label>
-          <textarea id="about" maxlength="300" placeholder="Tell people about yourself or your business"></textarea>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h3 class="section-title">My location</h3>
-
-      <div class="fields">
-        <div class="field">
-          <label for="country">Country</label>
-          <input id="country" placeholder="Nigeria">
-        </div>
-
-        <div class="field">
-          <label for="state">State</label>
-          <input id="state" placeholder="Lagos">
-        </div>
-
-        <div class="field full">
-          <label for="city">City / Area</label>
-          <input id="city" placeholder="Ikeja">
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h3 class="section-title">Shopping and delivery</h3>
-
-      <div class="note private">
-        🔒 Your delivery address is private. It will not appear on your public profile.
-      </div>
-
-      <div class="field">
-        <label for="deliveryAddress">Private delivery address</label>
-        <textarea id="deliveryAddress" placeholder="Enter your delivery address"></textarea>
-      </div>
-    </section>
-
-    <section class="card">
-      <h3 class="section-title">My store and selling information</h3>
-
-      <div class="fields">
-        <div class="field full">
-          <label for="businessName">Business / Store name</label>
-          <input id="businessName" placeholder="Your store name">
-        </div>
-
-        <div class="field full">
-          <label for="businessLocation">Public business location</label>
-          <input id="businessLocation" placeholder="Location customers may see">
-        </div>
-      </div>
-
-      <div class="note public">
-        📍 Only your chosen business location is intended for public display.
-      </div>
-
-      <h3 class="section-title">Private return information</h3>
-
-      <div class="note private">
-        🔒 Your residential or return address is private.
-      </div>
-
-      <div class="field">
-        <label for="returnAddress">Private residential / return address</label>
-        <textarea id="returnAddress" placeholder="Enter your private return address"></textarea>
-      </div>
-    </section>
-
-    <button class="save-button" id="save-button" type="submit">
-      Save Profile
-    </button>
-
-    <p id="status" role="status" aria-live="polite"></p>
-  </form>
-</main>
-
+<div class="intro"><span class="eyebrow">YOUR SUNNET IDENTITY</span><h1>My profile.</h1><p>Manage your identity, personal details and store information from one secure place.</p></div>
+<form id="profileForm">
+<section class="glass">
+<div class="identity"><div class="avatar" id="avatar">S</div><div><h2 id="displayName">SUNNET Member</h2><p id="memberEmail">Loading account...</p><label class="upload" for="photoFile">↑ Upload profile photo</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<h3>Personal information</h3><div class="fields">
+<div><label for="name">Full name</label><input id="name" maxlength="80" required></div>
+<div><label for="username">Username</label><input id="username" maxlength="30" placeholder="@username"></div>
+<div><label for="email">Email address</label><input id="email" readonly></div>
+<div><label for="phone">Phone number</label><input id="phone" type="tel" placeholder="+234..." required></div>
+<div class="field full"><label for="about">About me</label><textarea id="about" maxlength="300" placeholder="Tell buyers and sellers a little about yourself"></textarea></div>
+</div></section>
+<section class="glass"><h3>Location</h3><div class="fields">
+<div><label for="country">Country</label><input id="country" value="Nigeria"></div><div><label for="state">State</label><input id="state" placeholder="Lagos" required></div><div class="field full"><label for="city">City / Area</label><input id="city" placeholder="Ikorodu" required></div>
+</div></section>
+<section class="glass"><h3>Shopping and delivery</h3><p class="note">Your delivery and return addresses are private. They are not displayed publicly.</p><div class="fields">
+<div class="field full"><label for="deliveryAddress">Delivery address</label><textarea id="deliveryAddress"></textarea></div><div class="field full"><label for="returnAddress">Private return address</label><textarea id="returnAddress"></textarea></div>
+</div></section>
+<section class="glass"><h3>Store information</h3><div class="fields">
+<div class="field full"><label for="businessName">Business / store name</label><input id="businessName" placeholder="Your store name"></div>
+<div class="field full"><label for="businessLocation">Public business location</label><input id="businessLocation" placeholder="City, State"></div>
+</div><p class="note" style="margin-top:15px">Store details are used for your seller application. You must be approved before publishing products.</p><a class="glass-btn" href="seller-apply.html" style="display:inline-block;text-decoration:none">Apply to become a seller ↗</a></section>
+<button class="save" id="saveButton" type="submit">Save profile</button><p id="status" role="status"></p>
+</form></main>
 <script type="module">
-  import { auth, db } from "./firebase.js";
-
-  import {
-    onAuthStateChanged,
-    updateProfile
-  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-  import {
-    doc,
-    getDoc,
-    updateDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-  const $ = id => document.getElementById(id);
-  const form = $("profile-form");
-  const status = $("status");
-  const saveButton = $("save-button");
-
-  let currentUser = null;
-
-  function showMessage(message, color = "#168b45") {
-    status.textContent = message;
-    status.style.color = color;
-  }
-
-  function setValue(id, value) {
-    $(id).value = value || "";
-  }
-
-  function updateAvatar() {
-    const name = $("name").value.trim() || "S";
-    const url = $("photoURL").value.trim();
-
-    $("avatar").replaceChildren();
-
-    if (url) {
-      const image = document.createElement("img");
-      image.src = url;
-      image.alt = "Profile picture";
-
-      image.onerror = () => {
-        $("avatar").textContent = name.charAt(0).toUpperCase();
-      };
-
-      $("avatar").appendChild(image);
-    } else {
-      $("avatar").textContent = name.charAt(0).toUpperCase();
-    }
-
-    $("display-name").textContent = name;
-  }
-
-  $("name").addEventListener("input", updateAvatar);
-  $("photoURL").addEventListener("input", updateAvatar);
-
-  onAuthStateChanged(auth, async user => {
-    if (!user) {
-      window.location.href = "auth.html";
-      return;
-    }
-
-    currentUser = user;
-
-    try {
-      const userRef = doc(db, "users", user.uid);
-      const snapshot = await getDoc(userRef);
-
-      if (!snapshot.exists()) {
-        showMessage("Your account profile could not be found.", "#c0392b");
-        return;
-      }
-
-      const data = snapshot.data();
-
-      setValue("name", data.name || user.displayName);
-      setValue("username", data.username);
-      setValue("email", user.email);
-      setValue("phone", data.phone);
-      setValue("photoURL", data.photoURL || user.photoURL);
-      setValue("about", data.about);
-
-      setValue("country", data.country);
-      setValue("state", data.state);
-      setValue("city", data.city);
-
-      setValue("deliveryAddress", data.deliveryAddress);
-      setValue("businessName", data.businessName);
-      setValue("businessLocation", data.businessLocation);
-      setValue("returnAddress", data.returnAddress);
-
-      updateAvatar();
-    } catch (error) {
-      console.error(error);
-      showMessage("Could not load your profile. Please refresh.", "#c0392b");
-    }
-  });
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    if (!currentUser) return;
-
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
-    showMessage("Saving your profile...");
-
-    try {
-      const profileData = {
-        name: $("name").value.trim(),
-        username: $("username").value.trim(),
-        phone: $("phone").value.trim(),
-        photoURL: $("photoURL").value.trim(),
-        about: $("about").value.trim(),
-        country: $("country").value.trim(),
-        state: $("state").value.trim(),
-        city: $("city").value.trim(),
-        deliveryAddress: $("deliveryAddress").value.trim(),
-        businessName: $("businessName").value.trim(),
-        businessLocation: $("businessLocation").value.trim(),
-        returnAddress: $("returnAddress").value.trim(),
-        profileUpdatedAt: serverTimestamp()
-      };
-
-      await updateDoc(
-        doc(db, "users", currentUser.uid),
-        profileData
-      );
-
-      await updateProfile(currentUser, {
-        displayName: profileData.name,
-        photoURL: profileData.photoURL || null
-      });
-
-      updateAvatar();
-      showMessage("Your profile has been saved successfully.");
-    } catch (error) {
-      console.error(error);
-      showMessage(error.message || "Could not save your profile.", "#c0392b");
-    } finally {
-      saveButton.disabled = false;
-      saveButton.textContent = "Save Profile";
-    }
-  });
-</script>
-</body>
-</html>
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {doc,getDoc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const $=id=>document.getElementById(id);let user=null,photoURL="";
+const ids=["name","username","phone","about","country","state","city","deliveryAddress","returnAddress","businessName","businessLocation"];
+function avatar(){const box=$("avatar");box.replaceChildren();if(photoURL){const img=document.createElement("img");img.src=photoURL;img.alt="Profile photo";img.onerror=()=>box.textContent=($("name").value||"S").slice(0,1).toUpperCase();box.append(img)}else box.textContent=($("name").value||"S").slice(0,1).toUpperCase();$("displayName").textContent=$("name").value||"SUNNET Member"}
+async function upload(file){if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024)throw new Error("Choose a JPG, PNG or WEBP image under 8 MB.");const authRes=await fetch("/api/imagekit-auth",{cache:"no-store"});const cred=await authRes.json();if(!authRes.ok)throw new Error(cred.error||"Image upload unavailable.");const data=new FormData();data.append("file",file);data.append("fileName","profile-"+user.uid+"-"+file.name);data.append("publicKey",cred.publicKey);data.append("signature",cred.signature);data.append("expire",String(cred.expire));data.append("token",cred.token);data.append("folder","/sunnet/profiles");const res=await fetch("https://upload.imagekit.io/api/v1/files/upload",{method:"POST",body:data});const result=await res.json();if(!res.ok)throw new Error(result.message||"Photo upload failed.");return result.url}
+$("photoFile").addEventListener("change",async()=>{const file=$("photoFile").files?.[0];if(!file)return;try{$("status").textContent="Uploading your photo...";photoURL=await upload(file);avatar();$("status").textContent="Photo uploaded. Save your profile to apply it."}catch(e){$("status").textContent=e.message}});
+$("name").addEventListener("input",avatar);
+onAuthStateChanged(auth,async current=>{if(!current){location.href="auth.html";return}user=current;$("email").value=current.email||"";$("memberEmail").textContent=current.email||"SUNNET member";try{const snap=await getDoc(doc(db,"users",current.uid));const d=snap.exists()?snap.data():{};ids.forEach(id=>{if($(id))$(id).value=d[id]|| (id==="country"?"Nigeria":"")});photoURL=d.photoURL||current.photoURL||"";avatar()}catch(e){$("status").textContent="Could not load profile: "+e.message}});
+$("profileForm").addEventListener("submit",async e=>{e.preventDefault();if(!user)return;const b=$("saveButton");b.disabled=true;b.textContent="Saving...";try{const data={};ids.forEach(id=>data[id]=$(id).value.trim());data.photoURL=photoURL;data.profileUpdatedAt=serverTimestamp();await updateDoc(doc(db,"users",user.uid),data);await updateProfile(user,{displayName:data.name,photoURL:photoURL||null});avatar();$("status").textContent="Your profile has been saved."}catch(err){$("status").textContent=err.message||"Could not save profile."}finally{b.disabled=false;b.textContent="Save profile"}});
+</script></body></html>
