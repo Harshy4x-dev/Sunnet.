@@ -96,7 +96,9 @@ async function uploadImage(file){
 }
 $("productForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  if(!currentUser){$("message").textContent="Please sign in first.";return;}\n  const approval=await getDoc(doc(db,"sellerApplications",currentUser.uid));\n  if(!approval.exists()||approval.data().status!=="approved"){window.location.href="seller-apply.html";return;}
+  if(!currentUser){$("message").textContent="Please sign in first.";return;}
+  const approval=await getDoc(doc(db,"sellerApplications",currentUser.uid));
+  if(!approval.exists()||approval.data().status!=="approved"){window.location.href="seller-apply.html";return;}
   const file=$("productImage").files?.[0];
   const title=$("title").value.trim(),price=Number($("price").value);
   const category=$("category").value,description=$("description").value.trim();
