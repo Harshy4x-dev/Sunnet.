@@ -110,8 +110,9 @@ service cloud.firestore {
       allow update: if signedIn()
         && resource.data.participants.hasAny([request.auth.uid])
         && (
-          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage','lastSenderId','updatedAt'])
-            && request.resource.data.lastSenderId == request.auth.uid)
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage','lastSenderId','updatedAt','readBy'])
+            && request.resource.data.lastSenderId == request.auth.uid
+            && request.resource.data.readBy == [request.auth.uid])
           ||
           (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy'])
             && request.resource.data.readBy is list
